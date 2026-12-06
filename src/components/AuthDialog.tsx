@@ -168,9 +168,9 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
 
 
         <Tabs value={mode} onValueChange={(value) => setMode(value as Mode)} className="w-full">
-          <TabsList className="w-full">
-            <TabsTrigger value="signin" className="flex-1">Sign in</TabsTrigger>
-            <TabsTrigger value="signup" className="flex-1">Sign up</TabsTrigger>
+          <TabsList aria-label="Account access">
+            <TabsTrigger value="signin">Sign in</TabsTrigger>
+            <TabsTrigger value="signup">Sign up</TabsTrigger>
           </TabsList>
         </Tabs>
 

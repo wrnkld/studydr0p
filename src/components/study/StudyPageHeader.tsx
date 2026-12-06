@@ -15,6 +15,7 @@ import { IconButton } from "@/components/ui/icon-button";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export interface StudyPageTab<T extends string = string> {
   value: T;
@@ -82,31 +83,14 @@ export function StudyPageHeader<T extends string>({
           <Button asChild variant="ghost" className="mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
           </Button>
-          {tabs.map((t) => {
-            const active = t.value === activeTab;
-            return (
-              <Button
-                variant="ghost"
-                key={t.value}
-                type="button"
-                aria-current={active ? "page" : undefined}
-                onClick={() => onTabChange(t.value)}
-                className={cn(
-                  "relative rounded-none px-3 text-base font-medium hover:bg-transparent",
-                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {t.label}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "absolute inset-x-3 -bottom-3 h-[2px] bg-foreground",
-                    active ? "opacity-100" : "opacity-0",
-                  )}
-                />
-              </Button>
-            );
-          })}
+          <Tabs value={activeTab} onValueChange={value => {
+            const tab = tabs.find(tab => tab.value === value);
+            if (tab) onTabChange(tab.value);
+          }}>
+            <TabsList aria-label="Study views">
+              {tabs.map(tab => <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>)}
+            </TabsList>
+          </Tabs>
         </div>
 
         {/* Actions — right */}

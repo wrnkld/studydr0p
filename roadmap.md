@@ -1,4 +1,5 @@
 # Tasks
+- [x] Unify study, example, visualization and authentication tabs; verify switching, hover and keyboard focus.
 - [x] Refine Account dividers, legal text width, deletion spacing and back link; remove page Sign out and verify confirmation.
 - [x] Inspect rendered font families and weights; correct nested results widths without widening prose.
 - [x] Use Continue for intermediate participant steps and Submit for final submission, including branching.

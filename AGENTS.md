@@ -26,3 +26,4 @@
 - Builder save status sits in the study toolbar before Share; insert-between-blocks is a hover/focus-revealed plus, with one permanent Add a block at the end.
 - ParticipantShell constrains participant screens only; its workspace mode leaves example and real results full-width while descriptions keep readable line lengths.
 - BlockRunner determines final submission from the shared branching evaluator and current question answers; method screens use Continue until that path ends.
+- All view switches use the shared Radix Tabs primitives, keeping tab spacing, typography, underline and keyboard focus identical; Studies remains a separate link.

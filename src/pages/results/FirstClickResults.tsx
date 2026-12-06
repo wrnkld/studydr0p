@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FirstClickConfig } from "@/lib/types";
 import { Stat, StatGrid } from "@/components/study/primitives";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface ResponseRow {
   id: string;
@@ -153,23 +152,14 @@ export default function FirstClickResults({
         />
       </StatGrid>
 
-      <div className="inline-flex items-center gap-1 border-b border-border">
-        {(["heatmap", "dots"] as const).map((v) => (
-          <Button variant="ghost"
-            key={v}
-            type="button"
-            onClick={() => setView(v)}
-            className={cn(
-              "rounded-none px-3 text-base font-medium capitalize",
-              view === v
-                ? "border-b-2 border-foreground text-foreground"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {v === "heatmap" ? "Heatmap" : "Clicks"}
-          </Button>
-        ))}
-      </div>
+      <Tabs value={view} onValueChange={value => {
+        if (value === "heatmap" || value === "dots") setView(value);
+      }}>
+        <TabsList aria-label="Click visualization">
+          <TabsTrigger value="heatmap">Heatmap</TabsTrigger>
+          <TabsTrigger value="dots">Clicks</TabsTrigger>
+        </TabsList>
+      </Tabs>
 
       <div
         ref={wrapperRef}
