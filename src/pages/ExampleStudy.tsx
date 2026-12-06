@@ -32,7 +32,7 @@ export default function ExampleStudy() {
           setTab(v);
         }}
       />
-      <PageContainer width="wide" space="md">
+      <PageContainer space="md">
         <ParticipantShell title={study.title} description={study.description}>
           {tab === "preview" ? (
             <BlockRunner

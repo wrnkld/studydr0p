@@ -4,7 +4,7 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 export default function Legal({ type }: { type: "privacy" | "terms" }) {
   const title = type === "privacy" ? "Privacy" : "Terms";
   useDocumentTitle(`${title} · StudyDrop`);
-  return <PageContainer width="wide" space="md">
+  return <PageContainer space="md">
     <PageHeader title={title} />
     <div className="space-y-4 text-base leading-relaxed text-foreground">
       {type === "privacy" ? <>

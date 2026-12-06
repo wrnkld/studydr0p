@@ -25,6 +25,6 @@ export function DocumentText({ value, onChange, label, placeholder, title = fals
   }, [value]);
   return <textarea ref={ref} aria-label={label} rows={1} value={value}
     placeholder={placeholder} onChange={(e) => onChange(e.target.value)}
-    className={cn("document-text block w-full resize-none overflow-hidden rounded-lg border-0 bg-transparent px-0 py-1 text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0",
-      title ? "font-sans text-4xl font-medium" : "text-xl font-medium", className)} />;
+    className={cn("document-text block w-full resize-none overflow-hidden rounded-none border-0 bg-transparent px-0 py-1 text-foreground outline-none placeholder:text-muted-foreground focus-visible:ring-0",
+      title ? "font-sans text-4xl font-semibold" : "text-xl font-semibold", className)} />;
 }

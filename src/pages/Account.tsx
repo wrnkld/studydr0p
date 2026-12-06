@@ -28,7 +28,7 @@ export default function Account() {
     return () => { cancelled = true; };
   }, [user]);
   if (!user) return null;
-  return <PageContainer width="wide" space="lg" className="max-w-4xl">
+  return <PageContainer space="lg">
     <Button asChild variant="ghost" className="-ml-3 w-fit"><Link to="/studies"><ArrowLeft />Studies</Link></Button>
     <PageHeader title="Account" />
     <dl className="border-t border-foreground">

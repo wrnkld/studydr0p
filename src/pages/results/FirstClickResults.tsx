@@ -98,14 +98,17 @@ export default function FirstClickResults({
 
     const radius = Math.max(24, Math.round(w * 0.08));
     ctx.globalCompositeOperation = "source-over";
+    // The heatmap has its own warm ramp so it stays readable apart from the accent colour.
+    const css = getComputedStyle(document.documentElement);
+    const hot = css.getPropertyValue("--heat-hot").trim();
+    const warm = css.getPropertyValue("--heat-warm").trim();
     points.forEach((p) => {
       const x = (p.xPct / 100) * w;
       const y = (p.yPct / 100) * h;
       const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      const accent = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
-      grad.addColorStop(0, `hsl(${accent} / 0.65)`);
-      grad.addColorStop(0.5, `hsl(${accent} / 0.3)`);
-      grad.addColorStop(1, `hsl(${accent} / 0)`);
+      grad.addColorStop(0, `hsl(${hot} / 0.7)`);
+      grad.addColorStop(0.45, `hsl(${warm} / 0.4)`);
+      grad.addColorStop(1, `hsl(${warm} / 0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);

@@ -148,7 +148,7 @@ function SortableNode({
         placeholder="Node label"
         value={node.label}
         onChange={(e) => onUpdate(e.target.value)}
-        className="h-8 border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+        className="h-8 document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
       />
 
       <Tooltip>

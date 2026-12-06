@@ -243,7 +243,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
               <li key={c.id} className="flex items-center gap-2 py-2">
                 <div className="w-6 text-base text-foreground">{i + 1}.</div>
                 <Input
-                  className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+                  className="document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   aria-label={`Card ${i + 1}`}
                   placeholder="Card label"
                   value={c.label}
@@ -268,7 +268,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
                 <li key={c.id} className="flex items-center gap-2 py-2">
                   <div className="w-6 text-base text-foreground">{i + 1}.</div>
                   <Input
-                    className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+                    className="document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     aria-label={`Category ${i + 1}`}
                     placeholder="Category label"
                     value={c.label}

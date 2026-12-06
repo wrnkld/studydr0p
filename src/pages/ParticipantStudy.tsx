@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useSearchParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { supabase } from "@/integrations/supabase/client";
 import { StudyType } from "@/lib/types";
@@ -19,8 +19,6 @@ interface StudyData {
 
 export default function ParticipantStudy() {
   const { slug } = useParams();
-  const [searchParams] = useSearchParams();
-  const isPreview = searchParams.get("preview") === "1";
   const [study, setStudy] = useState<StudyData | null>(null);
   const [blocks, setBlocks] = useState<StudyBlock[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,7 +51,7 @@ export default function ParticipantStudy() {
       setStudy(data as StudyData);
       setLoading(false);
     })();
-  }, [slug, isPreview]);
+  }, [slug]);
 
   // Auto-start the session as soon as the study is loaded — no welcome screen.
   // The participant link drops people directly into the study, just like the
@@ -62,12 +60,6 @@ export default function ParticipantStudy() {
     if (!study || sessionId) return;
     let cancelled = false;
     (async () => {
-      if (isPreview) {
-        if (cancelled) return;
-        setSessionId("preview");
-        setStartedAt(Date.now());
-        return;
-      }
       const ua = navigator.userAgent;
       const isMobile = /Mobi|Android|iPhone/.test(ua);
       const { data, error: e } = await supabase
@@ -89,11 +81,11 @@ export default function ParticipantStudy() {
     return () => {
       cancelled = true;
     };
-  }, [study, sessionId, isPreview]);
+  }, [study, sessionId]);
 
   if (loading) {
     return (
-      <main className="container py-8">
+      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
         <ParticipantShell title="Loading…">
           <p className="text-base text-muted-foreground">One moment.</p>
         </ParticipantShell>
@@ -103,7 +95,7 @@ export default function ParticipantStudy() {
 
   if (error === "not_found") {
     return (
-      <main className="container py-8">
+      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
         <ParticipantShell title="Study not found">
           <p className="text-muted-foreground">This link doesn't lead anywhere.</p>
         </ParticipantShell>
@@ -113,7 +105,7 @@ export default function ParticipantStudy() {
 
   if (error === "closed") {
     return (
-      <main className="container py-8">
+      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
         <ParticipantShell title="This study is closed">
           <p className="text-muted-foreground">
             Thanks for your interest — the researcher is no longer collecting responses.
@@ -127,12 +119,10 @@ export default function ParticipantStudy() {
 
   if (done) {
     return (
-      <main className="container py-8">
+      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
         <ParticipantShell title="Thank you">
           <p className="text-muted-foreground">
-            {isPreview
-              ? "Preview complete — nothing was saved."
-              : "Your response has been recorded."}
+            Your response has been recorded.
           </p>
         </ParticipantShell>
       </main>
@@ -147,13 +137,12 @@ export default function ParticipantStudy() {
       blocks={blocks}
       sessionId={sessionId}
       startedAt={startedAt}
-      preview={isPreview}
       onDone={() => setDone(true)}
     />
   );
 
   return (
-    <main className="container py-8">
+    <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
       <ParticipantShell title={study.title} description={study.description}>
         {body}
       </ParticipantShell>

@@ -16,6 +16,7 @@ import StudyResultsView from "@/components/StudyResultsView";
 import BlockRunner from "@/components/study/BlockRunner";
 import { BlockSaveProvider } from "@/components/study/BlockSaveContext";
 import { PageContainer } from "@/components/study/primitives";
+import { loadBlockContent, studyIssues, type BlockContent } from "@/lib/studyReadiness";
 import { ParticipantShell } from "@/components/study/ParticipantShell";
 import { StudyPageHeader } from "@/components/study/StudyPageHeader";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
@@ -58,7 +59,6 @@ export default function StudyBuilder() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [blockToDelete, setBlockToDelete] = useState<StudyBlock | null>(null);
-  const [pendingResponse, setPendingResponse] = useState(false);
   const registry = useRef(new Map<string, () => Promise<boolean>>()).current;
   const { exportCsv } = useStudyToolbar();
 
@@ -325,10 +325,8 @@ export default function StudyBuilder() {
   if (!study) {
     return (
       <>
-        <div aria-hidden className="sticky top-16 z-30 w-full border-b border-border bg-card">
-          <div className="container h-14 max-w-6xl" />
-        </div>
-        <PageContainer width="wide">
+        <div aria-hidden className="sticky top-16 z-30 h-14 w-full border-b border-border bg-card" />
+        <PageContainer>
           <p className="py-24 text-center text-base text-muted-foreground">Loading…</p>
         </PageContainer>
       </>
@@ -352,15 +350,17 @@ export default function StudyBuilder() {
         onBeforeShare={async () => {
           await flush();
           if (dirtyStudy.current || dirtyBlocks.current.size > 0) throw new Error("Unsaved changes");
+          const saved = await loadBlocks();
+          return studyIssues(saved, await loadBlockContent(saved));
         }}
         onExport={exportCsv ?? undefined}
         onDelete={() => setConfirmDelete(true)}
       />
-      <PageContainer width="wide" space="md" className="px-5 sm:px-8">
-        <div className="mx-auto w-full max-w-4xl">
+      <PageContainer space="md" className="pt-6 sm:pt-8">
+        <div className="w-full max-w-4xl">
           <div className={activeTab === "build" ? "" : "hidden"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>
-              <p aria-live="polite" className="mb-5 flex h-8 items-center justify-end gap-2 text-xs text-foreground">
+              <p aria-live="polite" className="mb-2 flex h-8 items-center justify-end gap-2 text-xs text-muted-foreground">
                 {saveStatus === "error" ? (
                   <>
                     Couldn't save
@@ -372,20 +372,20 @@ export default function StudyBuilder() {
                   "Saving…"
                 )}
               </p>
-              <div className="space-y-3 pb-8">
+              <div className="space-y-2 pb-6">
                 <DocumentText title label="Title" value={title} placeholder="Untitled"
                   onChange={(value) => { setTitle(value); markDirty(); }} />
                 <DocumentText label="Description" value={description} placeholder="Add a description for participants"
                   className="text-base font-normal" onChange={(value) => { setDescription(value); markDirty(); }} />
               </div>
 
-              <div className="mt-2">
+              <div>
                 {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article className="study-document-section border-t border-border py-8 sm:py-10" aria-label={`Block ${i + 1}`}>
-                      <div className="mb-6 flex items-center gap-1">
-                        <p className="mr-auto text-xs font-medium text-foreground">
+                    <article className="study-document-section border-t border-border pb-6 pt-3" aria-label={`Block ${i + 1}`}>
+                      <div className="mb-3 flex items-center gap-1">
+                        <p className="mr-auto text-xs font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
                         </p>
                         <IconButton label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconButton>
@@ -401,7 +401,7 @@ export default function StudyBuilder() {
                     {i < blocks.length - 1 && <InsertBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />}
                   </div>
                 ))}
-                <div className="border-t border-border pt-6"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
+                <div className="border-t border-border pt-4"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
               </div>
             </BlockSaveProvider>
           </div>
@@ -411,22 +411,13 @@ export default function StudyBuilder() {
               <InlinePreview
                 study={{ id: study.id, title: shownTitle, description: description.trim() || null }}
                 blocks={blocks}
-                onSubmitted={() => {
-                  toast.success("Thank you");
-                  setPendingResponse(true);
-                  setTab("results");
-                }}
               />
             </ParticipantShell>
           )}
 
           <div className={activeTab === "results" ? "" : "hidden"}>
             <ParticipantShell title={shownTitle} description={description.trim() || undefined}>
-              <StudyResultsView
-                studyId={study.id}
-                pendingResponse={pendingResponse}
-                onResponsesLoaded={() => setPendingResponse(false)}
-              />
+              <StudyResultsView studyId={study.id} />
             </ParticipantShell>
           </div>
         </div>
@@ -504,51 +495,50 @@ function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: {
   );
 }
 
-/** Every boundary, including before the first block, uses the same picker. */
+/** Every boundary, including before the first block, uses the same picker; it stays quiet until hovered or focused. */
 function InsertBlock({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
-  return <div className="flex items-center gap-3 py-2">
+  return <div className="flex h-8 items-center">
     <BlockPicker insert onAdd={onAdd} disabled={disabled} />
-
   </div>;
 }
 
-function InlinePreview({
-  study,
-  blocks,
-  onSubmitted,
-}: {
-  study: { id: string; title: string; description: string | null };
-  blocks: StudyBlock[];
-  onSubmitted: () => void;
-}) {
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [startedAt, setStartedAt] = useState(0);
+/**
+ * Preview runs the participant flow on the saved blocks entirely in memory:
+ * the same BlockRunner and branching as the public link, but nothing is recorded.
+ */
+function InlinePreview({ study, blocks }: { study: { id: string; title: string; description: string | null }; blocks: StudyBlock[] }) {
+  const [content, setContent] = useState<BlockContent | null>(null);
+  const [run, setRun] = useState(0);
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
-    (async () => {
-      const ua = navigator.userAgent;
-      const isMobile = /Mobi|Android|iPhone/.test(ua);
-      const { data, error } = await supabase
-        .from("sessions")
-        .insert({ study_id: study.id, metadata: { device: isMobile ? "mobile" : "desktop", ua, source: "builder_preview" } })
-        .select("id")
-        .single();
-      if (cancelled) return;
-      if (error || !data) {
-        toast.error(error?.message ?? "Could not start preview session");
-        return;
-      }
-      setSessionId(data.id);
-      setStartedAt(Date.now());
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [study.id]);
+    setContent(null);
+    loadBlockContent(blocks)
+      .then((c) => { if (!cancelled) setContent(c); })
+      .catch(() => toast.error("Couldn't load the preview"));
+    return () => { cancelled = true; };
+  }, [blocks]);
 
-  if (!sessionId) return <p className="py-16 text-center text-base text-muted-foreground">Loading preview…</p>;
+  if (!content) return <p className="py-16 text-base text-muted-foreground">Loading preview…</p>;
+  if (done) {
+    return (
+      <div className="space-y-4 py-6">
+        <p className="text-base text-foreground">Preview complete. Nothing was recorded.</p>
+        <Button variant="outline" onClick={() => { setDone(false); setRun((r) => r + 1); }}>Start again</Button>
+      </div>
+    );
+  }
   return (
-    <BlockRunner study={study} blocks={blocks} sessionId={sessionId} startedAt={startedAt} preview onDone={onSubmitted} />
+    <BlockRunner
+      key={run}
+      study={study}
+      blocks={blocks}
+      sessionId="preview"
+      startedAt={Date.now()}
+      preview
+      memory={{ ...content, onResponse: () => undefined }}
+      onDone={() => setDone(true)}
+    />
   );
 }

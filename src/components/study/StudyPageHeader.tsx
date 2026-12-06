@@ -50,13 +50,15 @@ export function StudyPageHeader<T extends string>({
   shareUrl?: string | null;
   onExport?: (() => void) | null;
   onDelete?: (() => void) | null;
-  onBeforeShare?: () => Promise<void>;
+  /** Saves pending edits and returns anything that must be fixed before the link can be shared. */
+  onBeforeShare?: () => Promise<string[] | void>;
   actions?: ReactNode;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [preparingShare, setPreparingShare] = useState(false);
+  const [issues, setIssues] = useState<string[]>([]);
   const copy = async () => {
     if (!shareUrl) return;
     try { await navigator.clipboard.writeText(shareUrl); }
@@ -75,7 +77,7 @@ export function StudyPageHeader<T extends string>({
         className,
       )}
     >
-      <div className="container max-w-6xl flex min-h-14 flex-wrap items-center justify-between gap-x-3 px-5 sm:px-8">
+      <div className="app-gutter flex min-h-14 flex-wrap items-center justify-between gap-x-3">
         <div className="-ml-3 flex min-w-0 items-center gap-1">
           <Button asChild variant="ghost" className="mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
@@ -87,19 +89,18 @@ export function StudyPageHeader<T extends string>({
                 variant="ghost"
                 key={t.value}
                 type="button"
+                aria-current={active ? "page" : undefined}
                 onClick={() => onTabChange(t.value)}
                 className={cn(
-                  "relative rounded-none px-3 text-base font-medium hover:bg-muted",
-                  active
-                    ? "bg-muted text-foreground"
-                    : "text-foreground",
+                  "relative rounded-none px-3 text-base font-medium hover:bg-transparent",
+                  active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 {t.label}
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-x-0 -bottom-3 h-[2px] bg-foreground",
+                    "absolute inset-x-3 -bottom-3 h-[2px] bg-foreground",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -114,7 +115,7 @@ export function StudyPageHeader<T extends string>({
           {shareUrl && (
             <Button disabled={preparingShare} onClick={async () => {
               setPreparingShare(true);
-              try { await onBeforeShare?.(); setSharing(true); }
+              try { setIssues((await onBeforeShare?.()) || []); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }
               finally { setPreparingShare(false); }
             }}>Share</Button>
@@ -129,12 +130,18 @@ export function StudyPageHeader<T extends string>({
       </div>
       <Dialog open={sharing} onOpenChange={setSharing}>
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
-          <DialogHeader><DialogTitle className="font-sans text-xl font-medium">Share</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle className="font-sans text-xl font-semibold">{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
+          {issues.length ? <>
+            <p className="text-base text-foreground">Participants would hit an unfinished step. Fix these first:</p>
+            <ul className="list-disc space-y-1 pl-5 text-base text-foreground">{issues.map((i) => <li key={i}>{i}</li>)}</ul>
+            <div><Button variant="outline" onClick={() => setSharing(false)}>Back to editing</Button></div>
+          </> : <>
           <Input aria-label="Participant link" readOnly value={shareUrl ?? ""} onFocus={(e) => e.target.select()} />
           <div className="flex flex-wrap gap-2">
             <Button onClick={copy}>{copied ? <Check className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}{copied ? "Copied" : "Copy link"}</Button>
             <Button variant="outline" asChild><a href={shareUrl ?? ""} target="_blank" rel="noreferrer"><ExternalLink className="h-4 w-4" />Open study</a></Button>
           </div>
+          </>}
         </DialogContent>
       </Dialog>
     </div>

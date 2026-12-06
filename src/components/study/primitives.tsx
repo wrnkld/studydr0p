@@ -11,28 +11,23 @@ import { cn } from "@/lib/utils";
 // ---------- Page shell ----------
 
 /**
- * Standard page shell. Replaces `<main className="container py-8 …">` everywhere.
+ * Standard page shell. Full width with the shared app gutters, aligned to the top navigation.
  *
- * `width` controls the max content width. Default is the global container.
  * `space` controls vertical rhythm between immediate children.
  */
 export function PageContainer({
   children,
-  width = "default",
   space = "lg",
   className,
 }: {
   children: React.ReactNode;
-  width?: "default" | "narrow" | "wide";
   space?: "none" | "sm" | "md" | "lg";
   className?: string;
 }) {
   return (
     <main
       className={cn(
-        "container py-10 sm:py-14",
-        width === "narrow" && "max-w-2xl",
-        width === "wide" && "max-w-6xl",
+        "app-gutter py-10 sm:py-14",
         space === "sm" && "space-y-2",
         space === "md" && "space-y-4",
         space === "lg" && "space-y-6",
@@ -74,7 +69,7 @@ export function PageHeader({
             {kicker}
           </div>
         ) : null}
-        <h1 className="text-4xl font-medium leading-tight font-sans">{title}</h1>
+        <h1 className="text-4xl font-semibold leading-tight font-sans">{title}</h1>
         {description ? (
           <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
         ) : null}

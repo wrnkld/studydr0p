@@ -19,12 +19,12 @@ export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selec
   return <Dialog open={open} onOpenChange={setOpen}>
     <DialogTrigger asChild>
       <Button variant={insert ? "ghost" : "outline"} disabled={disabled} aria-label={insert ? "Insert block here" : "Add a block"}
-        className={insert ? "shrink-0 text-foreground" : "px-3 text-base"}>
+        className={insert ? "-ml-3 shrink-0 text-muted-foreground hover:bg-transparent hover:text-foreground focus-visible:text-foreground" : "px-3 text-base"}>
         <Plus className="h-4 w-4" />{insert ? "Insert block" : "Add a block"}
       </Button>
     </DialogTrigger>
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
-      <DialogHeader><DialogTitle className="font-sans text-xl font-medium">Add a block</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle className="font-sans text-xl font-semibold">Add a block</DialogTitle></DialogHeader>
       <section className="space-y-2">
         <h3 className="text-xs font-medium text-muted-foreground">Questions</h3>
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">

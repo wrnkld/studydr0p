@@ -46,7 +46,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
   const finish = async () => {
     if (finishing.current) return;
     finishing.current = true;
-    if (!memory && sessionId !== "preview") {
+    if (!memory) {
       await supabase
         .from("sessions")
         .update({ completed_at: new Date().toISOString(), metadata: { duration_ms: Date.now() - startedAt } })

@@ -32,10 +32,6 @@ interface ResponseRow {
 
 interface Props {
   studyId: string;
-  /** Hint that a response was just submitted — suppress empty state briefly. */
-  pendingResponse?: boolean;
-  /** Called once responses have loaded after a pending submission. */
-  onResponsesLoaded?: () => void;
 }
 
 function EmptyCopyLink({ slug }: { slug: string }) {
@@ -58,7 +54,7 @@ function EmptyCopyLink({ slug }: { slug: string }) {
  * Responses for one study: one section per block, each rendered with that
  * method's existing results screen. Used by the Responses tab in the builder.
  */
-export default function StudyResultsView({ studyId, pendingResponse, onResponsesLoaded }: Props) {
+export default function StudyResultsView({ studyId }: Props) {
   const [study, setStudy] = useState<StudyData | null>(null);
   const [blocks, setBlocks] = useState<StudyBlock[]>([]);
   const [responses, setResponses] = useState<ResponseRow[]>([]);
@@ -121,12 +117,6 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
       supabase.removeChannel(channel);
     };
   }, [studyId]);
-
-  useEffect(() => {
-    if (pendingResponse && responses.length > 0) {
-      onResponsesLoaded?.();
-    }
-  }, [pendingResponse, responses.length, onResponsesLoaded]);
 
   // Legacy rows without a block keep the first block of their kind.
   const ownCards = (b: StudyBlock) =>
@@ -239,7 +229,7 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
         <p className="text-base text-muted-foreground">
-          {pendingResponse ? "Loading responses…" : "Loading…"}
+          Loading…
         </p>
       </div>
     );
@@ -248,17 +238,11 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
   if (responses.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        {pendingResponse ? (
-          <p className="text-base text-muted-foreground">Loading responses…</p>
-        ) : (
-          <>
-            <p className="text-base font-normal text-foreground">No responses yet</p>
-            <p className="mt-1 text-base text-muted-foreground">
-              Share your study link with participants to start collecting data.
-            </p>
-            {study.slug && <EmptyCopyLink slug={study.slug} />}
-          </>
-        )}
+        <p className="text-base font-normal text-foreground">No responses yet</p>
+        <p className="mt-1 text-base text-muted-foreground">
+          Share your study link with participants to start collecting data.
+        </p>
+        {study.slug && <EmptyCopyLink slug={study.slug} />}
       </div>
     );
   }

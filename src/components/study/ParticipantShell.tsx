@@ -24,9 +24,9 @@ export function ParticipantShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-4xl space-y-8", className)}>
+    <div className={cn("w-full max-w-4xl space-y-8", className)}>
       <header className="space-y-3 border-b border-foreground pb-8">
-        <h1 className="text-4xl font-medium leading-tight font-sans text-foreground">
+        <h1 className="text-4xl font-semibold leading-tight font-sans text-foreground">
           {title}
         </h1>
         {description ? (

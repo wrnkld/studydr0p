@@ -48,7 +48,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                   {q.type === "single_choice" ? <CircleDot className="h-4 w-4 shrink-0 text-foreground" /> : <Square className="h-4 w-4 shrink-0 text-foreground" />}
                   <Input
                     aria-label={`Option ${oi + 1}`}
-                    className="h-8 border-0 bg-transparent px-1 text-base shadow-none focus-visible:ring-1"
+                    className="h-8 document-input rounded-none border-0 bg-transparent px-0 text-base shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     value={opt}
                     onChange={(e) => {
                       const opts = [...(q.options ?? [])];
@@ -63,6 +63,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
               <Button
                 variant="ghost"
                 size="sm"
+                className="-ml-3"
                 onClick={() =>
                   updateQuestion(q.id, {
                     options: [

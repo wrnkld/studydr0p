@@ -33,7 +33,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
-        <div className="container flex h-full max-w-6xl items-center gap-3">
+        <div className="app-gutter flex h-full items-center gap-3">
           <Link to="/studies" className="mr-auto font-sans text-xl font-semibold">StudyDrop</Link>
           <Button className="px-3" onClick={() => {
             const destination = "/studies/new";

@@ -59,7 +59,7 @@ export default function Studies() {
   const rowStyle = "study-list-row relative flex min-h-24 items-center gap-4 px-3 py-5 sm:px-5";
   const exampleCount = new Set(WEEKNIGHT_STUDY.seedResponses.map(r => r.session_id)).size;
   const blockCounts = WEEKNIGHT_STUDY.blocks.map(b => WEEKNIGHT_STUDY.seedResponses.filter(r => r.block_id === b.id).length);
-  return <PageContainer width="wide" space="lg">
+  return <PageContainer space="lg">
     <header className="flex items-baseline justify-between pb-8 sm:pb-12">
       <h1 className="text-4xl font-medium">Studies</h1>
       {user && <span className="text-xs tabular-nums">{studies.length} {studies.length === 1 ? "study" : "studies"}</span>}

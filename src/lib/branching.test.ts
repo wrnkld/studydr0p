@@ -24,6 +24,16 @@ describe("branching", () => {
   it("never jumps backwards", () => {
     expect(nextBlockIndex(blocks, 2, { q2: "Back" })).toBe(3);
   });
+  it("falls back to the next block when the target was deleted", () => {
+    const withoutD = blocks.filter((b) => b.id !== "d");
+    expect(nextBlockIndex(withoutD, 0, { q1: "Rarely" })).toBe(1);
+  });
+  it("follows the target by id after reordering", () => {
+    const reordered = [blocks[0], blocks[3], blocks[1], blocks[2]];
+    expect(nextBlockIndex(reordered, 0, { q1: "Rarely" })).toBe(1);
+    const targetFirst = [blocks[3], blocks[0], blocks[1], blocks[2]];
+    expect(nextBlockIndex(targetFirst, 1, { q1: "Rarely" })).toBe(2);
+  });
   it("ends after the last block", () => {
     expect(nextBlockIndex(blocks, 3, {})).toBe(-1);
   });

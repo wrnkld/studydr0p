@@ -12,13 +12,13 @@
 
 @layer base {
   :root {
-    --background: 50.0000 23.0769% 94.9020%;
+    --background: 60 23.8% 95.9%;
     --foreground: 0.0000 0.0000% 9.8039%;
-    --card: 50.0000 23.0769% 94.9020%;
+    --card: 60 23.8% 95.9%;
     --card-foreground: 0.0000 0.0000% 9.8039%;
-    --popover: 50.0000 23.0769% 94.9020%;
+    --popover: 60 23.8% 95.9%;
     --popover-foreground: 0.0000 0.0000% 9.8039%;
-    --primary: 72.0000 89.1892% 63.7255%;
+    --primary: 15.5 100% 56.1%;
     --primary-foreground: 0.0000 0.0000% 9.8039%;
     --secondary: 52.5000 15.3846% 89.8039%;
     --secondary-foreground: 0.0000 0.0000% 9.8039%;
@@ -31,14 +31,16 @@
     --border: 60.0000 9.0909% 78.4314%;
     --input: 60.0000 6.0773% 64.5098%;
     --ring: 0.0000 0.0000% 9.8039%;
-    --chart-1: 72.0000 89.1892% 63.7255%;
+    --chart-1: 15.5 100% 56.1%;
     --chart-2: 0.0000 0.0000% 9.8039%;
-    --chart-3: 76.8000 11.4155% 42.9412%;
-    --chart-4: 74.1176 16.6667% 60.0000%;
-    --chart-5: 80.0000 23.8095% 75.2941%;
-    --chart-6: 128.5714 7.7778% 35.2941%;
-    --chart-7: 90.0000 6.0345% 54.5098%;
-    --chart-8: 80.0000 18.9873% 84.5098%;
+    --chart-3: 226 81% 55%;
+    --chart-4: 171 68% 37%;
+    --chart-5: 43 100% 44%;
+    --chart-6: 260 59% 56%;
+    --chart-7: 333 64% 57%;
+    --chart-8: 60 3% 53%;
+    --heat-hot: 4 90% 50%;
+    --heat-warm: 48 100% 52%;
     --chart-axis: 60.0000 4.4025% 31.1765%;
     --chart-grid: 60.0000 12.8205% 84.7059%;
     --overlay: 0.0000 0.0000% 9.8039%;
@@ -51,7 +53,7 @@
     --card-foreground: 50.0000 23.0769% 94.9020%;
     --popover: 0.0000 0.0000% 14.1176%;
     --popover-foreground: 50.0000 23.0769% 94.9020%;
-    --primary: 72.0000 89.1892% 63.7255%;
+    --primary: 15.5 100% 56.1%;
     --primary-foreground: 0.0000 0.0000% 9.8039%;
     --secondary: 60.0000 4.3478% 18.0392%;
     --secondary-foreground: 50.0000 23.0769% 94.9020%;
@@ -63,15 +65,17 @@
     --destructive-foreground: 50.0000 23.0769% 94.9020%;
     --border: 60.0000 7.3529% 26.6667%;
     --input: 60.0000 7.3892% 39.8039%;
-    --ring: 72.0000 89.1892% 63.7255%;
-    --chart-1: 72.0000 89.1892% 63.7255%;
+    --ring: 15.5 100% 56.1%;
+    --chart-1: 15.5 100% 56.1%;
     --chart-2: 50.0000 23.0769% 94.9020%;
-    --chart-3: 76.8000 11.4155% 42.9412%;
-    --chart-4: 74.1176 16.6667% 60.0000%;
-    --chart-5: 80.0000 23.8095% 75.2941%;
-    --chart-6: 128.5714 7.7778% 35.2941%;
-    --chart-7: 90.0000 6.0345% 54.5098%;
-    --chart-8: 80.0000 18.9873% 84.5098%;
+    --chart-3: 226 81% 55%;
+    --chart-4: 171 68% 37%;
+    --chart-5: 43 100% 44%;
+    --chart-6: 260 59% 56%;
+    --chart-7: 333 64% 57%;
+    --chart-8: 60 3% 53%;
+    --heat-hot: 4 90% 50%;
+    --heat-warm: 48 100% 52%;
     --chart-axis: 60.0000 8.8608% 69.0196%;
     --chart-grid: 60.0000 7.3529% 26.6667%;
     --overlay: 0.0000 0.0000% 9.8039%;
@@ -91,8 +95,12 @@
 }
 
 @layer components {
-  .document-text { letter-spacing: 0; }
-  .document-text:hover:not(:focus) { background-color: hsl(var(--muted)); }
+  /* Editable text reads as document text; a hairline underline marks it as editable on hover and focus. */
+  .app-gutter { width: 100%; padding-left: 1.25rem; padding-right: 1.25rem; }
+  @media (min-width: 1024px) { .app-gutter { padding-left: 2.5rem; padding-right: 2.5rem; } }
+  .document-text, .document-input { letter-spacing: 0; box-shadow: inset 0 -1px 0 transparent; }
+  .document-text:hover, .document-input:hover { box-shadow: inset 0 -1px 0 hsl(var(--input)); }
+  .document-text:focus, .document-input:focus { box-shadow: inset 0 -1px 0 hsl(var(--foreground)); }
   .study-document-section { color: hsl(var(--foreground)); }
   .study-document-section:focus-within { border-color: hsl(var(--foreground)); }
   .study-list-row { position: relative; }

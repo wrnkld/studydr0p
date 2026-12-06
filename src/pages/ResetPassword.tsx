@@ -39,7 +39,7 @@ export default function ResetPassword() {
   };
 
   return (
-    <PageContainer width="narrow">
+    <PageContainer className="max-w-2xl">
       <PageHeader
         title="Set a new password"
         description={
