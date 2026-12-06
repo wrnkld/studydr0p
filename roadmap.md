@@ -1,4 +1,5 @@
 # Tasks
+- [x] Simplify shared tabs so padded tab width equally controls the active underline and compact hover; verify all groups without layout changes.
 - [x] Restrict tab hover to a compact padded label rectangle while preserving baselines, indicators and layout; visually verify all groups.
 - [x] Correct shared tab baselines, label-width indicators and neutral hover; visually verify all states in study, results and authentication.
 - [x] Consolidate Allo typography, compact flat controls and tactile primary buttons; verify loaded font, states and layouts.
