@@ -1,4 +1,5 @@
 # Tasks
+- [x] Correct shared tab baselines, label-width indicators and neutral hover; visually verify all states in study, results and authentication.
 - [x] Consolidate Allo typography, compact flat controls and tactile primary buttons; verify loaded font, states and layouts.
 - [x] Unify study, example, visualization and authentication tabs; verify switching, hover and keyboard focus.
 - [x] Refine Account dividers, legal text width, deletion spacing and back link; remove page Sign out and verify confirmation.

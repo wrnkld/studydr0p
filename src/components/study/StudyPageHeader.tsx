@@ -83,11 +83,11 @@ export function StudyPageHeader<T extends string>({
           <Button asChild variant="ghost" className="-ml-3 mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
           </Button>
-          <Tabs className="min-w-fit flex-1" value={activeTab} onValueChange={value => {
+          <Tabs className="min-w-fit flex-1 self-stretch" value={activeTab} onValueChange={value => {
             const tab = tabs.find(tab => tab.value === value);
             if (tab) onTabChange(tab.value);
           }}>
-            <TabsList aria-label="Study views">
+            <TabsList aria-label="Study views" baseline={false} className="h-14">
               {tabs.map(tab => <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>)}
             </TabsList>
           </Tabs>
