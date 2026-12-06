@@ -11,25 +11,23 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
 import AppShell from "@/components/AppShell";
-import { PaymentTestModeBanner } from "@/components/PaymentTestModeBanner";
 import { StudyToolbarProvider } from "@/components/StudyToolbarContext";
-import Landing from "./pages/Landing";
+import Studies from "./pages/Studies";
+import Legal from "./pages/Legal";
 import ExampleStudy from "./pages/ExampleStudy";
 import NewStudy from "./pages/NewStudy";
 import StudyBuilder from "./pages/StudyBuilder";
 import ParticipantStudy from "./pages/ParticipantStudy";
 import ResetPassword from "./pages/ResetPassword";
 import Unsubscribe from "./pages/Unsubscribe";
-import Checkout from "./pages/Checkout";
-import Account from "./pages/Account";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
 
 function AppEntry() {
-  const { user, loading } = useAuth();
+  const { loading } = useAuth();
   if (loading) return null;
-  return <Navigate to={user ? "/studies" : "/examples/fridge"} replace />;
+  return <Navigate to="/studies" replace />;
 }
 
 const App = () => (
@@ -41,21 +39,20 @@ const App = () => (
         <AuthProvider>
           <StudyToolbarProvider>
             <div className="flex min-h-screen flex-col">
-              <PaymentTestModeBanner />
               <AppShell>
                 <Routes>
                   <Route path="/" element={<AppEntry />} />
-                  <Route path="/home" element={<Landing mode="home" />} />
+                  <Route path="/home" element={<Navigate to="/studies" replace />} />
                   <Route path="/examples/:id" element={<ExampleStudy />} />
                   <Route path="/s/:slug" element={<ParticipantStudy />} />
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/unsubscribe" element={<Unsubscribe />} />
-                  <Route path="/privacy" element={<Navigate to="/home#privacy" replace />} />
-                  <Route path="/terms" element={<Navigate to="/home#terms" replace />} />
-                  <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
-                  <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
+                  <Route path="/privacy" element={<Legal type="privacy" />} />
+                  <Route path="/terms" element={<Legal type="terms" />} />
+                  <Route path="/checkout" element={<Navigate to="/studies" replace />} />
+                  <Route path="/account" element={<Navigate to="/studies" replace />} />
 
-                  <Route path="/studies" element={<ProtectedRoute><Landing mode="studies" /></ProtectedRoute>} />
+                  <Route path="/studies" element={<Studies />} />
                   <Route
                     path="/studies/new"
                     element={<ProtectedRoute><NewStudy /></ProtectedRoute>}

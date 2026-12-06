@@ -1,16 +1,16 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { Home, Layers, PanelLeftClose, PanelLeftOpen, UserRound, LogIn, ChevronUp, CreditCard, LogOut, Trash2 } from "lucide-react";
+import { Layers, PanelLeftClose, PanelLeftOpen, UserRound, LogIn, ChevronUp, LogOut, Trash2 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { EXAMPLE_STUDIES } from "@/lib/exampleStudies";
-import { STUDY_TYPE_ICONS } from "@/lib/studyTypeIcons";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import AuthDialog from "@/components/AuthDialog";
-import NewStudyMenu from "@/components/NewStudyMenu";
-import Account, { type AccountSection } from "@/pages/Account";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "sonner";
+import { Link } from "react-router-dom";
+import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -22,10 +22,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [authDestination, setAuthDestination] = useState("/studies");
   const [personName, setPersonName] = useState("Your account");
-  const [accountSection, setAccountSection] = useState<AccountSection | null>(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    setAccountSection(null);
+    setDeleteOpen(false);
     if (!user) return;
     let cancelled = false;
     setPersonName(user.user_metadata?.full_name || user.user_metadata?.first_name || "Your account");
@@ -53,25 +54,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </NavLink>
       </div>
       <nav aria-label="Main navigation" className="flex-1 overflow-y-auto px-3 py-5">
-        <NavItem to="/home" icon={Home} label="Home" compact={compact} />
-        {user ? <NavItem to="/studies" icon={Layers} label="Studies" compact={compact} /> : null}
-        <NewStudyMenu compact={compact} className="mb-1 w-full" onSelect={type => {
-          const destination = `/studies/new?type=${type}`;
-          user ? navigate(destination) : requestAuth(destination);
-        }} />
-        <div className="mt-8 border-t border-border pt-5">
-          {!compact && <p className="mb-3 px-2 text-xs uppercase text-muted-foreground">Example studies</p>}
-          {EXAMPLE_STUDIES.map(study => {
-            const Icon = STUDY_TYPE_ICONS[study.type];
-            return <Button key={study.id} asChild variant="ghost" className={cn("mb-1 h-10 w-full justify-start rounded-lg px-2 text-left",
-              location.pathname === `/examples/${study.id}` && "bg-accent text-accent-foreground", compact && "justify-center px-0")}
-            >
-              <NavLink to={`/examples/${study.id}`} title={study.title} aria-label={study.title}>
-                <Icon />{!compact && <span className="min-w-0 truncate">{study.title}</span>}
-              </NavLink>
-            </Button>;
-          })}
-        </div>
+        <NavItem to="/studies" icon={Layers} label="Studies" compact={compact} />
       </nav>
       <div className="shrink-0 border-t border-border px-3 py-4">
         {user ? <DropdownMenu>
@@ -81,10 +64,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start">
-            <DropdownMenuItem onSelect={() => { setMobileOpen(false); setAccountSection("billing"); }}><CreditCard />Billing</DropdownMenuItem>
+            <p className="max-w-64 truncate px-2 py-2 text-xs text-muted-foreground">{user.email}</p>
+            <DropdownMenuItem asChild><Link to="/privacy">Privacy</Link></DropdownMenuItem>
+            <DropdownMenuItem asChild><Link to="/terms">Terms</Link></DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onSelect={() => { void signOut().then(() => navigate("/")); }}><LogOut />Sign out</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => { setMobileOpen(false); setAccountSection("account"); }} className="text-destructive"><Trash2 />Delete account</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => { setMobileOpen(false); setDeleteOpen(true); }} className="text-destructive"><Trash2 />Delete account</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu> :
           <Button variant="ghost" className={cn("h-10 w-full justify-start px-2", compact && "justify-center px-0")}
@@ -95,8 +80,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     </div>
   );
   const currentExample = EXAMPLE_STUDIES.find((study) => location.pathname === `/examples/${study.id}`);
-  const pageLabel = currentExample ? currentExample.title : location.pathname === "/home" ? "Home" :
-    location.pathname === "/account" ? "Account info" : location.pathname.startsWith("/studies") ? "Studies" : "StudyDrop";
+  const pageLabel = currentExample ? currentExample.title : location.pathname === "/privacy" ? "Privacy" : location.pathname === "/terms" ? "Terms" : location.pathname.startsWith("/studies") ? "Studies" : "StudyDrop";
 
   return (
     <div className="flex min-h-screen w-full bg-background">
@@ -123,17 +107,36 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </DialogContent>
       </Dialog>
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={() => navigate(authDestination)} />
-      <Dialog open={accountSection !== null} onOpenChange={open => { if (!open) setAccountSection(null); }}>
-        <DialogContent aria-describedby={undefined} className="max-h-[85dvh] overflow-y-auto">
-          <DialogTitle>{personName}</DialogTitle>
-          {accountSection && <Account section={accountSection} />}
-        </DialogContent>
-      </Dialog>
+      <AlertDialog open={deleteOpen} onOpenChange={open => { if (!deleting) setDeleteOpen(open); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
+            <AlertDialogDescription>This will permanently delete your account, all of your studies, and every response. You cannot undo this.</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={async event => {
+                event.preventDefault();
+                setDeleting(true);
+                try {
+                  const { error } = await supabase.functions.invoke("delete-account", { body: {} });
+                  if (error) throw error;
+                  await signOut();
+                  setDeleteOpen(false);
+                  toast.success("Your account has been deleted");
+                  navigate("/studies");
+                } catch { toast.error("Could not delete account. Try again."); }
+                finally { setDeleting(false); }
+              }}>{deleting ? "Deleting…" : "Delete account"}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
 
-function NavItem({ to, icon: Icon, label, compact }: { to: string; icon: typeof Home; label: string; compact: boolean }) {
+function NavItem({ to, icon: Icon, label, compact }: { to: string; icon: typeof Layers; label: string; compact: boolean }) {
   return <Button asChild variant="ghost" className="mb-1 h-10 w-full justify-start rounded-lg px-2">
     <NavLink to={to} end title={compact ? label : undefined} className={({ isActive }) => cn(isActive && "bg-accent text-accent-foreground", compact && "justify-center")}>
       <Icon />{!compact && label}

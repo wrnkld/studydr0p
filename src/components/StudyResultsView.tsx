@@ -18,13 +18,8 @@ import SurveyResults from "@/pages/results/SurveyResults";
 import CardSortResults from "@/pages/results/CardSortResults";
 import TreeTestResults from "@/pages/results/TreeTestResults";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
-import { BarChart3, Link as LinkIcon, Check, Lock } from "lucide-react";
+import { Link as LinkIcon, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { REFUND_NOTE } from "@/lib/limits";
-import { usePaid } from "@/hooks/usePaid";
-import { useAuth } from "@/hooks/useAuth";
-import { useNavigate } from "react-router-dom";
-import { startCheckout } from "@/lib/startCheckout";
 
 interface StudyData {
   id: string;
@@ -274,28 +269,7 @@ export default function StudyResultsView({ studyId, showHeader = true, pendingRe
     URL.revokeObjectURL(url);
   };
 
-  const { isPaid, loading: paidLoading } = usePaid();
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [unlocking, setUnlocking] = useState(false);
-  const locked = !paidLoading && !isPaid && responses.length > 0;
-
-  // Show a success toast when returning from Stripe checkout
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("checkout") === "success") {
-      toast.success("Thanks for paying! You now have unlimited studies and responses.");
-      params.delete("checkout");
-      const newUrl = `${window.location.pathname}${params.toString() ? "?" + params.toString() : ""}`;
-      window.history.replaceState({}, "", newUrl);
-    }
-  }, []);
-
-  const canExport =
-    !!study &&
-    !locked &&
-    responses.length > 0 &&
-    responses.length > 0;
+  const canExport = !!study && responses.length > 0;
 
   const { setExportCsv } = useStudyToolbar();
   useEffect(() => {
@@ -333,41 +307,6 @@ export default function StudyResultsView({ studyId, showHeader = true, pendingRe
           <div className="flex flex-col items-center justify-center py-16 text-center">
             <p className="text-base text-muted-foreground">Loading responses…</p>
           </div>
-        ) : locked ? (
-          <div className="mx-auto flex max-w-md flex-col items-center px-4 py-12 text-center">
-            <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-muted">
-              <Lock className="h-4 w-4 text-foreground" strokeWidth={1.5} />
-            </div>
-            <h3 className="font-serif text-2xl font-bold tracking-tight text-foreground">
-               Pay to view your results
-            </h3>
-            <p className="mt-2 text-base text-muted-foreground">
-              $129 per year for unlimited studies and unlimited participant responses.
-            </p>
-            <Button
-              size="sm"
-              className="mt-5"
-              disabled={unlocking}
-              onClick={async () => {
-                if (!user) return;
-                setUnlocking(true);
-                try {
-                  await startCheckout({
-                    userId: user.id,
-                    email: user.email ?? undefined,
-                    returnTo: `/studies/${study.id}?tab=results`,
-                  });
-                } catch (e) {
-                  setUnlocking(false);
-                  toast.error((e as Error).message);
-                }
-              }}
-            >
-               {unlocking ? "Loading…" : "Pay — $129/yr"}
-            </Button>
-            <p className="mt-3 text-base text-muted-foreground">{REFUND_NOTE}</p>
-          </div>
-
         ) : (
           <div>
             {study.type === "survey" && (
