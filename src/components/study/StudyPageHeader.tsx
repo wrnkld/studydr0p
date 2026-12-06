@@ -114,7 +114,7 @@ export function StudyPageHeader<T extends string>({
       </div>
       <Dialog open={sharing} onOpenChange={setSharing}>
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
-          <DialogHeader><DialogTitle className="font-sans text-xl font-semibold">{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle className="font-sans text-xl font-medium">{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
           {issues.length ? <>
             <p className="text-base text-foreground">Participants would hit an unfinished step. Fix these first:</p>
             <ul className="list-disc space-y-1 pl-5 text-base text-foreground">{issues.map((i) => <li key={i}>{i}</li>)}</ul>

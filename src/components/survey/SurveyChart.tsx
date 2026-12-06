@@ -252,13 +252,11 @@ export function ScaleChart({
           <XAxis
             dataKey="score"
             stroke={AXIS_COLOR}
-            fontSize={16}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
             stroke={AXIS_COLOR}
-            fontSize={16}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}

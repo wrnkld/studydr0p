@@ -254,7 +254,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             ))}
           </ul>
         )}
-        <Button variant="outline" size="sm" onClick={addCard} className="self-start">
+        <Button variant="outline" onClick={addCard} className="self-start">
           <Plus className="h-4 w-4" strokeWidth={1.5} />Add card
         </Button>
       </section>
@@ -279,7 +279,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
               ))}
             </ul>
           )}
-          <Button variant="outline" size="sm" onClick={addCategory} className="self-start">
+          <Button variant="outline" onClick={addCategory} className="self-start">
             <Plus className="h-4 w-4" strokeWidth={1.5} />Add category
           </Button>
         </section>

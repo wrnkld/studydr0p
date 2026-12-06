@@ -9,8 +9,9 @@ export default {
       xs: ["14px", { lineHeight: "20px" }],
       base: ["16px", { lineHeight: "24px" }],
       xl: ["24px", { lineHeight: "32px" }],
-      "4xl": ["36px", { lineHeight: "44px" }],
+      "4xl": ["32px", { lineHeight: "40px" }],
     },
+    fontWeight: { normal: "400", medium: "500" },
     container: {
       center: true,
       padding: "1.5rem",
@@ -74,7 +75,10 @@ export default {
         md: "var(--radius)",
         sm: "var(--radius)",
       },
-
+      boxShadow: {
+        "primary-rest": "var(--shadow-primary-rest)",
+        "primary-hover": "var(--shadow-primary-hover)",
+      },
     },
   },
   plugins: [require("tailwindcss-animate")],

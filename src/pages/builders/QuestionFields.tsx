@@ -62,7 +62,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
               ))}
               <Button
                 variant="ghost"
-                size="sm"
+               
                 className="-ml-3"
                 onClick={() =>
                   updateQuestion(q.id, {

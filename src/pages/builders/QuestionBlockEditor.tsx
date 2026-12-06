@@ -93,7 +93,7 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
               </div>
             );
           })}
-          <Button variant="ghost" size="sm" className="-ml-3 text-foreground" onClick={() => setAddingLogic((v) => !v)}>
+          <Button variant="ghost" className="-ml-3 text-foreground" onClick={() => setAddingLogic((v) => !v)}>
             <Plus className="h-4 w-4" />{addingLogic ? "Done adding logic" : "Add logic"}
           </Button>
         </div>

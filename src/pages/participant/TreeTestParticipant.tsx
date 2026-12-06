@@ -281,7 +281,7 @@ export default function TreeTestParticipant({
       {selectedNode && (
         <div className="pt-2">
           <Button
-            size="sm"
+           
             onClick={confirmSelection}
             disabled={submitting}
           >

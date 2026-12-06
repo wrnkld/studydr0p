@@ -295,7 +295,7 @@ export default function CardSortParticipant({
           </div>
 
           {study.config.sort_type === "open" && (
-            <Button variant="outline" size="sm" onClick={addOpenCategory}>
+            <Button variant="outline" onClick={addOpenCategory}>
               <Plus className="h-4 w-4" strokeWidth={1.5} />Add category
             </Button>
           )}

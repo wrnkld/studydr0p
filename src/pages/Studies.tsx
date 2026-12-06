@@ -65,7 +65,7 @@ export default function Studies() {
   });
   const sortHeader = (key: SortKey, label: string) => {
     const Icon = sortKey !== key ? ArrowUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
-    return <Button variant="ghost" size="sm" className="px-2 text-base text-foreground"
+    return <Button variant="ghost" className="px-2 text-base text-foreground"
       onClick={() => { setSortKey(key); setSortDir(sortKey === key && sortDir === "asc" ? "desc" : "asc"); }}>
       {label}<Icon className="h-4 w-4" />
     </Button>;

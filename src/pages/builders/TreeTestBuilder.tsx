@@ -444,7 +444,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
         )}
 
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={() => addNode(null)}>
+          <Button variant="outline" onClick={() => addNode(null)}>
             <Plus className="h-4 w-4" strokeWidth={1.5} />Add top-level node
           </Button>
         </div>
@@ -496,7 +496,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
         </ul>
 
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="sm" onClick={addTask}>
+          <Button variant="outline" onClick={addTask}>
             <Plus className="h-4 w-4" strokeWidth={1.5} />Add task
           </Button>
         </div>

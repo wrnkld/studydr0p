@@ -44,7 +44,9 @@
     --chart-axis: 60.0000 4.4025% 31.1765%;
     --chart-grid: 60.0000 12.8205% 84.7059%;
     --overlay: 0.0000 0.0000% 9.8039%;
-    --radius: 2px;
+    --shadow-primary-rest: 3px 3px 0 hsl(var(--primary-foreground));
+    --shadow-primary-hover: 4px 4px 0 hsl(var(--primary-foreground));
+    --radius: 0px;
   }
   .dark {
     --background: 0.0000 0.0000% 9.8039%;
@@ -85,12 +87,14 @@
     @apply bg-background font-sans text-base text-foreground;
     letter-spacing: 0;
     font-optical-sizing: auto;
+    font-variant-numeric: tabular-nums;
     font-variation-settings: 'ROND' 15;
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
   svg.lucide { stroke-width: 1.5 !important; }
   button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  button, input, select, textarea { font-variant-numeric: inherit; }
 }
 
 @layer components {
@@ -107,5 +111,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0s !important; }
 }

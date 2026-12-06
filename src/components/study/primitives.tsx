@@ -69,7 +69,7 @@ export function PageHeader({
             {kicker}
           </div>
         ) : null}
-        <h1 className="text-4xl font-semibold leading-tight font-sans">{title}</h1>
+        <h1 className="text-4xl font-medium leading-tight font-sans">{title}</h1>
         {description ? (
           <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
         ) : null}
