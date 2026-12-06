@@ -22,7 +22,7 @@ import {
 import { toast } from "sonner";
 import { submitErrorMessage } from "@/lib/submitError";
 import { Plus, X } from "lucide-react";
-import { Chip, Frame, Kicker } from "@/components/study/primitives";
+import { Chip, Kicker } from "@/components/study/primitives";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -252,7 +252,7 @@ export default function CardSortParticipant({
   };
 
   if (loading) {
-    return <p className="text-base text-muted-foreground">Loading…</p>;
+    return <p className="text-base text-foreground">Loading…</p>;
   }
 
   const cardById = (id: string) => cards.find((c) => c.id === id);
@@ -295,7 +295,7 @@ export default function CardSortParticipant({
 
           {study.config.sort_type === "open" && (
             <Button variant="outline" size="sm" onClick={addOpenCategory}>
-              <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add category
+              <Plus className="h-4 w-4" strokeWidth={1.5} />Add category
             </Button>
           )}
         </div>
@@ -346,7 +346,7 @@ function PoolZone({
   return (
     <div ref={setNodeRef} className="space-y-3">
       <Kicker>{label}</Kicker>
-      <div className={cn("transition-colors rounded-lg -mx-2 px-2 py-1", isOver && "bg-muted/50")}>
+      <div className={cn("rounded-lg -mx-2 px-2 py-1", isOver && "bg-muted")}>
         {children}
       </div>
     </div>
@@ -378,10 +378,10 @@ function CategoryZone({
     <div
       ref={setNodeRef}
       className={cn(
-        "rounded-lg p-3 transition-colors min-h-[88px] flex",
-        !showSolid && "border border-dashed border-foreground/20",
+        "rounded-lg p-3 min-h-[88px] flex",
+        !showSolid && "border border-dashed border-border",
         showSolid && "border border-foreground bg-card",
-        isOver && "bg-muted/70",
+        isOver && "bg-muted",
       )}
     >
       <div className="flex w-full flex-col gap-2">
@@ -391,10 +391,10 @@ function CategoryZone({
               value={label}
               onChange={(e) => onRename(e.target.value)}
               placeholder="Category name"
-              className="h-10 text-base"
+              className="h-8 text-base"
             />
             <IconButton label="Remove category" onClick={onRemove}>
-              <X className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </IconButton>
           </div>
         ) : (
@@ -402,7 +402,7 @@ function CategoryZone({
         )}
         {isEmpty ? (
           <div className="flex flex-1 items-center justify-center py-3">
-            <span className="text-base text-muted-foreground font-normal">
+            <span className="text-base text-foreground font-normal">
               Drop cards here
             </span>
           </div>

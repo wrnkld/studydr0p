@@ -2,7 +2,7 @@
 //
 // Rules:
 //   - Frames (rounded-lg): every interactive surface — inputs, options, cards, scale numbers
-//   - rounded-full is reserved for buttons and status dots only
+//   - rounded-full is reserved for status dots only
 //   - All colors via design tokens (hsl(var(--*))). No hardcoded colors here.
 
 import * as React from "react";
@@ -30,9 +30,9 @@ export function PageContainer({
   return (
     <main
       className={cn(
-        "container py-8",
+        "container py-10 sm:py-14",
         width === "narrow" && "max-w-2xl",
-        width === "wide" && "max-w-5xl",
+        width === "wide" && "max-w-6xl",
         space === "sm" && "space-y-2",
         space === "md" && "space-y-4",
         space === "lg" && "space-y-6",
@@ -74,7 +74,7 @@ export function PageHeader({
             {kicker}
           </div>
         ) : null}
-        <h1 className="text-4xl font-semibold leading-tight font-serif">{title}</h1>
+        <h1 className="text-4xl font-medium leading-tight font-sans">{title}</h1>
         {description ? (
           <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
         ) : null}
@@ -102,9 +102,9 @@ export function SectionHeader({
   className?: string;
 }) {
   return (
-    <div className={cn("border-b border-border/70 pb-3", className)}>
+    <div className={cn("pb-2", className)}>
       {kicker ? <ResultLabel>{kicker}</ResultLabel> : null}
-      <h3 className="mt-1.5 text-base font-normal ">{title}</h3>
+      <h3 className="mt-1.5 text-xl font-medium leading-tight">{title}</h3>
     </div>
   );
 }
@@ -165,7 +165,7 @@ export const Frame = React.forwardRef<
     <div
       ref={ref}
       className={cn(
-        "rounded-lg border border-border/70 bg-card p-4 transition-colors",
+        "rounded-lg border border-border bg-card p-4",
         active && "bg-muted/70 border-border",
         className,
       )}
@@ -196,7 +196,7 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("relative py-2", className)}>
+    <div className={cn("relative border-l border-border pl-5 py-2", className)}>
       <ResultLabel>{label}</ResultLabel>
       <div
         className="mt-1 text-4xl font-normal tabular-nums text-foreground"
@@ -272,12 +272,12 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         type="button"
         className={cn(
           // base
-          "inline-flex items-center justify-center rounded-lg border bg-background text-base font-normal select-none transition-colors",
+          "inline-flex items-center justify-center rounded-lg border bg-background text-base font-normal select-none",
           "hover:bg-accent hover:text-accent-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",
           // size
-          size === "icon" ? "h-8 w-8 px-0" : "px-4 py-1.5",
+          size === "icon" ? "h-8 w-8 px-0" : "min-h-8 px-3 py-1",
           // block
           block && "w-full justify-start",
           // selected — inverted fill via tokens

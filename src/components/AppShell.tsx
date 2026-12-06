@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, LogIn, Plus, LogOut, UserRound } from "lucide-react";
+import { ChevronDown, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -33,23 +33,23 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
-        <div className="container flex h-full max-w-5xl items-center gap-2">
-          <Link to="/studies" className="mr-auto font-serif text-base font-semibold">StudyDrop</Link>
-          <Button variant="ghost" className="h-10 px-2" onClick={() => {
+        <div className="container flex h-full max-w-6xl items-center gap-3">
+          <Link to="/studies" className="mr-auto font-sans text-xl font-semibold">StudyDrop</Link>
+          <Button className="px-3" onClick={() => {
             const destination = "/studies/new";
             user ? navigate(destination) : requestAuth(destination);
-          }}><Plus />New study</Button>
+          }}>New study</Button>
           {user ? <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-10 max-w-48 px-2" aria-label={personName}>
-                <UserRound /><span className="hidden min-w-0 truncate sm:inline">{personName}</span><ChevronDown />
+              <Button variant="ghost" className="max-w-48 px-2" aria-label={personName}>
+                <span className="hidden min-w-0 truncate sm:inline">{personName}</span><UserRound className="sm:hidden" /><ChevronDown className="hidden sm:block" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem asChild><Link to="/account"><UserRound />Account</Link></DropdownMenuItem>
               <DropdownMenuItem onSelect={() => { void signOut().then(() => navigate("/studies")); }}><LogOut />Sign out</DropdownMenuItem>
             </DropdownMenuContent>
-          </DropdownMenu> : <Button variant="ghost" className="h-10 px-2" onClick={() => requestAuth("/studies")}><LogIn />Sign in</Button>}
+          </DropdownMenu> : <Button variant="ghost" className="px-2" onClick={() => requestAuth("/studies")}>Sign in</Button>}
         </div>
       </header>
       {children}

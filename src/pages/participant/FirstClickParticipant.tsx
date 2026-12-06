@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { FirstClickConfig } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Kicker } from "@/components/study/primitives";
 import { toast } from "sonner";
 import { submitErrorMessage } from "@/lib/submitError";
 
@@ -123,7 +122,7 @@ export default function FirstClickParticipant({
 
   if (!cfg.image_url) {
     return (
-      <p className="text-base text-muted-foreground">No image uploaded yet.</p>
+      <p className="text-base text-foreground">No image uploaded yet.</p>
     );
   }
 
@@ -131,8 +130,7 @@ export default function FirstClickParticipant({
     <div className="space-y-6">
       {cfg.task && (
         <div className="space-y-2">
-          <Kicker>Task</Kicker>
-          <h3 className="text-base font-normal ">{cfg.task}</h3>
+          <h3 className="text-xl font-medium">{cfg.task}</h3>
         </div>
       )}
 
@@ -153,7 +151,7 @@ export default function FirstClickParticipant({
             className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
             style={{ left: `${click.xPct}%`, top: `${click.yPct}%` }}
           >
-            <span className="block h-4 w-4 rounded-full bg-primary ring-2 ring-background shadow-md" />
+            <span className="block h-4 w-4 rounded-full bg-primary ring-2 ring-background" />
           </span>
         )}
       </div>

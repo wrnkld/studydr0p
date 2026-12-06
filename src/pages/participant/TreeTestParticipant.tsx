@@ -107,7 +107,7 @@ export default function TreeTestParticipant({
     for (const n of nodes ?? []) {
       const key = n.parent_id;
       if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push(n);
+      map.get(key)?.push(n);
     }
     for (const [, list] of map) list.sort((a, b) => a.position - b.position);
     return map;
@@ -202,7 +202,7 @@ export default function TreeTestParticipant({
   if (!nodes) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="text-base text-muted-foreground">Loading…</div>
+        <div className="text-base text-foreground">Loading…</div>
       </div>
     );
   }
@@ -210,7 +210,7 @@ export default function TreeTestParticipant({
   if (!currentTask) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="text-base text-muted-foreground">No tasks configured.</div>
+        <div className="text-base text-foreground">No tasks configured.</div>
       </div>
     );
   }
@@ -222,7 +222,7 @@ export default function TreeTestParticipant({
       <ul
         className={
           depth === 0
-            ? "divide-y divide-border rounded-lg border border-border bg-card"
+            ? "divide-y divide-border border-y border-border"
             : "border-l border-border"
         }
       >
@@ -234,14 +234,14 @@ export default function TreeTestParticipant({
           return (
             <li key={n.id}>
               <div
-                className={`flex items-center gap-2 px-3 py-2 ${depth > 0 ? "ml-4" : ""}`}
+                className={`flex items-center gap-2 py-1 ${depth > 0 ? "ml-4" : ""}`}
               >
-                <button
+                <Button variant="ghost"
                   type="button"
                   onClick={() => handleNodeClick(n)}
-                  className={`flex flex-1 items-center gap-2 rounded-lg px-2 py-1.5 text-left text-base transition-colors ${
+                  className={`flex flex-1 justify-start items-center gap-2 px-3 text-left text-base ${
                     isSelected
-                      ? "bg-accent ring-2 ring-ring"
+                      ? "bg-muted"
                       : "hover:bg-accent"
                   }`}
                 >
@@ -255,7 +255,7 @@ export default function TreeTestParticipant({
                     <span className="inline-block w-4 shrink-0" />
                   )}
                   <span className="text-foreground">{n.label}</span>
-                </button>
+                </Button>
               </div>
               {hasKids && isOpen && (
                 <div className="pb-2 pl-4">{renderTree(n.id, depth + 1)}</div>

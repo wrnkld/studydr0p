@@ -78,9 +78,9 @@ export default function SurveyResults({ studyId, config, responses }: Props) {
     <div className="space-y-8">
 
       {summaries.map(({ q, counts, texts }, i) => (
-        <section key={q.id} className="space-y-4">
+        <section key={q.id} className="space-y-6">
           <SectionHeader
-            kicker={`Question ${i + 1}`}
+
             title={q.label || q.id}
           />
           <QuestionViz q={q} counts={counts} texts={texts} total={total} />

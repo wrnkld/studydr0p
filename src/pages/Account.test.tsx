@@ -1,9 +1,9 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-const mocks = vi.hoisted(() => ({ invoke: vi.fn(), signOut: vi.fn() }));
+const mocks = vi.hoisted(() => ({ invoke: vi.fn(), signOut: vi.fn(), user: { id: "test-user", email: "test@example.test" } }));
 vi.mock("@/integrations/supabase/client", () => ({ supabase: { functions: { invoke: mocks.invoke }, from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { first_name: "Test", last_name: "Person" } }) }) }) }) } }));
-vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: { id: "test-user", email: "test@example.test" }, signOut: mocks.signOut }) }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ user: mocks.user, signOut: mocks.signOut }) }));
 import Account from "@/pages/Account";
 import { TooltipProvider } from "@/components/ui/tooltip";
 

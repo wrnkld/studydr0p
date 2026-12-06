@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FirstClickConfig } from "@/lib/types";
 import { Stat, StatGrid } from "@/components/study/primitives";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface ResponseRow {
@@ -101,9 +102,10 @@ export default function FirstClickResults({
       const x = (p.xPct / 100) * w;
       const y = (p.yPct / 100) * h;
       const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
-      grad.addColorStop(0, "rgba(239, 68, 68, 0.55)");
-      grad.addColorStop(0.5, "rgba(245, 158, 11, 0.28)");
-      grad.addColorStop(1, "rgba(59, 130, 246, 0)");
+      const accent = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim();
+      grad.addColorStop(0, `hsl(${accent} / 0.65)`);
+      grad.addColorStop(0.5, `hsl(${accent} / 0.3)`);
+      grad.addColorStop(1, `hsl(${accent} / 0)`);
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -148,21 +150,21 @@ export default function FirstClickResults({
         />
       </StatGrid>
 
-      <div className="inline-flex items-center gap-1 rounded-lg bg-muted p-1">
+      <div className="inline-flex items-center gap-1 border-b border-border">
         {(["heatmap", "dots"] as const).map((v) => (
-          <button
+          <Button variant="ghost"
             key={v}
             type="button"
             onClick={() => setView(v)}
             className={cn(
-              "rounded-lg px-3 py-1.5 text-base font-normal capitalize transition-all",
+              "rounded-none px-3 text-base font-medium capitalize",
               view === v
-                ? "bg-background text-foreground shadow-sm"
+                ? "border-b-2 border-foreground text-foreground"
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
             {v === "heatmap" ? "Heatmap" : "Clicks"}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -181,7 +183,7 @@ export default function FirstClickResults({
         {/* Correct zone outline */}
         {zone && (
           <div
-            className="pointer-events-none absolute border-2 border-emerald-500/80 bg-emerald-500/5"
+            className="pointer-events-none absolute border-2 border-primary bg-primary/10"
             style={{
               left: `${zone.x}%`,
               top: `${zone.y}%`,
@@ -210,8 +212,8 @@ export default function FirstClickResults({
               >
                 <span
                   className={
-                    "block h-3 w-3 rounded-full ring-2 ring-background shadow-md " +
-                    (p.inZone ? "bg-emerald-500" : "bg-rose-500")
+                    "block h-3 w-3 rounded-full ring-2 ring-background " +
+                    (p.inZone ? "bg-primary" : "bg-destructive")
                   }
                 />
                 <span className="sr-only">Click {i + 1}</span>

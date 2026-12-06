@@ -16,17 +16,16 @@ const Toaster = ({ ...props }: ToasterProps) => {
         info: <Info className="h-4 w-4" strokeWidth={1.5} />,
         loading: <LoaderCircle className="h-4 w-4 animate-spin" strokeWidth={1.5} />,
       }}
-      style={{ fontFamily: "'Calibre', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
       toastOptions={{
         classNames: {
           toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg group-[.toaster]:text-base group-[.toaster]:!font-normal",
+            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-none group-[.toaster]:rounded-lg group-[.toaster]:font-sans group-[.toaster]:text-base group-[.toaster]:!font-normal",
           title: "text-base !font-normal",
-          description: "text-base !font-normal text-muted-foreground",
+          description: "text-base !font-normal text-foreground",
           actionButton: "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
+          cancelButton: "group-[.toast]:bg-muted group-[.toast]:text-foreground",
         },
       }}
       {...props}

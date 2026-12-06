@@ -326,7 +326,7 @@ export default function StudyBuilder() {
     return (
       <>
         <div aria-hidden className="sticky top-16 z-30 w-full border-b border-border bg-card">
-          <div className="container h-16 max-w-5xl" />
+          <div className="container h-14 max-w-6xl" />
         </div>
         <PageContainer width="wide">
           <p className="py-24 text-center text-base text-muted-foreground">Loading…</p>
@@ -357,10 +357,10 @@ export default function StudyBuilder() {
         onDelete={() => setConfirmDelete(true)}
       />
       <PageContainer width="wide" space="md" className="px-5 sm:px-8">
-        <div className="mx-auto w-full max-w-3xl">
+        <div className="mx-auto w-full max-w-4xl">
           <div className={activeTab === "build" ? "" : "hidden"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>
-              <p aria-live="polite" className="mb-6 flex h-5 items-center gap-2 text-xs text-muted-foreground">
+              <p aria-live="polite" className="mb-5 flex h-8 items-center justify-end gap-2 text-xs text-foreground">
                 {saveStatus === "error" ? (
                   <>
                     Couldn't save
@@ -372,20 +372,20 @@ export default function StudyBuilder() {
                   "Saving…"
                 )}
               </p>
-              <div className="space-y-3">
+              <div className="space-y-3 pb-8">
                 <DocumentText title label="Title" value={title} placeholder="Untitled"
                   onChange={(value) => { setTitle(value); markDirty(); }} />
                 <DocumentText label="Description" value={description} placeholder="Add a description for participants"
                   className="text-base font-normal" onChange={(value) => { setDescription(value); markDirty(); }} />
               </div>
 
-              <div className="mt-8">
+              <div className="mt-2">
                 {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article className="study-document-section py-6 sm:py-8" aria-label={`Block ${i + 1}`}>
-                      <div className="mb-4 flex items-center gap-1">
-                        <p className="mr-auto text-base font-normal text-muted-foreground">
+                    <article className="study-document-section border-t border-border py-8 sm:py-10" aria-label={`Block ${i + 1}`}>
+                      <div className="mb-6 flex items-center gap-1">
+                        <p className="mr-auto text-xs font-medium text-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
                         </p>
                         <IconButton label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconButton>
@@ -401,7 +401,7 @@ export default function StudyBuilder() {
                     {i < blocks.length - 1 && <InsertBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />}
                   </div>
                 ))}
-                <div className="pt-6"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
+                <div className="border-t border-border pt-6"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
               </div>
             </BlockSaveProvider>
           </div>
@@ -506,9 +506,9 @@ function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: {
 
 /** Every boundary, including before the first block, uses the same picker. */
 function InsertBlock({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
-  return <div className="flex items-center gap-3 py-1">
+  return <div className="flex items-center gap-3 py-2">
     <BlockPicker insert onAdd={onAdd} disabled={disabled} />
-    <div className="h-px flex-1 bg-border" />
+
   </div>;
 }
 

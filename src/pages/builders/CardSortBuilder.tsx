@@ -202,7 +202,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
   
 
   if (loadingChildren) {
-    return <p className="py-6 text-base text-muted-foreground">Loading…</p>;
+    return <p className="py-6 text-base text-foreground">Loading…</p>;
   }
 
 
@@ -210,38 +210,38 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
     <div className="space-y-6">
 
       <section className="space-y-4">
-        <div className="space-y-2">
+        <div className="space-y-3">
           <Label>Sort type</Label>
           <RadioGroup
             value={sortType}
             onValueChange={(v) => setSortType(v as "open" | "closed")}
-            className="gap-2"
+            className="flex flex-wrap gap-6"
           >
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
               <RadioGroupItem value="open" id={`${blockId}-sort-open`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-normal">Open</span>
-                <span className="text-base text-muted-foreground">Participants name categories</span>
+                <span className="text-base text-foreground">Participants name categories</span>
               </span>
             </label>
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
               <RadioGroupItem value="closed" id={`${blockId}-sort-closed`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-normal">Closed</span>
-                <span className="text-base text-muted-foreground">You define categories</span>
+                <span className="text-base text-foreground">You define categories</span>
               </span>
             </label>
           </RadioGroup>
         </div>
       </section>
 
-      <section className="space-y-2">
-        <div><h3 className="text-xl font-normal">Cards</h3></div>
+      <section className="space-y-3">
+        <div><h3 className="text-xl font-medium">Cards</h3></div>
         {cards.length > 0 && (
-          <ul className="space-y-3">
+          <ul className="divide-y divide-border border-y border-border">
             {cards.map((c, i) => (
-              <li key={c.id} className="flex items-center gap-2">
-                <div className="w-6 text-base text-muted-foreground">{i + 1}.</div>
+              <li key={c.id} className="flex items-center gap-2 py-2">
+                <div className="w-6 text-base text-foreground">{i + 1}.</div>
                 <Input
                   className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
                   aria-label={`Card ${i + 1}`}
@@ -255,18 +255,18 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
           </ul>
         )}
         <Button variant="outline" size="sm" onClick={addCard} className="self-start">
-          <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add card
+          <Plus className="h-4 w-4" strokeWidth={1.5} />Add card
         </Button>
       </section>
 
       {sortType === "closed" && (
-        <section className="space-y-2">
-          <div><h3 className="text-xl font-normal">Categories</h3></div>
+        <section className="space-y-3">
+          <div><h3 className="text-xl font-medium">Categories</h3></div>
           {categories.length > 0 && (
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               {categories.map((c, i) => (
-                <li key={c.id} className="flex items-center gap-2">
-                  <div className="w-6 text-base text-muted-foreground">{i + 1}.</div>
+                <li key={c.id} className="flex items-center gap-2 py-2">
+                  <div className="w-6 text-base text-foreground">{i + 1}.</div>
                   <Input
                     className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
                     aria-label={`Category ${i + 1}`}
@@ -280,7 +280,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             </ul>
           )}
           <Button variant="outline" size="sm" onClick={addCategory} className="self-start">
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add category
+            <Plus className="h-4 w-4" strokeWidth={1.5} />Add category
           </Button>
         </section>
       )}

@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { FirstClickConfig, FirstClickZone } from "@/lib/types";
-import { ImageIcon, Upload, Trash2, Eraser } from "lucide-react";
+import { Upload, Trash2, Eraser } from "lucide-react";
 import { SectionHeader } from "@/components/study/primitives";
 import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 
@@ -170,7 +170,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
                 />
               )}
             </div>
-            <p className="text-base text-muted-foreground">
+            <p className="text-base text-foreground">
               Click and drag on the image to mark the correct click zone.
               {zone ? " Drag again to redraw." : ""}
             </p>
@@ -193,11 +193,9 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
             variant="outline"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="flex h-auto w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 px-6 py-12 text-base text-muted-foreground transition-colors hover:bg-muted/60"
+            className="w-fit"
           >
-            <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
-            <span>{uploading ? "Uploading…" : "Click to upload an image"}</span>
-            <span className="text-base">PNG or JPG, up to 10 MB</span>
+            <span>{uploading ? "Uploading…" : "Upload image"}</span>
           </Button>
         )}
         <input

@@ -6,7 +6,7 @@ export default function Legal({ type }: { type: "privacy" | "terms" }) {
   useDocumentTitle(`${title} · StudyDrop`);
   return <PageContainer width="wide" space="md">
     <PageHeader title={title} />
-    <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+    <div className="space-y-4 text-base leading-relaxed text-foreground">
       {type === "privacy" ? <>
         <p>We collect your email, the studies you create, and the responses they receive. We use this only to run StudyDrop and show your results.</p>
         <p>We do not sell data or run ads.</p>

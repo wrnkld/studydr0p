@@ -110,7 +110,7 @@ function SortableNode({
           <Button
             variant="ghost"
             size="icon"
-            className="cursor-grab touch-none text-muted-foreground hover:text-foreground"
+            className="cursor-grab touch-none text-foreground hover:text-foreground"
             {...attributes}
             {...listeners}
             aria-label="Drag to reorder"
@@ -141,14 +141,14 @@ function SortableNode({
           <TooltipContent side="bottom">{isCollapsed ? "Expand" : "Collapse"}</TooltipContent>
         </Tooltip>
       ) : (
-        <span className="inline-block w-11 shrink-0" />
+        <span className="inline-block w-8 shrink-0" />
       )}
 
       <Input
         placeholder="Node label"
         value={node.label}
         onChange={(e) => onUpdate(e.target.value)}
-        className="h-10 border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+        className="h-8 border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
       />
 
       <Tooltip>
@@ -365,7 +365,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
   useRegisterBlockSave(blockId, save, loadingChildren ? undefined : { tasks, nodes });
 
   if (loadingChildren) {
-    return <p className="py-6 text-base text-muted-foreground">Loading…</p>;
+    return <p className="py-6 text-base text-foreground">Loading…</p>;
   }
 
   const nodeLabel = (id: string) => nodes.find((n) => n.id === id)?.label || id;
@@ -431,7 +431,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     <div className="space-y-6">
       {/* Tree structure */}
       <section className="space-y-4">
-        <h2 className="text-xl font-normal">Tree structure</h2>
+        <h2 className="text-xl font-medium">Tree structure</h2>
 
         {nodes.length > 0 && (
           <DndContext
@@ -445,38 +445,38 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
 
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={() => addNode(null)}>
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add top-level node
+            <Plus className="h-4 w-4" strokeWidth={1.5} />Add top-level node
           </Button>
         </div>
       </section>
 
       {/* Tasks */}
       <section className="space-y-4">
-        <h2 className="text-xl font-normal">Tasks</h2>
+        <h2 className="text-xl font-medium">Tasks</h2>
 
         <ul className="space-y-3">
           {tasks.map((t, i) => (
             <li key={t.id} className="group py-4">
               <div className="flex items-start gap-3">
-                <div className="mt-2 text-base text-muted-foreground">{i + 1}.</div>
+                <div className="mt-2 text-base text-foreground">{i + 1}.</div>
                 <div className="min-w-0 flex-1 space-y-3">
                   <div className="flex items-center gap-2">
-                    <span className="text-base text-muted-foreground">Task</span>
+                    <span className="text-base text-foreground">Task</span>
                     <div className="ml-auto"><IconButton label={`Remove task ${i + 1}`} onClick={() => removeTask(t.id)}><Trash2 className="h-4 w-4" /></IconButton></div>
                   </div>
                   <DocumentText label={`Task ${i + 1}`} placeholder="Write your task…" value={t.text} onChange={(value) => updateTask(t.id, { text: value })} />
                   <div className="space-y-1.5">
-                    <Label className="text-base text-muted-foreground">Correct answer</Label>
+                    <Label className="text-base text-foreground">Correct answer</Label>
                     <Select
                       value={t.correct_node_id || ""}
                       onValueChange={(v) => updateTask(t.id, { correct_node_id: v })}
                     >
-                      <SelectTrigger className="h-9 max-w-xs">
+                      <SelectTrigger className="h-8 max-w-xs">
                         <SelectValue placeholder="Select a node…" />
                       </SelectTrigger>
                       <SelectContent>
                         {flatNodes.length === 0 ? (
-                          <div className="px-2 py-1.5 text-base text-muted-foreground">
+                          <div className="px-2 py-1.5 text-base text-foreground">
                             Add nodes to the tree first.
                           </div>
                         ) : (
@@ -497,7 +497,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
 
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" size="sm" onClick={addTask}>
-            <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add task
+            <Plus className="h-4 w-4" strokeWidth={1.5} />Add task
           </Button>
         </div>
       </section>

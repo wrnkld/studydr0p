@@ -17,3 +17,7 @@
 - [x] Verify account navigation, confirmation safety and study actions on desktop/mobile.
 
 - [x] Restore stronger Tiempos headings within the four-size scale, separate labeled account deletion and use text-only Share study.
+
+- [x] New identity: Allo, off-white/ink/acid palette and compact shared controls; remove retired fonts/styles.
+- [x] Recompose Studies, builder, participant, results, account and authentication.
+- [x] Verify mobile/desktop layouts and real study creation, autosave, branching, sharing and submission.

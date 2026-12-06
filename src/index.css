@@ -3,145 +3,104 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Calibre';
-  src: url('/fonts/calibre-web-regular.woff2') format('woff2'),
-       url('/fonts/calibre-web-regular.woff') format('woff');
-  font-weight: 400;
+  font-family: 'Allo';
+  src: url('/fonts/allo-variable.woff2') format('woff2');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Calibre';
-  src: url('/fonts/calibre-web-semibold.woff2') format('woff2'),
-       url('/fonts/calibre-web-semibold.woff') format('woff');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Tiempos Text';
-  src: url('/fonts/tiempos-text-web-regular.woff2') format('woff2'),
-       url('/fonts/tiempos-text-web-regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Tiempos Text';
-  src: url('/fonts/tiempos-text-web-semibold.woff2') format('woff2'),
-       url('/fonts/tiempos-text-web-semibold.woff') format('woff');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Default shadcn slate design system. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 12% 35%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 72% 42%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
-
-    /* Muted, warm research-artifact palette — matches landing example cards.
-       Primary is now ink/charcoal; chart-1 keeps the original periwinkle
-       accent so data visualizations still carry the purple pop. */
-    --chart-1: 237 33% 60%;  /* periwinkle */
-    --chart-2: 14 82% 64%;   /* terracotta */
-    --chart-3: 82 62% 52%;   /* green */
-    --chart-4: 46 96% 60%;   /* yellow */
-    --chart-5: 194 78% 45%;  /* teal */
-    --chart-6: 338 78% 70%;  /* rose */
-    --chart-7: 285 55% 55%;  /* plum */
-    --chart-8: 30 85% 58%;   /* orange */
-    --chart-axis: 215 12% 35%;
-    --chart-grid: 214.3 31.8% 91.4%;
-
-    /* Single accent color used sparingly — links, primary stat tone. Ink blue. */
-
+    --background: 50.0000 23.0769% 94.9020%;
+    --foreground: 0.0000 0.0000% 9.8039%;
+    --card: 50.0000 23.0769% 94.9020%;
+    --card-foreground: 0.0000 0.0000% 9.8039%;
+    --popover: 50.0000 23.0769% 94.9020%;
+    --popover-foreground: 0.0000 0.0000% 9.8039%;
+    --primary: 72.0000 89.1892% 63.7255%;
+    --primary-foreground: 0.0000 0.0000% 9.8039%;
+    --secondary: 52.5000 15.3846% 89.8039%;
+    --secondary-foreground: 0.0000 0.0000% 9.8039%;
+    --muted: 52.5000 15.3846% 89.8039%;
+    --muted-foreground: 60.0000 4.4025% 31.1765%;
+    --accent: 53.3333 13.8462% 87.2549%;
+    --accent-foreground: 0.0000 0.0000% 9.8039%;
+    --destructive: 3.6242 68.6636% 42.5490%;
+    --destructive-foreground: 50.0000 23.0769% 94.9020%;
+    --border: 60.0000 9.0909% 78.4314%;
+    --input: 60.0000 6.0773% 64.5098%;
+    --ring: 0.0000 0.0000% 9.8039%;
+    --chart-1: 72.0000 89.1892% 63.7255%;
+    --chart-2: 0.0000 0.0000% 9.8039%;
+    --chart-3: 76.8000 11.4155% 42.9412%;
+    --chart-4: 74.1176 16.6667% 60.0000%;
+    --chart-5: 80.0000 23.8095% 75.2941%;
+    --chart-6: 128.5714 7.7778% 35.2941%;
+    --chart-7: 90.0000 6.0345% 54.5098%;
+    --chart-8: 80.0000 18.9873% 84.5098%;
+    --chart-axis: 60.0000 4.4025% 31.1765%;
+    --chart-grid: 60.0000 12.8205% 84.7059%;
+    --overlay: 0.0000 0.0000% 9.8039%;
+    --radius: 2px;
   }
-
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20% 76%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 70% 70%;
-    --destructive-foreground: 222.2 84% 4.9%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --background: 0.0000 0.0000% 9.8039%;
+    --foreground: 50.0000 23.0769% 94.9020%;
+    --card: 0.0000 0.0000% 9.8039%;
+    --card-foreground: 50.0000 23.0769% 94.9020%;
+    --popover: 0.0000 0.0000% 14.1176%;
+    --popover-foreground: 50.0000 23.0769% 94.9020%;
+    --primary: 72.0000 89.1892% 63.7255%;
+    --primary-foreground: 0.0000 0.0000% 9.8039%;
+    --secondary: 60.0000 4.3478% 18.0392%;
+    --secondary-foreground: 50.0000 23.0769% 94.9020%;
+    --muted: 60.0000 4.3478% 18.0392%;
+    --muted-foreground: 60.0000 8.8608% 69.0196%;
+    --accent: 60.0000 6.9307% 19.8039%;
+    --accent-foreground: 50.0000 23.0769% 94.9020%;
+    --destructive: 5.7895 81.4286% 72.5490%;
+    --destructive-foreground: 50.0000 23.0769% 94.9020%;
+    --border: 60.0000 7.3529% 26.6667%;
+    --input: 60.0000 7.3892% 39.8039%;
+    --ring: 72.0000 89.1892% 63.7255%;
+    --chart-1: 72.0000 89.1892% 63.7255%;
+    --chart-2: 50.0000 23.0769% 94.9020%;
+    --chart-3: 76.8000 11.4155% 42.9412%;
+    --chart-4: 74.1176 16.6667% 60.0000%;
+    --chart-5: 80.0000 23.8095% 75.2941%;
+    --chart-6: 128.5714 7.7778% 35.2941%;
+    --chart-7: 90.0000 6.0345% 54.5098%;
+    --chart-8: 80.0000 18.9873% 84.5098%;
+    --chart-axis: 60.0000 8.8608% 69.0196%;
+    --chart-grid: 60.0000 7.3529% 26.6667%;
+    --overlay: 0.0000 0.0000% 9.8039%;
   }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  html, body {
-    font-family: 'Calibre', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  }
+  * { @apply border-border; }
+  html, body { font-family: 'Allo', ui-sans-serif, system-ui, sans-serif; }
   body {
     @apply bg-background text-base text-foreground;
     letter-spacing: 0;
+    font-optical-sizing: auto;
+    font-variation-settings: 'ROND' 15;
+    -webkit-font-smoothing: antialiased;
   }
+  ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  svg.lucide { stroke-width: 1.5 !important; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
 }
 
-/* Refined Lucide icons globally (override default stroke-width: 2).
-   Use !important because lucide-react sets stroke-width as an SVG
-   presentation attribute on the element, which beats normal CSS. */
-@layer base {
-  svg.lucide {
-    stroke-width: 1.5 !important;
-  }
-}
-
-/* Document editor interactions. */
 @layer components {
-  .document-text {
-    letter-spacing: 0;
-  }
-  .document-text:hover:not(:focus) {
-    background-color: hsl(var(--muted) / 0.35);
-  }
-  .study-document-section {
-    color: hsl(var(--foreground));
-  }
+  .document-text { letter-spacing: 0; }
+  .document-text:hover:not(:focus) { background-color: hsl(var(--muted)); }
+  .study-document-section { color: hsl(var(--foreground)); }
+  .study-document-section:focus-within { border-color: hsl(var(--foreground)); }
+  .study-list-row { position: relative; }
+  .study-list-row:hover, .study-list-row:focus-within { background: hsl(var(--muted)); }
+  .study-list-row .row-data { opacity: 0.75; }
+  .study-list-row:hover .row-data, .study-list-row:focus-within .row-data { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

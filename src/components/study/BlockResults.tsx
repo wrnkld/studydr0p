@@ -34,13 +34,13 @@ export function BlockResults({
 }) {
   const skipped = skippedCounts(blocks, responses);
   return (
-    <div className="space-y-12 py-6">
+    <div className="space-y-12 py-2">
       {blocks.map((b, i) => {
         const blockResponses = responsesForBlock(blocks, responses, b);
         const skip = skipped[b.id] ?? 0;
         return (
-          <section key={b.id} className="space-y-4">
-            <p className="font-mono text-base text-muted-foreground">
+          <section key={b.id} className="space-y-6 border-b border-border pb-12 last:border-b-0">
+            <p className="text-xs font-medium text-foreground">
               {i + 1} · {BLOCK_META[b.kind].label} · {blockResponses.length} responses
               {skip > 0 && ` · ${skip} skipped`}
             </p>

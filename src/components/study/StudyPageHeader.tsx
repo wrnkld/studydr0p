@@ -66,7 +66,7 @@ export function StudyPageHeader<T extends string>({
     setTimeout(() => setCopied(false), 1500);
   };
 
-  const iconBtn = "text-muted-foreground hover:text-foreground";
+  const iconBtn = "text-foreground";
 
   return (
     <div
@@ -75,9 +75,9 @@ export function StudyPageHeader<T extends string>({
         className,
       )}
     >
-      <div className="container max-w-5xl flex min-h-16 flex-wrap items-center justify-between gap-x-3 px-5 sm:px-8">
+      <div className="container max-w-6xl flex min-h-14 flex-wrap items-center justify-between gap-x-3 px-5 sm:px-8">
         <div className="-ml-3 flex min-w-0 items-center gap-1">
-          <Button asChild variant="ghost" className="mr-2 h-10 px-3 text-muted-foreground hover:text-foreground">
+          <Button asChild variant="ghost" className="mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
           </Button>
           {tabs.map((t) => {
@@ -89,17 +89,17 @@ export function StudyPageHeader<T extends string>({
                 type="button"
                 onClick={() => onTabChange(t.value)}
                 className={cn(
-                  "relative h-16 rounded-none px-3 text-base font-normal transition-colors hover:bg-transparent",
+                  "relative rounded-none px-3 text-base font-medium hover:bg-muted",
                   active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
+                    ? "bg-muted text-foreground"
+                    : "text-foreground",
                 )}
               >
                 {t.label}
                 <span
                   aria-hidden
                   className={cn(
-                    "absolute inset-x-2 -bottom-px h-[2px] bg-foreground transition-opacity",
+                    "absolute inset-x-0 -bottom-3 h-[2px] bg-foreground",
                     active ? "opacity-100" : "opacity-0",
                   )}
                 />
@@ -117,7 +117,7 @@ export function StudyPageHeader<T extends string>({
               try { await onBeforeShare?.(); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }
               finally { setPreparingShare(false); }
-            }}>Share study</Button>
+            }}>Share</Button>
           )}
           {onExport && (
             <IconButton label="Export CSV" className={iconBtn} onClick={onExport}><Download /></IconButton>
@@ -129,7 +129,7 @@ export function StudyPageHeader<T extends string>({
       </div>
       <Dialog open={sharing} onOpenChange={setSharing}>
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
-          <DialogHeader><DialogTitle className="font-serif text-xl font-semibold">Share study</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle className="font-sans text-xl font-medium">Share</DialogTitle></DialogHeader>
           <Input aria-label="Participant link" readOnly value={shareUrl ?? ""} onFocus={(e) => e.target.select()} />
           <div className="flex flex-wrap gap-2">
             <Button onClick={copy}>{copied ? <Check className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}{copied ? "Copied" : "Copy link"}</Button>

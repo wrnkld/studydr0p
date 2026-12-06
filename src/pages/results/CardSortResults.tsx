@@ -46,7 +46,7 @@ function BarTooltip({
   colorFor: (cat: string) => string;
 }) {
   return (
-    <div className="rounded-lg border bg-popover px-3 py-2 text-base text-popover-foreground shadow-md">
+    <div className="rounded-lg border bg-popover px-3 py-2 text-base text-popover-foreground">
       {categories.map((cat) => {
         const count = values[cat] ?? 0;
         if (count === 0) return null;
@@ -88,18 +88,18 @@ function BarRow({
     <li className="space-y-1">
       <div className="flex items-baseline justify-between gap-3 text-base">
         <span className="truncate font-normal">{entry.name}</span>
-        <span className="shrink-0 tabular-nums text-muted-foreground">
+        <span className="shrink-0 tabular-nums text-foreground">
           {cardTotal} {cardTotal === 1 ? "response" : "responses"}
         </span>
       </div>
       <div
-        className="relative h-3 w-full overflow-hidden rounded-lg bg-[hsl(var(--chart-grid))]"
+        className="relative h-6 w-full overflow-hidden bg-chart-grid"
         onMouseEnter={(e) => setTip({ show: true, x: e.clientX, y: e.clientY })}
         onMouseMove={(e) => setTip({ show: true, x: e.clientX, y: e.clientY })}
         onMouseLeave={() => setTip((t) => ({ ...t, show: false }))}
       >
         <div
-          className="flex h-full rounded-lg"
+          className="flex h-full"
           style={{ width: `${barWidth}%` }}
         >
           {categories.map((cat) => {
@@ -142,7 +142,7 @@ function Segment({
   widthPct: string;
 }) {
   return (
-    <div className="relative h-full" style={{ width: widthPct }}>
+    <div className="relative h-full border-r border-background last:border-r-0" style={{ width: widthPct }}>
       <div className="h-full" style={{ backgroundColor: color }} />
     </div>
   );
@@ -248,12 +248,12 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
   }, [rows, cards]);
 
 
-  if (loading) return <div className="text-base text-muted-foreground">Loading…</div>;
+  if (loading) return <div className="text-base text-foreground">Loading…</div>;
   if (!rows || rows.length === 0) {
-    return <div className="text-base text-muted-foreground">No responses yet.</div>;
+    return <div className="text-base text-foreground">No responses yet.</div>;
   }
   if (categories.length === 0) {
-    return <div className="text-base text-muted-foreground">No sorted cards yet.</div>;
+    return <div className="text-base text-foreground">No sorted cards yet.</div>;
   }
 
   const colorFor = (cat: string) => colorByCategory[cat] ?? CHART_PALETTE[0];
@@ -265,7 +265,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
         <Kicker>By card</Kicker>
 
         {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-muted-foreground">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-foreground">
           {categories.map((c) => (
             <span key={c} className="inline-flex items-center gap-1.5">
               <span
@@ -330,7 +330,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
                             backgroundColor:
                               pct === 0
                                 ? "transparent"
-                                : `hsl(var(--chart-3) / ${alpha.toFixed(3)})`,
+                                : `hsl(var(--chart-1) / ${alpha.toFixed(3)})`,
                           }}
                         >
                           {n === 0 ? "" : `${pct}%`}

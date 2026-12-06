@@ -74,7 +74,7 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
             const known = goto === NEXT || goto === END_OF_STUDY || laterBlocks.some((b) => b.id === goto);
             return (
               <div key={option} className="flex flex-wrap items-center gap-3">
-                <GitBranch className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <GitBranch className="h-4 w-4 shrink-0 text-foreground" />
                 <span className="min-w-0 flex-1 break-words text-base">If “{option}”</span>
                 <Select value={known ? goto : NEXT} onValueChange={(v) => setGoto(option, v)}>
                   <SelectTrigger aria-label={`After “${option}”`} className="w-full text-base sm:w-64">
@@ -93,7 +93,7 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
               </div>
             );
           })}
-          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" onClick={() => setAddingLogic((v) => !v)}>
+          <Button variant="ghost" size="sm" className="text-foreground hover:text-foreground" onClick={() => setAddingLogic((v) => !v)}>
             <Plus className="h-4 w-4" />{addingLogic ? "Done adding logic" : "Add logic"}
           </Button>
         </div>

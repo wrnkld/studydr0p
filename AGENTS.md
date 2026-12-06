@@ -19,3 +19,6 @@
 - The example's first-click image uses a stable public path so copied studies remain readable across preview and production deployments.
 - Payment code stays dormant and results/export never depend on payment status, preserving Stripe for future use without charging users.
 - IconButton centralizes named secondary actions and hover/focus tooltips; delete-only overflow menus and the duplicate-action wrapper are not separate UI implementations.
+
+- Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
+- All interface and chart typography uses the locally hosted variable font through the root font tokens; its license ships beside it, avoiding external font dependencies.

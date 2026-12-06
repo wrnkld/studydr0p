@@ -29,7 +29,7 @@ import { Stat } from "@/components/study/primitives";
 
 const AXIS_COLOR = "hsl(var(--chart-axis))";
 const GRID_COLOR = "hsl(var(--chart-grid))";
-const AXIS_FONT = "'Calibre', ui-sans-serif, system-ui, sans-serif";
+const AXIS_FONT = "'Allo', ui-sans-serif, system-ui, sans-serif";
 const CHART_HEIGHT = 240;
 // Tight margins so the plotted area uses the full container width.
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
@@ -75,7 +75,7 @@ export function ChoiceChart({
   });
 
   if (data.length === 0) {
-    return <p className="text-base text-muted-foreground">No answers.</p>;
+    return <p className="text-base text-foreground">No answers.</p>;
   }
 
   const max = Math.max(...data.map((d) => d.value), 1);
@@ -90,13 +90,13 @@ export function ChoiceChart({
           <li key={d.label} className="space-y-1">
             <div className="flex items-baseline justify-between gap-3 text-base">
               <span className="truncate font-normal">{d.label}</span>
-              <span className="shrink-0 tabular-nums text-muted-foreground">
+              <span className="shrink-0 tabular-nums text-foreground">
                 {d.value} · {pct}%
               </span>
             </div>
-            <div className="h-3 w-full overflow-hidden rounded-lg bg-[hsl(var(--chart-grid))]">
+            <div className="h-6 w-full overflow-hidden bg-chart-grid">
               <div
-                className="h-full rounded-lg bg-[hsl(var(--chart-1))] transition-[width]"
+                className="h-full border-r border-foreground bg-chart-1"
                 style={{ width: `${widthPct}%` }}
               />
             </div>
@@ -119,7 +119,7 @@ export function BinaryDonut({
   const data = options.map((label) => ({ label, value: counts[label] ?? 0 }));
   const sum = data.reduce((s, d) => s + d.value, 0);
   if (sum === 0) {
-    return <p className="text-base text-muted-foreground">No answers.</p>;
+    return <p className="text-base text-foreground">No answers.</p>;
   }
 
   // If options are Yes/No, force Yes=blue No=red. Otherwise color by index.
@@ -137,10 +137,10 @@ export function BinaryDonut({
   });
 
   return (
-    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center sm:justify-center sm:gap-12">
+    <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
       <ChartContainer
         config={config}
-        className="aspect-square w-full max-w-[260px]"
+        className="aspect-square w-full max-w-[200px]"
       >
         <PieChart>
           <ChartTooltip
@@ -165,7 +165,7 @@ export function BinaryDonut({
             data={data}
             dataKey="value"
             nameKey="label"
-            innerRadius="55%"
+            innerRadius="68%"
             outerRadius="85%"
             stroke="hsl(var(--background))"
             strokeWidth={2}
@@ -177,13 +177,13 @@ export function BinaryDonut({
           </Pie>
         </PieChart>
       </ChartContainer>
-      <ul className="space-y-2 text-base">
+      <ul className="w-full min-w-0 space-y-3 text-base sm:max-w-sm">
         {data.map((d, i) => {
           const pct = total > 0 ? Math.round((d.value / total) * 100) : 0;
           return (
             <li
               key={d.label}
-              className="grid grid-cols-[12px_120px_3rem_3rem] items-center gap-x-3"
+              className="grid grid-cols-[12px_minmax(0,1fr)_3rem_3rem] items-center gap-x-3"
             >
               <span
                 aria-hidden
@@ -191,10 +191,10 @@ export function BinaryDonut({
                 style={{ backgroundColor: colorFor(i) }}
               />
               <span>{d.label}</span>
-              <span className="text-right tabular-nums text-muted-foreground">
+              <span className="text-right tabular-nums text-foreground">
                  {d.value}
                </span>
-               <span className="text-right tabular-nums text-muted-foreground">
+               <span className="text-right tabular-nums text-foreground">
                  {pct}%
                </span>
             </li>
@@ -234,7 +234,7 @@ export function ScaleChart({
           value={
             <>
               {avg.toFixed(1)}
-              <span className="ml-1 text-base font-normal text-muted-foreground">
+              <span className="ml-1 text-base font-normal text-foreground">
                 / {max}
               </span>
             </>
@@ -292,7 +292,7 @@ export function ScaleChart({
 
 export function TextResponses({ responses }: { responses: string[] }) {
   if (responses.length === 0) {
-    return <p className="text-base text-muted-foreground">No answers.</p>;
+    return <p className="text-base text-foreground">No answers.</p>;
   }
   return (
     <ul className="space-y-3">

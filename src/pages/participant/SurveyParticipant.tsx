@@ -111,7 +111,7 @@ export default function SurveyParticipant({
         {questions.map((q, i) => (
           <li key={q.id} className="space-y-4">
             <SectionHeader
-              kicker={`Question ${i + 1}`}
+
               title={q.label || q.id}
             />
             <QuestionInput
@@ -162,16 +162,16 @@ function QuestionInput({
               <Button
                 key={n}
                 type="button"
-                variant={value === String(n) ? "default" : "outline"}
+                variant="outline"
                 onClick={() => onChange(String(n))}
-                className="h-12 w-12 rounded-lg text-base"
+                className={`w-10 text-base ${value === String(n) ? "bg-foreground text-background hover:bg-foreground hover:text-background" : ""}`}
               >
                 {n}
               </Button>
             ))}
           </div>
           {(left || right) && (
-            <div className="flex justify-between gap-4 text-base text-muted-foreground mt-1.5">
+            <div className="flex justify-between gap-4 text-base text-foreground mt-1.5">
               <span>{left}</span>
               <span>{right}</span>
             </div>
@@ -187,13 +187,13 @@ function QuestionInput({
       else onChange([...selected, opt]);
     };
     return (
-      <div className="space-y-2">
+      <div className="space-y-0 border-t border-border">
         {(q.options ?? []).map((opt, i) => {
           const checked = selected.includes(opt);
           return (
             <label
               key={i}
-              className="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 hover:bg-accent"
+              className="flex cursor-pointer items-center gap-3 border-b border-border px-2 py-3 hover:bg-muted has-[[data-state=checked]]:bg-muted"
             >
               <Checkbox
                 checked={checked}
@@ -208,11 +208,11 @@ function QuestionInput({
     );
   }
   return (
-    <RadioGroup value={(value as string) ?? ""} onValueChange={onChange}>
+    <RadioGroup className="gap-0 border-t border-border" value={(value as string) ?? ""} onValueChange={onChange}>
       {(q.options ?? []).map((opt, i) => (
         <label
           key={i}
-          className="flex cursor-pointer items-center gap-3 rounded-lg border bg-card p-3 hover:bg-accent"
+          className="flex cursor-pointer items-center gap-3 border-b border-border px-2 py-3 hover:bg-muted has-[[data-state=checked]]:bg-muted"
         >
           <RadioGroupItem value={opt} id={`${q.id}-${i}`} />
           <span>{opt}</span>

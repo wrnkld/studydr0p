@@ -19,25 +19,25 @@ export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selec
   return <Dialog open={open} onOpenChange={setOpen}>
     <DialogTrigger asChild>
       <Button variant={insert ? "ghost" : "outline"} disabled={disabled} aria-label={insert ? "Insert block here" : "Add a block"}
-        className={insert ? "h-9 shrink-0 text-muted-foreground hover:text-foreground" : "h-12 px-5 text-base"}>
+        className={insert ? "shrink-0 text-foreground" : "px-3 text-base"}>
         <Plus className="h-4 w-4" />{insert ? "Insert block" : "Add a block"}
       </Button>
     </DialogTrigger>
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
-      <DialogHeader><DialogTitle className="font-serif text-xl font-semibold">Add a block</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle className="font-sans text-xl font-medium">Add a block</DialogTitle></DialogHeader>
       <section className="space-y-2">
-        <h3 className="text-base font-normal">Questions</h3>
-        <div className="grid grid-cols-2 gap-2">
-          {questions.map(({ label, type, icon: Icon }) => <Button key={type} variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left text-base" onClick={() => select({ kind: "question", questionType: type })}><Icon className="h-5 w-5" />{label}</Button>)}
+        <h3 className="text-xs font-medium text-muted-foreground">Questions</h3>
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          {questions.map(({ label, type, icon: Icon }) => <Button key={type} variant="ghost" className="justify-start gap-3 px-2 text-left text-base" onClick={() => select({ kind: "question", questionType: type })}><Icon className="h-4 w-4" />{label}</Button>)}
         </div>
       </section>
       <section className="space-y-2 pt-2">
-        <h3 className="text-base font-normal">Research tasks</h3>
-        <div className="grid grid-cols-2 gap-2">
-          <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "card_sort", sortType: "open" })}><Layers className="h-5 w-5" />Open card sort</Button>
-          <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "card_sort", sortType: "closed" })}><LayoutList className="h-5 w-5" />Closed card sort</Button>
-          <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "tree_test" })}><ListTree className="h-5 w-5" />Tree test</Button>
-          <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "first_click" })}><MousePointer2 className="h-5 w-5" />First click</Button>
+        <h3 className="text-xs font-medium text-muted-foreground">Research tasks</h3>
+        <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+          <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "card_sort", sortType: "open" })}><Layers className="h-4 w-4" />Open card sort</Button>
+          <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "card_sort", sortType: "closed" })}><LayoutList className="h-4 w-4" />Closed card sort</Button>
+          <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "tree_test" })}><ListTree className="h-4 w-4" />Tree test</Button>
+          <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "first_click" })}><MousePointer2 className="h-4 w-4" />First click</Button>
         </div>
       </section>
     </DialogContent>

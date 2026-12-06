@@ -154,9 +154,9 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
         if (!o) reset();
       }}
     >
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="sm:max-w-md p-8">
         <DialogHeader>
-          <DialogTitle className="font-serif text-xl font-semibold">
+          <DialogTitle className="font-sans text-4xl font-medium">
             {title ?? (mode === "signin" ? "Welcome back" : "Create your account")}
           </DialogTitle>
           {description ? (
@@ -174,7 +174,7 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
           </TabsList>
         </Tabs>
 
-        <form onSubmit={handleEmailSubmit} className="space-y-3">
+        <form onSubmit={handleEmailSubmit} className="space-y-5 pt-3">
           {mode === "signup" && (
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
@@ -224,18 +224,18 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          <Button type="submit" size="hero" className="w-full" disabled={submitting}>
+          <Button type="submit" className="w-full" disabled={submitting}>
             {submitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" strokeWidth={1.5} aria-hidden="true" />}
             {mode === "signin" ? "Sign in" : "Sign up"}
           </Button>
         </form>
 
         {mode === "signin" && (
-          <div className="text-center">
+          <div className="text-left">
             <button
               type="button"
               onClick={handleForgot}
-              className="text-base text-muted-foreground transition-colors hover:text-foreground"
+              className="text-base text-foreground underline underline-offset-4"
             >
               Forgot password?
             </button>

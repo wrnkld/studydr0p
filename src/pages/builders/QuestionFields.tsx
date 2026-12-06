@@ -27,7 +27,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                 });
               }}
             >
-              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-base text-muted-foreground">
+              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-base text-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -45,10 +45,10 @@ export function QuestionFields({ question: q, updateQuestion }: {
             <div className="space-y-2">
               {(q.options ?? []).map((opt, oi) => (
                 <div key={oi} className="flex items-center gap-2">
-                  {q.type === "single_choice" ? <CircleDot className="h-4 w-4 shrink-0 text-muted-foreground" /> : <Square className="h-4 w-4 shrink-0 text-muted-foreground" />}
+                  {q.type === "single_choice" ? <CircleDot className="h-4 w-4 shrink-0 text-foreground" /> : <Square className="h-4 w-4 shrink-0 text-foreground" />}
                   <Input
                     aria-label={`Option ${oi + 1}`}
-                    className="h-10 border-0 bg-transparent px-1 text-base shadow-none focus-visible:ring-1"
+                    className="h-8 border-0 bg-transparent px-1 text-base shadow-none focus-visible:ring-1"
                     value={opt}
                     onChange={(e) => {
                       const opts = [...(q.options ?? [])];
@@ -72,14 +72,14 @@ export function QuestionFields({ question: q, updateQuestion }: {
                   })
                 }
               >
-                <Plus className="h-3.5 w-3.5" strokeWidth={1.5} />Add option
+                <Plus className="h-4 w-4" strokeWidth={1.5} />Add option
               </Button>
             </div>
           )}
           {q.type === "likert" && (
             <div className="space-y-3">
               <div className="space-y-2">
-                <Label className="text-base font-normal text-muted-foreground">Scale type</Label>
+                <Label className="text-base font-normal text-foreground">Scale type</Label>
                 <Select
                   value={q.scale_preset ?? "agreement"}
                   onValueChange={(v) => {
@@ -116,7 +116,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                       >
                         <div className="flex flex-col leading-tight py-0.5">
                           <span>{p.label}</span>
-                          <span className="text-base text-muted-foreground">
+                          <span className="text-base text-foreground">
                             {p.left} → {p.right}
                           </span>
                         </div>
@@ -131,7 +131,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
               {q.scale_preset === "custom" && (
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <Label className="text-base font-normal text-muted-foreground">Left label</Label>
+                    <Label className="text-base font-normal text-foreground">Left label</Label>
                     <Input
                       value={q.scale_left ?? ""}
                       onChange={(e) => updateQuestion(q.id, { scale_left: e.target.value })}
@@ -139,7 +139,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-base font-normal text-muted-foreground">Right label</Label>
+                    <Label className="text-base font-normal text-foreground">Right label</Label>
                     <Input
                       value={q.scale_right ?? ""}
                       onChange={(e) => updateQuestion(q.id, { scale_right: e.target.value })}
