@@ -59,7 +59,7 @@ export default function ExampleStudy() {
     <>
     <StudyPageHeader
       type={study.type}
-      backTo="/"
+      backTo="/studies"
       tabs={[
         { value: "preview", label: "Preview" },
         { value: "results", label: "Responses" },

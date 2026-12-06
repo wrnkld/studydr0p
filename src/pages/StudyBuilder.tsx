@@ -262,7 +262,7 @@ export default function StudyBuilder() {
     <>
     <StudyPageHeader
       type={study.type}
-      backTo="/"
+      backTo="/studies"
       tabs={[
         { value: "build", label: "Build" },
         { value: "preview", label: "Preview" },

@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import {
+  ArrowLeft,
   Check,
   Download,
   Link as LinkIcon,
@@ -39,8 +41,8 @@ export interface StudyPageTab<T extends string = string> {
  */
 export function StudyPageHeader<T extends string>({
   type,
-  backTo = "/",
-  backLabel = "Back",
+  backTo = "/studies",
+  backLabel = "Studies",
   tabs,
   activeTab,
   onTabChange,
@@ -79,8 +81,10 @@ export function StudyPageHeader<T extends string>({
       )}
     >
       <div className="container max-w-5xl flex h-16 items-center justify-between gap-3">
-        {/* Tabs — left, flush */}
         <div className="-ml-3 flex min-w-0 items-center gap-1">
+          <Button asChild variant="ghost" className="mr-2 h-10 px-3 text-muted-foreground hover:text-foreground">
+            <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
+          </Button>
           {tabs.map((t) => {
             const active = t.value === activeTab;
             return (

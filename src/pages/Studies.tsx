@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -7,10 +7,8 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { STUDY_TYPE_META, type StudyType } from "@/lib/types";
 import { EXAMPLE_STUDIES } from "@/lib/exampleStudies";
 import { PageContainer } from "@/components/study/primitives";
-import NewStudyMenu from "@/components/NewStudyMenu";
-import AuthDialog from "@/components/AuthDialog";
+import StudyTypeGraphic from "@/components/StudyTypeGraphic";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 
 type StudyRow = { id: string; title: string; type: StudyType; responseCount: number };
@@ -19,12 +17,8 @@ type SortKey = "title" | "type" | "responses";
 export default function Studies() {
   useDocumentTitle("Studies · StudyDrop");
   const { user, loading: authLoading } = useAuth();
-  const navigate = useNavigate();
   const [studies, setStudies] = useState<StudyRow[]>([]);
   const [loading, setLoading] = useState(true);
-  const [showExamples, setShowExamples] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [destination, setDestination] = useState("/studies");
   const [sortKey, setSortKey] = useState<SortKey>("title");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("asc");
 
@@ -63,16 +57,23 @@ export default function Studies() {
   };
 
   return <PageContainer width="wide" space="lg">
-    <div className="mb-8 flex items-center justify-between gap-4">
-      <h1 className="font-serif text-4xl font-semibold">Studies</h1>
-      <NewStudyMenu onSelect={type => {
-        const next = `/studies/new?type=${type}`;
-        if (user) navigate(next);
-        else { setDestination(next); setAuthOpen(true); }
-      }} />
-    </div>
+    <section aria-labelledby="examples-heading">
+      <h1 id="examples-heading" className="font-serif text-4xl font-semibold">Start from an example</h1>
+      <p className="mt-2 text-base text-muted-foreground">Try one as a participant, see its results, then make your own.</p>
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {EXAMPLE_STUDIES.map(study => <Link key={study.id} to={`/examples/${study.id}`}
+          className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground">
+          <div className="aspect-[16/9] bg-muted p-6 transition-colors group-hover:bg-accent"><StudyTypeGraphic type={study.type} /></div>
+          <div className="p-5">
+            <p className="font-mono text-xs text-muted-foreground">{STUDY_TYPE_META[study.type].label}</p>
+            <p className="mt-1 font-serif text-base font-medium">{study.title}</p>
+          </div>
+        </Link>)}
+      </div>
+    </section>
+    <h2 className="mb-4 mt-16 font-serif text-2xl font-semibold">Your studies</h2>
     {authLoading || loading ? <p className="py-10 text-base text-muted-foreground">Loading…</p> :
-      studies.length === 0 ? <p className="py-10 text-base text-muted-foreground">No studies yet.</p> :
+      studies.length === 0 ? <p className="py-6 text-base text-muted-foreground">{user ? "No studies yet. Use New study to make your first one." : "Sign in to see your studies."}</p> :
       <table className="w-full table-fixed text-left">
         <thead><tr className="border-b border-border">
           <th className="w-full font-medium sm:w-3/5">{sortHeader("title", "Study")}</th>
@@ -85,18 +86,5 @@ export default function Studies() {
           <td className="hidden text-right font-mono text-xs tabular-nums text-muted-foreground sm:table-cell">{study.responseCount}</td>
         </tr>)}</tbody>
       </table>}
-    <section className="mt-12">
-      <label className="inline-flex cursor-pointer items-center gap-2 text-base text-muted-foreground">
-        <Checkbox checked={showExamples} onCheckedChange={checked => setShowExamples(checked === true)} />Examples
-      </label>
-      {showExamples && <ul className="mt-4 space-y-1">
-        {EXAMPLE_STUDIES.map(study => <li key={study.id}>
-          <Button asChild variant="ghost" className="h-auto w-full justify-start whitespace-normal px-2 py-3 text-left">
-            <Link to={`/examples/${study.id}`}>{study.title}</Link>
-          </Button>
-        </li>)}
-      </ul>}
-    </section>
-    <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={() => navigate(destination)} />
   </PageContainer>;
 }
