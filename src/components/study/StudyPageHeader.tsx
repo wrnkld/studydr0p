@@ -87,7 +87,7 @@ export function StudyPageHeader<T extends string>({
             const tab = tabs.find(tab => tab.value === value);
             if (tab) onTabChange(tab.value);
           }}>
-            <TabsList aria-label="Study views" baseline={false} className="h-14">
+            <TabsList aria-label="Study views" baseline={false}>
               {tabs.map(tab => <TabsTrigger key={tab.value} value={tab.value}>{tab.label}</TabsTrigger>)}
             </TabsList>
           </Tabs>

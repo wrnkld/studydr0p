@@ -12,7 +12,7 @@ const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "flex h-8 w-full items-center justify-start gap-1",
+      "flex h-14 w-full items-center justify-start gap-1",
       baseline && "border-b border-border",
       className,
     )}
