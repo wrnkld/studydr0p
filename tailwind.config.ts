@@ -21,7 +21,6 @@ export default {
     extend: {
       fontFamily: {
         sans: ["'Allo'", "ui-sans-serif", "system-ui", "sans-serif"],
-        mono: ["'Allo'", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

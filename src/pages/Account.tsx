@@ -7,6 +7,7 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { supabase } from "@/integrations/supabase/client";
 import { PageContainer, PageHeader } from "@/components/study/primitives";
 import { Button } from "@/components/ui/button";
+import { LegalContent } from "@/components/legal/LegalContent";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
 export default function Account() {
@@ -35,10 +36,14 @@ export default function Account() {
       <div className="grid grid-cols-[100px_1fr] gap-4 border-b border-border py-5"><dt>Name</dt><dd className="break-words">{name}</dd></div>
       <div className="grid grid-cols-[100px_1fr] gap-4 border-b border-border py-5"><dt>Email</dt><dd className="break-all">{user.email}</dd></div>
     </dl>
-    <nav aria-label="Legal" className="flex gap-6 py-2">
-      <Link to="/privacy" className="underline underline-offset-4">Privacy</Link>
-      <Link to="/terms" className="underline underline-offset-4">Terms</Link>
-    </nav>
+    <section aria-labelledby="privacy-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
+      <h2 id="privacy-heading" className="text-base font-medium">Privacy</h2>
+      <LegalContent type="privacy" />
+    </section>
+    <section aria-labelledby="terms-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
+      <h2 id="terms-heading" className="text-base font-medium">Terms</h2>
+      <LegalContent type="terms" />
+    </section>
     <div className="border-t border-border pt-6">
       <Button variant="ghost" onClick={() => void signOut().then(() => navigate("/studies"))}>Sign out</Button>
     </div>

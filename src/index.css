@@ -105,8 +105,6 @@
   .study-document-section:focus-within { border-color: hsl(var(--foreground)); }
   .study-list-row { position: relative; }
   .study-list-row:hover, .study-list-row:focus-within { background: hsl(var(--muted)); }
-  .study-list-row .row-data { opacity: 0.75; }
-  .study-list-row:hover .row-data, .study-list-row:focus-within .row-data { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

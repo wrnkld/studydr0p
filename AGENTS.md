@@ -22,3 +22,5 @@
 
 - Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
 - All interface and chart typography uses the locally hosted variable font through the root font tokens; its license ships beside it, avoiding external font dependencies.
+- Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
+- Builder save status sits in the study toolbar before Share; insert-between-blocks is a hover/focus-revealed plus, with one permanent Add a block at the end.

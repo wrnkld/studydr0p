@@ -353,25 +353,18 @@ export default function StudyBuilder() {
           const saved = await loadBlocks();
           return studyIssues(saved, await loadBlockContent(saved));
         }}
+        actions={<span aria-live="polite" className="mr-2 flex items-center gap-1 text-base text-muted-foreground">
+          {saveStatus === "error"
+            ? <>Couldn't save<Button variant="ghost" onClick={() => void flush()}>Retry</Button></>
+            : saveStatus === "saved" ? "Saved" : "Saving…"}
+        </span>}
         onExport={exportCsv ?? undefined}
         onDelete={() => setConfirmDelete(true)}
       />
       <PageContainer space="md" className="pt-6 sm:pt-8">
-        <div className="w-full max-w-4xl">
+        <div className="w-full">
           <div className={activeTab === "build" ? "" : "hidden"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>
-              <p aria-live="polite" className="mb-2 flex h-8 items-center justify-end gap-2 text-xs text-muted-foreground">
-                {saveStatus === "error" ? (
-                  <>
-                    Couldn't save
-                    <Button variant="ghost" size="sm" onClick={() => void flush()}>Retry</Button>
-                  </>
-                ) : saveStatus === "saved" ? (
-                  "Saved"
-                ) : (
-                  "Saving…"
-                )}
-              </p>
               <div className="space-y-2 pb-6">
                 <DocumentText title label="Title" value={title} placeholder="Untitled"
                   onChange={(value) => { setTitle(value); markDirty(); }} />
@@ -416,7 +409,7 @@ export default function StudyBuilder() {
           )}
 
           <div className={activeTab === "results" ? "" : "hidden"}>
-            <ParticipantShell title={shownTitle} description={description.trim() || undefined}>
+            <ParticipantShell className="max-w-none" title={shownTitle} description={description.trim() || undefined}>
               <StudyResultsView studyId={study.id} />
             </ParticipantShell>
           </div>
@@ -497,7 +490,7 @@ function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: {
 
 /** Every boundary, including before the first block, uses the same picker; it stays quiet until hovered or focused. */
 function InsertBlock({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
-  return <div className="flex h-8 items-center">
+  return <div className="group/insert flex h-8 items-center">
     <BlockPicker insert onAdd={onAdd} disabled={disabled} />
   </div>;
 }
