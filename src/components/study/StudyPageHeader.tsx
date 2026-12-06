@@ -79,11 +79,11 @@ export function StudyPageHeader<T extends string>({
       )}
     >
       <div className="app-gutter flex min-h-14 flex-wrap items-center justify-between gap-x-3">
-        <div className="-ml-3 flex min-w-0 items-center gap-1">
-          <Button asChild variant="ghost" className="mr-2 px-3 text-foreground">
+        <div className="flex min-w-fit flex-1 items-center gap-1">
+          <Button asChild variant="ghost" className="-ml-3 mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
           </Button>
-          <Tabs value={activeTab} onValueChange={value => {
+          <Tabs className="min-w-fit flex-1" value={activeTab} onValueChange={value => {
             const tab = tabs.find(tab => tab.value === value);
             if (tab) onTabChange(tab.value);
           }}>
