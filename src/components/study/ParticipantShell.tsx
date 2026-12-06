@@ -26,7 +26,7 @@ export function ParticipantShell({
   return (
     <div className={cn("mx-auto w-full max-w-5xl space-y-6", className)}>
       <header className="space-y-2">
-        <h1 className="text-4xl font-normal leading-tight font-serif text-foreground">
+        <h1 className="text-4xl font-semibold leading-tight font-serif text-foreground">
           {title}
         </h1>
         {description ? (

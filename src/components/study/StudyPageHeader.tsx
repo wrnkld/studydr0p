@@ -6,7 +6,6 @@ import {
   Download,
   Link as LinkIcon,
   Trash2,
-  Share2,
   ExternalLink,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -118,7 +117,7 @@ export function StudyPageHeader<T extends string>({
               try { await onBeforeShare?.(); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }
               finally { setPreparingShare(false); }
-            }}><Share2 className="h-4 w-4" />Share study</Button>
+            }}>Share study</Button>
           )}
           {onExport && (
             <IconButton label="Export CSV" className={iconBtn} onClick={onExport}><Download /></IconButton>
@@ -130,7 +129,7 @@ export function StudyPageHeader<T extends string>({
       </div>
       <Dialog open={sharing} onOpenChange={setSharing}>
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
-          <DialogHeader><DialogTitle className="font-serif text-xl">Share study</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle className="font-serif text-xl font-semibold">Share study</DialogTitle></DialogHeader>
           <Input aria-label="Participant link" readOnly value={shareUrl ?? ""} onFocus={(e) => e.target.select()} />
           <div className="flex flex-wrap gap-2">
             <Button onClick={copy}>{copied ? <Check className="h-4 w-4" /> : <LinkIcon className="h-4 w-4" />}{copied ? "Copied" : "Copy link"}</Button>

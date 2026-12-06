@@ -15,3 +15,5 @@
 - [x] Replace account modal with Account page and one deletion confirmation; simplify profile menu.
 - [x] Four-size typography, stronger contrast and labeled tooltip icon actions; remove superseded UI.
 - [x] Verify account navigation, confirmation safety and study actions on desktop/mobile.
+
+- [x] Restore stronger Tiempos headings within the four-size scale, separate labeled account deletion and use text-only Share study.

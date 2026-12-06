@@ -156,7 +156,7 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
     >
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
-          <DialogTitle className="font-serif text-xl">
+          <DialogTitle className="font-serif text-xl font-semibold">
             {title ?? (mode === "signin" ? "Welcome back" : "Create your account")}
           </DialogTitle>
           {description ? (

@@ -7,7 +7,6 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { supabase } from "@/integrations/supabase/client";
 import { PageContainer, PageHeader } from "@/components/study/primitives";
 import { Button } from "@/components/ui/button";
-import { IconButton } from "@/components/ui/icon-button";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
 export default function Account() {
@@ -40,9 +39,11 @@ export default function Account() {
       <Link to="/privacy" className="underline underline-offset-4">Privacy</Link>
       <Link to="/terms" className="underline underline-offset-4">Terms</Link>
     </nav>
-    <div className="flex items-center gap-2 border-t border-border pt-6">
+    <div className="border-t border-border pt-6">
       <Button variant="ghost" onClick={() => void signOut().then(() => navigate("/studies"))}><LogOut />Sign out</Button>
-      <IconButton label="Delete account" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => setConfirming(true)}><Trash2 /></IconButton>
+    </div>
+    <div className="border-t border-border pt-6">
+      <Button variant="ghost" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => setConfirming(true)}><Trash2 />Delete account</Button>
     </div>
     <AlertDialog open={confirming} onOpenChange={next => { if (!deleting) setConfirming(next); }}>
       <AlertDialogContent>

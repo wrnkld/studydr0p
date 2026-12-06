@@ -24,7 +24,7 @@ export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selec
       </Button>
     </DialogTrigger>
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
-      <DialogHeader><DialogTitle className="font-serif text-xl">Add a block</DialogTitle></DialogHeader>
+      <DialogHeader><DialogTitle className="font-serif text-xl font-semibold">Add a block</DialogTitle></DialogHeader>
       <section className="space-y-2">
         <h3 className="text-base font-normal">Questions</h3>
         <div className="grid grid-cols-2 gap-2">

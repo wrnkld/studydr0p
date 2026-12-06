@@ -58,7 +58,7 @@ export default function Studies() {
 
   const rowStyle = "relative flex min-h-16 items-center gap-4 rounded-lg px-3 py-3 text-base transition-colors hover:bg-muted/50 focus-within:bg-muted/50";
   return <PageContainer width="wide" space="lg">
-    <h1 className="font-serif text-xl font-normal">Studies</h1>
+    <h1 className="font-serif text-xl font-semibold">Studies</h1>
     <section aria-label="Studies list">
       <div className="flex items-center justify-between px-3">
         {sortHeader("title", "Study")}
