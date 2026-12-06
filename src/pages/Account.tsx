@@ -30,25 +30,22 @@ export default function Account() {
   }, [user]);
   if (!user) return null;
   return <PageContainer space="lg">
-    <Button asChild variant="ghost" className="-ml-3 w-fit"><Link to="/studies"><ArrowLeft />Studies</Link></Button>
+    <Button asChild variant="ghost" className="-ml-3 mr-2 w-fit px-3 text-foreground"><Link to="/studies"><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />Studies</Link></Button>
     <PageHeader title="Account" />
-    <dl className="border-t border-foreground">
+    <dl className="border-t border-border">
       <div className="grid grid-cols-[100px_1fr] gap-4 border-b border-border py-5"><dt>Name</dt><dd className="break-words">{name}</dd></div>
-      <div className="grid grid-cols-[100px_1fr] gap-4 border-b border-border py-5"><dt>Email</dt><dd className="break-all">{user.email}</dd></div>
+      <div className="grid grid-cols-[100px_1fr] gap-4 py-5"><dt>Email</dt><dd className="break-all">{user.email}</dd></div>
     </dl>
     <section aria-labelledby="privacy-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
       <h2 id="privacy-heading" className="text-base font-medium">Privacy</h2>
-      <LegalContent type="privacy" />
+      <div className="min-w-0 max-w-[760px]"><LegalContent type="privacy" /></div>
     </section>
     <section aria-labelledby="terms-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
       <h2 id="terms-heading" className="text-base font-medium">Terms</h2>
-      <LegalContent type="terms" />
+      <div className="min-w-0 max-w-[760px]"><LegalContent type="terms" /></div>
     </section>
-    <div className="border-t border-border pt-6">
-      <Button variant="ghost" onClick={() => void signOut().then(() => navigate("/studies"))}>Sign out</Button>
-    </div>
-    <div className="border-t border-border pt-6">
-      <Button variant="ghost" className="text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => setConfirming(true)}>Delete account</Button>
+    <div className="pt-6">
+      <Button variant="link" className="px-0 text-destructive hover:text-destructive" onClick={() => setConfirming(true)}>Delete account</Button>
     </div>
     <AlertDialog open={confirming} onOpenChange={next => { if (!deleting) setConfirming(next); }}>
       <AlertDialogContent>
