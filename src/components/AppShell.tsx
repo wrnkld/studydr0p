@@ -1,12 +1,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, LogIn, LogOut, Trash2, UserRound } from "lucide-react";
+import { ChevronDown, LogIn, Plus, LogOut, Trash2, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import AuthDialog from "@/components/AuthDialog";
-import NewStudyMenu from "@/components/NewStudyMenu";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
@@ -41,10 +40,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
         <div className="container flex h-full max-w-5xl items-center gap-2">
           <Link to="/studies" className="mr-auto font-serif text-base font-semibold">StudyDrop</Link>
-          <NewStudyMenu onSelect={type => {
-            const destination = `/studies/new?type=${type}`;
+          <Button variant="ghost" className="h-10 px-2" onClick={() => {
+            const destination = "/studies/new";
             user ? navigate(destination) : requestAuth(destination);
-          }} />
+          }}><Plus />New study</Button>
           {user ? <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="h-10 max-w-48 px-2" aria-label={personName}>

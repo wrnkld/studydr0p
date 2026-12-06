@@ -1,6 +1,7 @@
 # Tasks
-- [x] Center navigation and entry on Studies; remove Home and sidebar examples.
-- [x] Add optional examples and New study on Studies.
-- [x] Remove payment prompts and result restrictions, retaining Stripe code.
-- [x] Consolidate account actions into the profile menu; preserve legal links.
-- [x] Verify study creation, editing, participant submission, results, and export.
+- [x] Add study blocks and convert existing studies (data kept, links unchanged).
+- [x] Participant link and Preview step through blocks.
+- [x] Responses grouped per block; CSV includes a block column.
+- [x] Document-style builder: add, edit, reorder, duplicate, delete blocks.
+- [x] Studies: text example list, no Type column; New study is one action.
+- [ ] Later: conditional branching between blocks.

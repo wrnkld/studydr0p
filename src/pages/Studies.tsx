@@ -7,12 +7,11 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { STUDY_TYPE_META, type StudyType } from "@/lib/types";
 import { EXAMPLE_STUDIES } from "@/lib/exampleStudies";
 import { PageContainer } from "@/components/study/primitives";
-import StudyTypeGraphic from "@/components/StudyTypeGraphic";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 type StudyRow = { id: string; title: string; type: StudyType; responseCount: number };
-type SortKey = "title" | "type" | "responses";
+type SortKey = "title" | "responses";
 
 export default function Studies() {
   useDocumentTitle("Studies · StudyDrop");
@@ -28,14 +27,15 @@ export default function Studies() {
     if (!user) { setLoading(false); return; }
     setLoading(true);
     void supabase.from("studies")
-      .select("id, title, type, responses(count)")
+      .select("id, title, type, responses(session_id)")
       .eq("researcher_id", user.id).order("created_at", { ascending: false })
       .then(({ data, error }) => {
         if (cancelled) return;
         if (error) toast.error("Could not load studies");
         setStudies((data ?? []).map(study => ({
           id: study.id, title: study.title || "Untitled", type: study.type as StudyType,
-          responseCount: study.responses?.[0]?.count ?? 0,
+          // One participant can answer several blocks; count participants, not rows.
+          responseCount: new Set((study.responses ?? []).map(r => r.session_id)).size,
         })));
         setLoading(false);
       });
@@ -44,7 +44,7 @@ export default function Studies() {
 
   const sorted = [...studies].sort((a, b) => {
     const value = (row: StudyRow) => sortKey === "responses" ? row.responseCount :
-      sortKey === "type" ? STUDY_TYPE_META[row.type].label.toLowerCase() : row.title.toLowerCase();
+      row.title.toLowerCase();
     const av = value(a), bv = value(b);
     return (av < bv ? -1 : av > bv ? 1 : 0) * (sortDir === "asc" ? 1 : -1);
   });
@@ -58,18 +58,16 @@ export default function Studies() {
 
   return <PageContainer width="wide" space="lg">
     <section aria-labelledby="examples-heading">
-      <h1 id="examples-heading" className="font-serif text-4xl font-semibold">Start from an example</h1>
-      <p className="mt-2 text-base text-muted-foreground">Try one as a participant, see its results, then make your own.</p>
-      <div className="mt-8 grid gap-4 sm:grid-cols-2">
-        {EXAMPLE_STUDIES.map(study => <Link key={study.id} to={`/examples/${study.id}`}
-          className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-foreground">
-          <div className="aspect-[16/9] bg-muted p-6 transition-colors group-hover:bg-accent"><StudyTypeGraphic type={study.type} /></div>
-          <div className="p-5">
-            <p className="font-mono text-xs text-muted-foreground">{STUDY_TYPE_META[study.type].label}</p>
-            <p className="mt-1 font-serif text-base font-medium">{study.title}</p>
-          </div>
-        </Link>)}
-      </div>
+      <h1 id="examples-heading" className="font-serif text-2xl font-semibold">Examples</h1>
+      <p className="mt-2 text-base text-muted-foreground">Try one as a participant and see its results.</p>
+      <ul className="mt-6 border-t border-border">
+        {EXAMPLE_STUDIES.map(study => <li key={study.id} className="border-b border-border">
+          <Link to={`/examples/${study.id}`} className="flex items-baseline gap-4 rounded-lg py-4 text-base hover:bg-muted/50">
+            <span className="min-w-0 flex-1 truncate">{study.title}</span>
+            <span className="font-mono text-xs text-muted-foreground">{STUDY_TYPE_META[study.type].label}</span>
+          </Link>
+        </li>)}
+      </ul>
     </section>
     <h2 className="mb-4 mt-16 font-serif text-2xl font-semibold">Your studies</h2>
     {authLoading || loading ? <p className="py-10 text-base text-muted-foreground">Loading…</p> :
@@ -77,12 +75,10 @@ export default function Studies() {
       <table className="w-full table-fixed text-left">
         <thead><tr className="border-b border-border">
           <th className="w-full font-medium sm:w-3/5">{sortHeader("title", "Study")}</th>
-          <th className="hidden font-medium sm:table-cell">{sortHeader("type", "Type")}</th>
           <th className="hidden text-right font-medium sm:table-cell">{sortHeader("responses", "Responses")}</th>
         </tr></thead>
         <tbody>{sorted.map(study => <tr key={study.id} className="border-b border-border">
           <td><Link to={`/studies/${study.id}`} className="block truncate rounded-lg py-4 pr-4 text-base hover:bg-muted/50">{study.title}</Link></td>
-          <td className="hidden font-mono text-xs text-muted-foreground sm:table-cell">{STUDY_TYPE_META[study.type].label}</td>
           <td className="hidden text-right font-mono text-xs tabular-nums text-muted-foreground sm:table-cell">{study.responseCount}</td>
         </tr>)}</tbody>
       </table>}

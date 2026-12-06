@@ -9,37 +9,19 @@ import { generateSlug } from "@/lib/slug";
 import { FirstClickConfig, FirstClickZone, StudyStatus } from "@/lib/types";
 import { ImageIcon, Upload } from "lucide-react";
 import { SectionHeader } from "@/components/study/primitives";
-import { useRegisterStudyActions } from "@/components/StudyToolbarContext";
+import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 
 interface Props {
   studyId: string;
-  onMetaChange?: (meta: { title: string; description: string }) => void;
-  initial: {
-    title: string;
-    description: string | null;
-    status: StudyStatus;
-    slug: string | null;
-    config: FirstClickConfig;
-  };
+  blockId: string;
+  initial: { config: FirstClickConfig };
 }
 
-export default function FirstClickBuilder({ studyId, initial, onMetaChange }: Props) {
+export default function FirstClickBuilder({ studyId, blockId, initial }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imgWrapRef = useRef<HTMLDivElement>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
-  const [titleS, setTitleS] = useState(initial.title);
-  const [descriptionS, setDescriptionS] = useState(initial.description ?? "");
-  const setTitle = (v: string) => {
-    setTitleS(v);
-    onMetaChange?.({ title: v, description: descriptionS });
-  };
-  const setDescription = (v: string) => {
-    setDescriptionS(v);
-    onMetaChange?.({ title: titleS, description: v });
-  };
-  const [status, setStatus] = useState<StudyStatus>(initial.status);
-  const [slug, setSlug] = useState<string | null>(initial.slug);
   const [task, setTask] = useState(initial.config.task ?? "");
   const [imageUrl, setImageUrl] = useState(initial.config.image_url ?? "");
   const [zone, setZone] = useState<FirstClickZone | null>(
@@ -128,32 +110,19 @@ export default function FirstClickBuilder({ studyId, initial, onMetaChange }: Pr
       }
     : zone;
 
-  const save = async (
-    overrides: Partial<{ status: StudyStatus; slug: string | null }> = {},
-  ) => {
+  const save = async (): Promise<boolean> => {
     setSaving(true);
     try {
-      const config: FirstClickConfig = {
-        task: task.trim(),
-        image_url: imageUrl,
-        correct_zone: zone,
-      };
-      const payload = {
-        title: titleS.trim() || "Untitled study",
-        description: descriptionS.trim() || null,
-        config: config as unknown as never,
-        status: overrides.status ?? status,
-        slug: overrides.slug !== undefined ? overrides.slug : slug,
-      };
       const { error } = await supabase
-        .from("studies")
-        .update(payload)
-        .eq("id", studyId);
-      if (error) {
-        toast.error(error.message);
-        return null;
-      }
-      return payload;
+        .from("study_blocks")
+        .update({ settings: { task: task.trim(), image_url: imageUrl, correct_zone: zone } as unknown as never })
+        .eq("id", blockId);
+      if (error) throw new Error(error.message);
+
+      return true;
+    } catch (e: unknown) {
+      toast.error(e instanceof Error ? e.message : "Couldn't save");
+      return false;
     } finally {
       setSaving(false);
     }
@@ -172,49 +141,14 @@ export default function FirstClickBuilder({ studyId, initial, onMetaChange }: Pr
       toast.error("Draw a correct click zone on the image");
       return false;
     }
-    const newSlug = slug ?? generateSlug();
-    const ok = await save({ status: "live", slug: newSlug });
-    if (ok) {
-      setStatus("live");
-      setSlug(newSlug);
-      return true;
-    }
-    return false;
+    return save();
   };
 
-  const handleDelete = useCallback(async () => {
-    const { error } = await supabase.from("studies").delete().eq("id", studyId);
-    if (error) {
-      toast.error(error.message);
-      throw error;
-    }
-    toast.success("Study deleted");
-  }, [studyId]);
-
-  useRegisterStudyActions({
-    studyId,
-    onSave: handleSave,
-    onDelete: handleDelete,
-    saving,
-  });
+  useRegisterBlockSave(blockId, handleSave);
 
   return (
     <div className="space-y-6">
       <section className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="title">Title</Label>
-          <Input id="title" value={titleS} onChange={(e) => setTitle(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="description">Description (optional)</Label>
-          <Textarea
-            id="description"
-            rows={3}
-            value={descriptionS}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Brief context shown to participants."
-          />
-        </div>
         <div className="space-y-2">
           <Label htmlFor="task">Task prompt</Label>
           <Textarea

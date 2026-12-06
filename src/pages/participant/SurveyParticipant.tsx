@@ -11,6 +11,10 @@ import { submitErrorMessage } from "@/lib/submitError";
 import { SectionHeader } from "@/components/study/primitives";
 
 interface Props {
+  /** Block this response belongs to; children are loaded by block when set. */
+  blockId?: string;
+  /** Mark the session complete after submitting (false for all but the last block). */
+  completeSession?: boolean;
   study: {
     id: string;
     title: string;
@@ -31,6 +35,8 @@ interface Props {
 }
 
 export default function SurveyParticipant({
+  blockId,
+  completeSession = true,
   study,
   sessionId,
   startedAt,
@@ -68,6 +74,7 @@ export default function SurveyParticipant({
     // Preview mode: still persist the response so it shows in results
     const { error: respErr } = await supabase.from("responses").insert({
       study_id: study.id,
+      block_id: blockId ?? null,
       session_id: sessionId,
       data: { answers },
     });
@@ -76,7 +83,7 @@ export default function SurveyParticipant({
       toast.error(submitErrorMessage(respErr));
       return;
     }
-    await supabase
+    if (completeSession) await supabase
       .from("sessions")
       .update({
         completed_at: new Date().toISOString(),
@@ -88,7 +95,7 @@ export default function SurveyParticipant({
       onDone();
       return;
     }
-    toast.success("Thanks! Your response was recorded.");
+    if (completeSession) toast.success("Thanks! Your response was recorded.");
     onDone();
   };
 

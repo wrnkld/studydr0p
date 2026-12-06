@@ -15,6 +15,10 @@ export interface TreeNodeRow {
 }
 
 interface Props {
+  /** Block this response belongs to; children are loaded by block when set. */
+  blockId?: string;
+  /** Mark the session complete after submitting (false for all but the last block). */
+  completeSession?: boolean;
   study: {
     id: string;
     title: string;
@@ -49,6 +53,8 @@ export interface TaskResult {
 }
 
 export default function TreeTestParticipant({
+  blockId,
+  completeSession = true,
   study,
   sessionId,
   startedAt,
@@ -86,7 +92,7 @@ export default function TreeTestParticipant({
       const { data, error } = await supabase
         .from("tree_nodes")
         .select("id, parent_id, label, position")
-        .eq("study_id", study.id)
+        .eq(blockId ? "block_id" : "study_id", blockId ?? study.id)
         .order("position");
       if (error) {
         toast.error(submitErrorMessage(error));
@@ -172,6 +178,7 @@ export default function TreeTestParticipant({
 
     const { error: respErr } = await supabase.from("responses").insert({
       study_id: study.id,
+      block_id: blockId ?? null,
       session_id: sessionId,
       data: payload as unknown as never,
     });
@@ -180,7 +187,7 @@ export default function TreeTestParticipant({
       toast.error(submitErrorMessage(respErr));
       return;
     }
-    await supabase
+    if (completeSession) await supabase
       .from("sessions")
       .update({
         completed_at: new Date().toISOString(),

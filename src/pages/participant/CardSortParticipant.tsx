@@ -25,6 +25,10 @@ import { Chip, Frame, Kicker } from "@/components/study/primitives";
 import { cn } from "@/lib/utils";
 
 interface Props {
+  /** Block this response belongs to; children are loaded by block when set. */
+  blockId?: string;
+  /** Mark the session complete after submitting (false for all but the last block). */
+  completeSession?: boolean;
   study: {
     id: string;
     title: string;
@@ -58,6 +62,8 @@ interface Group {
 const UNSORTED = "__unsorted__";
 
 export default function CardSortParticipant({
+  blockId,
+  completeSession = true,
   study,
   sessionId,
   startedAt,
@@ -105,12 +111,12 @@ export default function CardSortParticipant({
         supabase
           .from("cards")
           .select("id, label, description, position")
-          .eq("study_id", study.id)
+          .eq(blockId ? "block_id" : "study_id", blockId ?? study.id)
           .order("position"),
         supabase
           .from("categories")
           .select("id, label, position")
-          .eq("study_id", study.id)
+          .eq(blockId ? "block_id" : "study_id", blockId ?? study.id)
           .order("position"),
       ]);
       const loadedCards = (cardsRes.data ?? []) as CardRow[];
@@ -219,6 +225,7 @@ export default function CardSortParticipant({
     // Preview mode: still persist the response so it shows in results
     const { error: respErr } = await supabase.from("responses").insert({
       study_id: study.id,
+      block_id: blockId ?? null,
       session_id: sessionId,
       data: data as unknown as never,
     });
@@ -227,7 +234,7 @@ export default function CardSortParticipant({
       toast.error(submitErrorMessage(respErr));
       return;
     }
-    await supabase
+    if (completeSession) await supabase
       .from("sessions")
       .update({
         completed_at: new Date().toISOString(),
@@ -239,7 +246,7 @@ export default function CardSortParticipant({
       onDone();
       return;
     }
-    toast.success("Thanks! Your response was recorded.");
+    if (completeSession) toast.success("Thanks! Your response was recorded.");
     onDone();
   };
 

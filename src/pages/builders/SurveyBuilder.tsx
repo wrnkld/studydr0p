@@ -271,16 +271,18 @@ export default function SurveyBuilder({ studyId, initial, onMetaChange }: Props)
   );
 }
 
-function SortableQuestionRow({
+export function SortableQuestionRow({
   question: q,
   index: i,
   updateQuestion,
   removeQuestion,
+  hideIndex,
 }: {
+  hideIndex?: boolean;
   question: SurveyQuestion;
   index: number;
   updateQuestion: (qid: string, patch: Partial<SurveyQuestion>) => void;
-  removeQuestion: (qid: string) => void;
+  removeQuestion?: (qid: string) => void;
 }) {
   const {
     attributes,
@@ -315,7 +317,7 @@ function SortableQuestionRow({
           </TooltipTrigger>
           <TooltipContent side="bottom">Drag to reorder</TooltipContent>
         </Tooltip>
-        <div className="mt-2 text-base text-muted-foreground">{i + 1}.</div>
+        {!hideIndex && <div className="mt-2 text-base text-muted-foreground">{i + 1}.</div>}
         <div className="flex-1 space-y-3">
           <div className="flex items-center gap-2">
             <Select
@@ -340,7 +342,7 @@ function SortableQuestionRow({
                 <SelectItem value="open_text">Open text</SelectItem>
               </SelectContent>
             </Select>
-            <Tooltip>
+            {removeQuestion && <Tooltip>
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
@@ -353,7 +355,7 @@ function SortableQuestionRow({
                 </Button>
               </TooltipTrigger>
               <TooltipContent side="bottom">Remove question</TooltipContent>
-            </Tooltip>
+            </Tooltip>}
           </div>
           <Input
             placeholder="Question…"

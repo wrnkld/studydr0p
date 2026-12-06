@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       cards: {
         Row: {
+          block_id: string | null
           description: string | null
           id: string
           label: string
@@ -24,6 +25,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          block_id?: string | null
           description?: string | null
           id?: string
           label: string
@@ -31,6 +33,7 @@ export type Database = {
           study_id: string
         }
         Update: {
+          block_id?: string | null
           description?: string | null
           id?: string
           label?: string
@@ -38,6 +41,13 @@ export type Database = {
           study_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "cards_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "study_blocks"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "cards_study_id_fkey"
             columns: ["study_id"]
@@ -49,6 +59,7 @@ export type Database = {
       }
       categories: {
         Row: {
+          block_id: string | null
           id: string
           label: string
           position: number
@@ -56,18 +67,27 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          block_id?: string | null
           id?: string
           label: string
           position?: number
           study_id: string
         }
         Update: {
+          block_id?: string | null
           id?: string
           label?: string
           position?: number
           study_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "categories_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "study_blocks"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "categories_study_id_fkey"
             columns: ["study_id"]
@@ -203,6 +223,7 @@ export type Database = {
       }
       responses: {
         Row: {
+          block_id: string | null
           created_at: string
           data: NonNullable<Json>
           id: string
@@ -211,6 +232,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          block_id?: string | null
           created_at?: string
           data?: NonNullable<Json>
           id?: string
@@ -218,6 +240,7 @@ export type Database = {
           study_id: string
         }
         Update: {
+          block_id?: string | null
           created_at?: string
           data?: NonNullable<Json>
           id?: string
@@ -225,6 +248,13 @@ export type Database = {
           study_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "responses_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "study_blocks"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "responses_session_id_fkey"
             columns: ["session_id"]
@@ -297,7 +327,7 @@ export type Database = {
           slug?: string | null
           status?: Database["public"]["Enums"]["study_status"]
           title: string
-          type: Database["public"]["Enums"]["study_type"]
+          type?: Database["public"]["Enums"]["study_type"]
           updated_at?: string
         }
         Update: {
@@ -318,6 +348,45 @@ export type Database = {
             columns: ["researcher_id"]
             isOneToOne: false
             referencedRelation: "researchers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      study_blocks: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          position: number
+          rules: NonNullable<Json>
+          settings: NonNullable<Json>
+          study_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          position?: number
+          rules?: NonNullable<Json>
+          settings?: NonNullable<Json>
+          study_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          position?: number
+          rules?: NonNullable<Json>
+          settings?: NonNullable<Json>
+          study_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_blocks_study_id_fkey"
+            columns: ["study_id"]
+            isOneToOne: false
+            referencedRelation: "studies"
             referencedColumns: ["id"]
           },
         ]
@@ -349,6 +418,7 @@ export type Database = {
       }
       tree_nodes: {
         Row: {
+          block_id: string | null
           id: string
           label: string
           parent_id: string | null
@@ -357,6 +427,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          block_id?: string | null
           id?: string
           label: string
           parent_id?: string | null
@@ -364,6 +435,7 @@ export type Database = {
           study_id: string
         }
         Update: {
+          block_id?: string | null
           id?: string
           label?: string
           parent_id?: string | null
@@ -371,6 +443,13 @@ export type Database = {
           study_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "tree_nodes_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "study_blocks"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "tree_nodes_parent_id_fkey"
             columns: ["parent_id"]

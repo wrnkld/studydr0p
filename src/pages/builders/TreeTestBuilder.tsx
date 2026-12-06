@@ -23,7 +23,7 @@ import {
   Trash2,
   Check,
 } from "lucide-react";
-import { useRegisterStudyActions } from "@/components/StudyToolbarContext";
+import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 import {
   Tooltip,
   TooltipContent,
@@ -50,14 +50,8 @@ import { cn } from "@/lib/utils";
 
 interface Props {
   studyId: string;
-  onMetaChange?: (meta: { title: string; description: string }) => void;
-  initial: {
-    title: string;
-    description: string | null;
-    status: StudyStatus;
-    slug: string | null;
-    config: TreeTestConfig;
-  };
+  blockId: string;
+  initial: { config: TreeTestConfig };
 }
 
 interface DraftNode {
@@ -183,22 +177,10 @@ function SortableNode({
 }
 
 /* ── Main builder ────────────────────────────────────────────── */
-export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Props) {
+export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
   const navigate = useNavigate();
   const [loadingChildren, setLoadingChildren] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [title, setTitleState] = useState(initial.title);
-  const [description, setDescriptionState] = useState(initial.description ?? "");
-  const setTitle = (v: string) => {
-    setTitleState(v);
-    onMetaChange?.({ title: v, description });
-  };
-  const setDescription = (v: string) => {
-    setDescriptionState(v);
-    onMetaChange?.({ title, description: v });
-  };
-  const [status, setStatus] = useState<StudyStatus>(initial.status);
-  const [slug, setSlug] = useState<string | null>(initial.slug);
 
   // Tasks
   const [tasks, setTasks] = useState<TreeTestTask[]>(() => {
@@ -233,7 +215,7 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
       const { data } = await supabase
         .from("tree_nodes")
         .select("id, parent_id, label, position")
-        .eq("study_id", studyId)
+        .eq("block_id", blockId)
         .order("position");
       setNodes(
         (data ?? []).map((n) => ({
@@ -349,6 +331,7 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
       const rows: {
         id: string;
         study_id: string;
+        block_id: string;
         parent_id: string | null;
         label: string;
         position: number;
@@ -359,6 +342,7 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
           rows.push({
             id: n.id,
             study_id: studyId,
+            block_id: blockId,
             parent_id: n.parent_id,
             label: n.label.trim() || "Untitled",
             position: i,
@@ -371,41 +355,19 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
     setNodes((ns) => ns.map((n) => ({ ...n, persisted: true })));
   };
 
-  const save = async (
-    overrides: Partial<{ status: StudyStatus; slug: string | null }> = {},
-  ) => {
+  const save = async (): Promise<boolean> => {
     setSaving(true);
     try {
-      const { data: existing, error: checkErr } = await supabase
-        .from("studies")
-        .select("id")
-        .eq("id", studyId)
-        .maybeSingle();
-      if (checkErr) throw new Error(checkErr.message);
-      if (!existing) {
-        toast.error("This study no longer exists. Redirecting…");
-        navigate("/");
-        return null;
-      }
-      const config: TreeTestConfig = { tasks };
-      const payload = {
-        title: title.trim() || "Untitled study",
-        description: description.trim() || null,
-        config: config as unknown as never,
-        status: overrides.status ?? status,
-        slug: overrides.slug !== undefined ? overrides.slug : slug,
-      };
-      const { error: updateErr } = await supabase
-        .from("studies")
-        .update(payload)
-        .eq("id", studyId);
-      if (updateErr) throw new Error(updateErr.message);
+      const { error } = await supabase
+        .from("study_blocks")
+        .update({ settings: { tasks } as unknown as never })
+        .eq("id", blockId);
+      if (error) throw new Error(error.message);
       await persistChildren();
-      return payload;
+      return true;
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Failed to save";
-      toast.error(msg);
-      return null;
+      toast.error(e instanceof Error ? e.message : "Couldn't save");
+      return false;
     } finally {
       setSaving(false);
     }
@@ -433,26 +395,10 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
       toast.error("Set the correct answer for every task");
       return false;
     }
-    const newSlug = slug ?? generateSlug();
-    const ok = await save({ status: "live", slug: newSlug });
-    if (ok) {
-      setStatus("live");
-      setSlug(newSlug);
-      return true;
-    }
-    return false;
+    return save();
   };
 
-  const handleDelete = useCallback(async () => {
-    const { error } = await supabase.from("studies").delete().eq("id", studyId);
-    if (error) {
-      toast.error(error.message);
-      throw error;
-    }
-    toast.success("Study deleted");
-  }, [studyId]);
-
-  useRegisterStudyActions({ studyId, onSave: handleSave, onDelete: handleDelete, saving });
+  useRegisterBlockSave(blockId, handleSave);
 
   if (loadingChildren) {
     return <p className="py-6 text-base text-muted-foreground">Loading…</p>;
@@ -519,23 +465,6 @@ export default function TreeTestBuilder({ studyId, initial, onMetaChange }: Prop
 
   return (
     <div className="space-y-6">
-      <section className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="title">Title</Label>
-          <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="description">Description (optional)</Label>
-          <Textarea
-            id="description"
-            rows={2}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Brief context shown to participants."
-          />
-        </div>
-      </section>
-
       {/* Tree structure */}
       <section className="space-y-4">
         <h2>Tree structure</h2>

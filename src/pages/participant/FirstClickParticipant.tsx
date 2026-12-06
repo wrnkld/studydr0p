@@ -7,6 +7,10 @@ import { toast } from "sonner";
 import { submitErrorMessage } from "@/lib/submitError";
 
 interface Props {
+  /** Block this response belongs to; children are loaded by block when set. */
+  blockId?: string;
+  /** Mark the session complete after submitting (false for all but the last block). */
+  completeSession?: boolean;
   study: {
     id: string;
     title: string;
@@ -27,6 +31,8 @@ interface Props {
 }
 
 export default function FirstClickParticipant({
+  blockId,
+  completeSession = true,
   study,
   sessionId,
   startedAt,
@@ -91,6 +97,7 @@ export default function FirstClickParticipant({
 
     const { error } = await supabase.from("responses").insert({
       study_id: study.id,
+      block_id: blockId ?? null,
       session_id: sessionId,
       data: data as unknown as never,
     });
@@ -99,7 +106,7 @@ export default function FirstClickParticipant({
       toast.error(submitErrorMessage(error));
       return;
     }
-    await supabase
+    if (completeSession) await supabase
       .from("sessions")
       .update({
         completed_at: new Date().toISOString(),

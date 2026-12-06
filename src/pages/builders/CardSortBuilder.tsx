@@ -10,7 +10,7 @@ import { toast } from "sonner";
 import { generateSlug } from "@/lib/slug";
 import { CardSortConfig, CardRow, CategoryRow, StudyStatus } from "@/lib/types";
 import { Trash2, Plus } from "lucide-react";
-import { useRegisterStudyActions } from "@/components/StudyToolbarContext";
+import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 import {
   Tooltip,
   TooltipContent,
@@ -19,14 +19,8 @@ import {
 
 interface Props {
   studyId: string;
-  onMetaChange?: (meta: { title: string; description: string }) => void;
-  initial: {
-    title: string;
-    description: string | null;
-    status: StudyStatus;
-    slug: string | null;
-    config: CardSortConfig;
-  };
+  blockId: string;
+  initial: { config: CardSortConfig };
 }
 
 interface DraftCard {
@@ -44,22 +38,10 @@ interface DraftCategory {
   persisted: boolean;
 }
 
-export default function CardSortBuilder({ studyId, initial, onMetaChange }: Props) {
+export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
   const navigate = useNavigate();
   const [loadingChildren, setLoadingChildren] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [title, setTitleState] = useState(initial.title);
-  const [description, setDescriptionState] = useState(initial.description ?? "");
-  const setTitle = (v: string) => {
-    setTitleState(v);
-    onMetaChange?.({ title: v, description });
-  };
-  const setDescription = (v: string) => {
-    setDescriptionState(v);
-    onMetaChange?.({ title, description: v });
-  };
-  const [status, setStatus] = useState<StudyStatus>(initial.status);
-  const [slug, setSlug] = useState<string | null>(initial.slug);
   const [sortType, setSortType] = useState<"open" | "closed">(
     initial.config.sort_type ?? "open",
   );
@@ -72,12 +54,12 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
         supabase
           .from("cards")
           .select("id, label, description, position")
-          .eq("study_id", studyId)
+          .eq("block_id", blockId)
           .order("position"),
         supabase
           .from("categories")
           .select("id, label, position")
-          .eq("study_id", studyId)
+          .eq("block_id", blockId)
           .order("position"),
       ]);
       setCards(
@@ -151,6 +133,7 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
     const cardRows = cards.map((c, i) => ({
       id: c.id,
       study_id: studyId,
+            block_id: blockId,
       label: c.label.trim() || "Untitled card",
       description: c.description.trim() || null,
       position: i,
@@ -167,6 +150,7 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
       const catRows = categories.map((c, i) => ({
         id: c.id,
         study_id: studyId,
+            block_id: blockId,
         label: c.label.trim() || "Untitled category",
         position: i,
       }));
@@ -180,7 +164,7 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
     } else {
       // open sort: drop any leftover categories
       if (categories.some((c) => c.persisted)) {
-        await supabase.from("categories").delete().eq("study_id", studyId);
+        await supabase.from("categories").delete().eq("block_id", blockId);
       }
     }
 
@@ -191,53 +175,19 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
     );
   };
 
-  const save = async (
-    overrides: Partial<{ status: StudyStatus; slug: string | null }> = {},
-  ) => {
+  const save = async (): Promise<boolean> => {
     setSaving(true);
     try {
-      // Verify the study still exists and is owned by this researcher.
-      // Without this we'd silently update 0 rows or hit confusing RLS errors
-      // on the child tables.
-      const { data: existing, error: checkErr } = await supabase
-        .from("studies")
-        .select("id")
-        .eq("id", studyId)
-        .maybeSingle();
-      if (checkErr) {
-        console.error("[CardSortBuilder] study lookup failed", checkErr);
-        throw new Error(checkErr.message);
-      }
-      if (!existing) {
-        toast.error("This study no longer exists. Redirecting…");
-        navigate("/");
-        return null;
-      }
-
-      const payload = {
-        title: title.trim() || "Untitled study",
-        description: description.trim() || null,
-        config: { sort_type: sortType } as unknown as never,
-        status: overrides.status ?? status,
-        slug: overrides.slug !== undefined ? overrides.slug : slug,
-      };
-      const { error: updateErr } = await supabase
-        .from("studies")
-        .update(payload)
-        .eq("id", studyId);
-      if (updateErr) {
-        console.error("[CardSortBuilder] study update failed", updateErr);
-        throw new Error(`Couldn't save study: ${updateErr.message}`);
-      }
-
-      // Save cards/categories AFTER the study exists & is updated
+      const { error } = await supabase
+        .from("study_blocks")
+        .update({ settings: { sort_type: sortType } as unknown as never })
+        .eq("id", blockId);
+      if (error) throw new Error(error.message);
       await persistChildren();
-
-      return payload;
+      return true;
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : "Something went wrong while saving";
-      toast.error(msg);
-      return null;
+      toast.error(e instanceof Error ? e.message : "Couldn't save");
+      return false;
     } finally {
       setSaving(false);
     }
@@ -262,31 +212,10 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
         return false;
       }
     }
-    const newSlug = slug ?? generateSlug();
-    const ok = await save({ status: "live", slug: newSlug });
-    if (ok) {
-      setStatus("live");
-      setSlug(newSlug);
-      return true;
-    }
-    return false;
+    return save();
   };
 
-  const handleDelete = useCallback(async () => {
-    const { error } = await supabase.from("studies").delete().eq("id", studyId);
-    if (error) {
-      toast.error(error.message);
-      throw error;
-    }
-    toast.success("Study deleted");
-  }, [studyId]);
-
-  useRegisterStudyActions({
-    studyId,
-    onSave: handleSave,
-    onDelete: handleDelete,
-    saving,
-  });
+  useRegisterBlockSave(blockId, handleSave);
 
   
 
@@ -294,26 +223,11 @@ export default function CardSortBuilder({ studyId, initial, onMetaChange }: Prop
     return <p className="py-6 text-base text-muted-foreground">Loading…</p>;
   }
 
-  const shareUrl = slug ? `${window.location.origin}/s/${slug}` : null;
 
   return (
     <div className="space-y-6">
 
       <section className="space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="title">Title</Label>
-          <Input id="title" value={title} onChange={(e) => setTitle(e.target.value)} />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="description">Description (optional)</Label>
-          <Textarea
-            id="description"
-            rows={3}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Brief context shown to participants."
-          />
-        </div>
         <div className="space-y-2">
           <Label>Sort type</Label>
           <RadioGroup

@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { supabase } from "@/integrations/supabase/client";
-import { CardSortConfig, FirstClickConfig, StudyType, SurveyConfig, TreeTestConfig } from "@/lib/types";
+import { StudyType } from "@/lib/types";
 import { toast } from "sonner";
-import SurveyParticipant from "./participant/SurveyParticipant";
-import CardSortParticipant from "./participant/CardSortParticipant";
-import TreeTestParticipant from "./participant/TreeTestParticipant";
-import FirstClickParticipant from "./participant/FirstClickParticipant";
+import BlockRunner from "@/components/study/BlockRunner";
+import type { StudyBlock } from "@/lib/blocks";
 import { ParticipantShell } from "@/components/study/ParticipantShell";
 
 interface StudyData {
@@ -24,6 +22,7 @@ export default function ParticipantStudy() {
   const [searchParams] = useSearchParams();
   const isPreview = searchParams.get("preview") === "1";
   const [study, setStudy] = useState<StudyData | null>(null);
+  const [blocks, setBlocks] = useState<StudyBlock[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<"not_found" | "closed" | null>(null);
   const [sessionId, setSessionId] = useState<string | null>(null);
@@ -45,6 +44,12 @@ export default function ParticipantStudy() {
         setLoading(false);
         return;
       }
+      const { data: blockRows } = await supabase
+        .from("study_blocks")
+        .select("id, study_id, position, kind, settings")
+        .eq("study_id", data.id)
+        .order("position");
+      setBlocks((blockRows ?? []) as StudyBlock[]);
       setStudy(data as StudyData);
       setLoading(false);
     })();
@@ -136,57 +141,16 @@ export default function ParticipantStudy() {
 
   if (!sessionId) return null;
 
-  let body: React.ReactNode = null;
-  if (study.type === "survey") {
-    const cfg = (study.config as SurveyConfig) ?? { questions: [] };
-    body = (
-      <SurveyParticipant
-        study={{ ...study, config: cfg }}
-        sessionId={sessionId}
-        startedAt={startedAt}
-        preview={isPreview}
-        onDone={() => setDone(true)}
-      />
-    );
-  } else if (study.type === "card_sort") {
-    const cfg = (study.config as CardSortConfig) ?? { sort_type: "open" };
-    body = (
-      <CardSortParticipant
-        study={{ ...study, config: cfg }}
-        sessionId={sessionId}
-        startedAt={startedAt}
-        preview={isPreview}
-        onDone={() => setDone(true)}
-      />
-    );
-  } else if (study.type === "tree_test") {
-    const cfg = (study.config as TreeTestConfig) ?? { tasks: [] };
-    body = (
-      <TreeTestParticipant
-        study={{ ...study, config: cfg }}
-        sessionId={sessionId}
-        startedAt={startedAt}
-        onDone={() => setDone(true)}
-      />
-    );
-  } else if (study.type === "first_click") {
-    const cfg = (study.config as FirstClickConfig) ?? {
-      task: "",
-      image_url: "",
-      correct_zone: null,
-    };
-    body = (
-      <FirstClickParticipant
-        study={{ ...study, config: cfg }}
-        sessionId={sessionId}
-        startedAt={startedAt}
-        preview={isPreview}
-        onDone={() => setDone(true)}
-      />
-    );
-  } else {
-    body = <p className="text-base text-muted-foreground">Unsupported study type.</p>;
-  }
+  const body = (
+    <BlockRunner
+      study={study}
+      blocks={blocks}
+      sessionId={sessionId}
+      startedAt={startedAt}
+      preview={isPreview}
+      onDone={() => setDone(true)}
+    />
+  );
 
   return (
     <main className="container py-8">

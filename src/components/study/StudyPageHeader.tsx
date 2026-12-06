@@ -51,7 +51,7 @@ export function StudyPageHeader<T extends string>({
   onDelete,
   className,
 }: {
-  type: StudyType;
+  type?: StudyType;
   backTo?: string;
   backLabel?: string;
   tabs: StudyPageTab<T>[];
