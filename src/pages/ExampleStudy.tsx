@@ -33,7 +33,7 @@ export default function ExampleStudy() {
         }}
       />
       <PageContainer space="md">
-        <ParticipantShell title={study.title} description={study.description}>
+        <ParticipantShell workspace={tab === "results"} title={study.title} description={study.description}>
           {tab === "preview" ? (
             <BlockRunner
               key={run}

@@ -66,7 +66,9 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
     answers.current = { ...answers.current, ...a };
   };
 
-  const common = { blockId: block.id, completeSession: false, sessionId, startedAt, onDone: next, inMemory: !!memory };
+  const isFinalStep = (currentAnswers: Record<string, string | string[]> = {}) =>
+    nextBlockIndex(blocks, index, { ...answers.current, ...currentAnswers }) < 0;
+  const common = { blockId: block.id, completeSession: false, finalStep: isFinalStep(), sessionId, startedAt, onDone: next, inMemory: !!memory };
   const sink = (data: Record<string, unknown>) => memory?.onResponse(block.id, data);
   const s = block.settings as Record<string, unknown> | null;
   const notReady = (
@@ -85,6 +87,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
         preview={preview}
         study={{ ...study, config: cfg }}
         onAnswers={recordAnswers}
+        isFinalStep={isFinalStep}
         onSubmitInMemory={(a) => sink({ answers: a })}
       />
     ) : notReady;

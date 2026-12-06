@@ -29,7 +29,6 @@ import { Stat } from "@/components/study/primitives";
 
 const AXIS_COLOR = "hsl(var(--chart-axis))";
 const GRID_COLOR = "hsl(var(--chart-grid))";
-const AXIS_FONT = "'Allo', ui-sans-serif, system-ui, sans-serif";
 const CHART_HEIGHT = 240;
 // Tight margins so the plotted area uses the full container width.
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
@@ -254,14 +253,12 @@ export function ScaleChart({
             dataKey="score"
             stroke={AXIS_COLOR}
             fontSize={16}
-            fontFamily={AXIS_FONT}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
             stroke={AXIS_COLOR}
             fontSize={16}
-            fontFamily={AXIS_FONT}
             tickLine={false}
             axisLine={false}
             allowDecimals={false}
@@ -295,7 +292,7 @@ export function TextResponses({ responses }: { responses: string[] }) {
     return <p className="text-base text-foreground">No answers.</p>;
   }
   return (
-    <ul className="space-y-3">
+    <ul className="max-w-2xl space-y-3">
       {responses.map((r, i) => (
         <li key={i} className="border-l-2 pl-4 text-base leading-relaxed">
           {r}

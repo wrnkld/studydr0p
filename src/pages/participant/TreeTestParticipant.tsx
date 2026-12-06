@@ -19,6 +19,7 @@ interface Props {
   blockId?: string;
   /** Mark the session complete after submitting (false for all but the last block). */
   completeSession?: boolean;
+  finalStep?: boolean;
   study: {
     id: string;
     title: string;
@@ -55,6 +56,7 @@ export interface TaskResult {
 export default function TreeTestParticipant({
   blockId,
   completeSession = true,
+  finalStep = true,
   study,
   sessionId,
   startedAt,
@@ -283,9 +285,7 @@ export default function TreeTestParticipant({
             onClick={confirmSelection}
             disabled={submitting}
           >
-            {currentTaskIndex + 1 < tasks.length
-              ? "Confirm & next task"
-              : "Confirm & submit"}
+            {submitting ? (finalStep ? "Submitting…" : "Continuing…") : currentTaskIndex + 1 < tasks.length || !finalStep ? "Continue" : "Submit"}
           </Button>
         </div>
       )}

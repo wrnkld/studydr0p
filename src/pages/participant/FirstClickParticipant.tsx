@@ -10,6 +10,7 @@ interface Props {
   blockId?: string;
   /** Mark the session complete after submitting (false for all but the last block). */
   completeSession?: boolean;
+  finalStep?: boolean;
   study: {
     id: string;
     title: string;
@@ -32,6 +33,7 @@ interface Props {
 export default function FirstClickParticipant({
   blockId,
   completeSession = true,
+  finalStep = true,
   study,
   sessionId,
   startedAt,
@@ -159,7 +161,7 @@ export default function FirstClickParticipant({
       {click && (
         <div className="flex items-center gap-3">
           <Button onClick={confirm} disabled={submitting}>
-            {submitting ? "Submitting…" : "Confirm click"}
+            {submitting ? (finalStep ? "Submitting…" : "Continuing…") : finalStep ? "Submit" : "Continue"}
           </Button>
           <Button
             variant="ghost"

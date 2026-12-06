@@ -409,7 +409,7 @@ export default function StudyBuilder() {
           )}
 
           <div className={activeTab === "results" ? "" : "hidden"}>
-            <ParticipantShell className="max-w-none" title={shownTitle} description={description.trim() || undefined}>
+            <ParticipantShell workspace title={shownTitle} description={description.trim() || undefined}>
               <StudyResultsView studyId={study.id} />
             </ParticipantShell>
           </div>

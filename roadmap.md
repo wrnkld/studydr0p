@@ -1,4 +1,7 @@
 # Tasks
+- [x] Inspect rendered font families and weights; correct nested results widths without widening prose.
+- [x] Use Continue for intermediate participant steps and Submit for final submission, including branching.
+- [x] Verify builder insertion/actions, study row actions and autosave in the running app.
 - [x] Document editor: large editable text, unframed blocks, direct question picker, inline optional logic, insertion, Share and overflow actions.
 - [x] Verify autosave, branching, participant submission and mobile layout end to end.
 - [x] Add study blocks and convert existing studies (data kept, links unchanged).

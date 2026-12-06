@@ -24,3 +24,5 @@
 - All interface and chart typography uses the locally hosted variable font through the root font tokens; its license ships beside it, avoiding external font dependencies.
 - Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
 - Builder save status sits in the study toolbar before Share; insert-between-blocks is a hover/focus-revealed plus, with one permanent Add a block at the end.
+- ParticipantShell constrains participant screens only; its workspace mode leaves example and real results full-width while descriptions keep readable line lengths.
+- BlockRunner determines final submission from the shared branching evaluator and current question answers; method screens use Continue until that path ends.

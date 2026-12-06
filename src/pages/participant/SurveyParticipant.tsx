@@ -15,6 +15,8 @@ interface Props {
   blockId?: string;
   /** Mark the session complete after submitting (false for all but the last block). */
   completeSession?: boolean;
+  finalStep?: boolean;
+  isFinalStep?: (answers: Record<string, string | string[]>) => boolean;
   study: {
     id: string;
     title: string;
@@ -39,6 +41,8 @@ interface Props {
 export default function SurveyParticipant({
   blockId,
   completeSession = true,
+  finalStep = true,
+  isFinalStep,
   study,
   sessionId,
   startedAt,
@@ -75,7 +79,6 @@ export default function SurveyParticipant({
       onDone();
       return;
     }
-    // Preview mode: still persist the response so it shows in results
     const { error: respErr } = await supabase.from("responses").insert({
       study_id: study.id,
       block_id: blockId ?? null,
@@ -104,6 +107,7 @@ export default function SurveyParticipant({
   };
 
   const questions = study.config.questions;
+  const finalSubmission = isFinalStep?.(answers) ?? finalStep;
 
   const content = (
     <div className="space-y-6">
@@ -123,7 +127,7 @@ export default function SurveyParticipant({
         ))}
       </ol>
       <Button onClick={submit} disabled={submitting}>
-        {submitting ? "Submitting…" : "Submit"}
+        {submitting ? (finalSubmission ? "Submitting…" : "Continuing…") : finalSubmission ? "Submit" : "Continue"}
       </Button>
     </div>
   );

@@ -30,6 +30,7 @@ interface Props {
   blockId?: string;
   /** Mark the session complete after submitting (false for all but the last block). */
   completeSession?: boolean;
+  finalStep?: boolean;
   study: {
     id: string;
     title: string;
@@ -65,6 +66,7 @@ const UNSORTED = "__unsorted__";
 export default function CardSortParticipant({
   blockId,
   completeSession = true,
+  finalStep = true,
   study,
   sessionId,
   startedAt,
@@ -223,7 +225,6 @@ export default function CardSortParticipant({
       onDone();
       return;
     }
-    // Preview mode: still persist the response so it shows in results
     const { error: respErr } = await supabase.from("responses").insert({
       study_id: study.id,
       block_id: blockId ?? null,
@@ -302,7 +303,7 @@ export default function CardSortParticipant({
 
         <div>
           <Button onClick={submit} disabled={submitting}>
-            {submitting ? "Submitting…" : "Submit"}
+            {submitting ? (finalStep ? "Submitting…" : "Continuing…") : finalStep ? "Submit" : "Continue"}
           </Button>
         </div>
       </div>
