@@ -5,15 +5,21 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SurveyConfig, SurveyQuestion, isChoiceQuestion } from "@/lib/types";
 import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
+import { END_OF_STUDY, type BranchRule } from "@/lib/branching";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SortableQuestionRow } from "./SurveyBuilder";
 
 interface Props {
   blockId: string;
-  initial: { config: SurveyConfig };
+  initial: { config: SurveyConfig; rules?: BranchRule[] };
+  /** Blocks after this one, which an answer can jump to. */
+  laterBlocks: { id: string; label: string }[];
 }
 
-/** One question per block, edited with the same fields as the survey builder. */
-export default function QuestionBlockEditor({ blockId, initial }: Props) {
+const NEXT = "__next";
+
+/** One question per block, edited with the same fields as the survey builder, plus where each answer leads. */
+export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: Props) {
   const [question, setQuestion] = useState<SurveyQuestion>(
     () =>
       initial.config.questions?.[0] ?? {
@@ -23,40 +29,82 @@ export default function QuestionBlockEditor({ blockId, initial }: Props) {
         options: ["Option 1", "Option 2"],
       },
   );
+  const [rules, setRules] = useState<BranchRule[]>(() => initial.rules ?? []);
 
-  useRegisterBlockSave(blockId, async () => {
-    if (!question.label.trim()) {
-      toast.error("Every question needs a label");
-      return false;
-    }
-    if (isChoiceQuestion(question) && (question.options ?? []).filter((o) => o.trim()).length < 2) {
-      toast.error("Choice questions need at least 2 options");
-      return false;
-    }
-    const settings: SurveyConfig = { questions: [question], layout: "one_per_page" };
-    const { error } = await supabase
-      .from("study_blocks")
-      .update({ settings: settings as unknown as never })
-      .eq("id", blockId);
-    if (error) {
-      toast.error(error.message);
-      return false;
-    }
-    return true;
-  });
+  const options = isChoiceQuestion(question) ? (question.options ?? []).filter((o) => o.trim()) : [];
+  // Only rules for this question's current options are kept.
+  const liveRules = rules.filter((r) => r.question_id === question.id && options.includes(r.equals));
+
+  useRegisterBlockSave(
+    blockId,
+    async () => {
+      const settings: SurveyConfig = { questions: [question], layout: "one_per_page" };
+      const { error } = await supabase
+        .from("study_blocks")
+        .update({ settings: settings as unknown as never, rules: liveRules as unknown as never })
+        .eq("id", blockId);
+      if (error) {
+        toast.error(error.message);
+        return false;
+      }
+      return true;
+    },
+    { question, liveRules },
+  );
+
+  const setGoto = (option: string, goto: string) =>
+    setRules(() => {
+      const rest = liveRules.filter((r) => r.equals !== option);
+      if (goto === NEXT) return rest;
+      // Keep rules in option order so the first match is predictable.
+      return [...rest, { question_id: question.id, equals: option, goto }].sort(
+        (a, b) => options.indexOf(a.equals) - options.indexOf(b.equals),
+      );
+    });
 
   return (
-    <DndContext>
-      <SortableContext items={[question.id]}>
-        <ul>
-          <SortableQuestionRow
-            question={question}
-            index={0}
-            hideIndex
-            updateQuestion={(_, patch) => setQuestion((q) => ({ ...q, ...patch }))}
-          />
-        </ul>
-      </SortableContext>
-    </DndContext>
+    <div className="space-y-6">
+      <DndContext>
+        <SortableContext items={[question.id]}>
+          <ul>
+            <SortableQuestionRow
+              question={question}
+              index={0}
+              hideIndex
+              updateQuestion={(_, patch) => setQuestion((q) => ({ ...q, ...patch }))}
+            />
+          </ul>
+        </SortableContext>
+      </DndContext>
+
+      {options.length > 0 && (
+        <div className="space-y-2 border-t border-border pt-4">
+          <p className="font-mono text-xs text-muted-foreground">Branching</p>
+          {options.map((option) => {
+            const goto = liveRules.find((r) => r.equals === option)?.goto ?? NEXT;
+            const known = goto === NEXT || goto === END_OF_STUDY || laterBlocks.some((b) => b.id === goto);
+            return (
+              <div key={option} className="flex flex-wrap items-center gap-3">
+                <span className="min-w-0 flex-1 truncate text-base">If “{option}”</span>
+                <Select value={known ? goto : NEXT} onValueChange={(v) => setGoto(option, v)}>
+                  <SelectTrigger aria-label={`After “${option}”`} className="w-full text-base sm:w-64">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value={NEXT}>Continue to next block</SelectItem>
+                    {laterBlocks.map((b) => (
+                      <SelectItem key={b.id} value={b.id}>
+                        Go to {b.label}
+                      </SelectItem>
+                    ))}
+                    <SelectItem value={END_OF_STUDY}>End the study</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 }

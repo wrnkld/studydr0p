@@ -1,0 +1,84 @@
+import type { CardRow, FirstClickConfig, SurveyConfig, TreeTestConfig } from "@/lib/types";
+import { BLOCK_META, responsesForBlock, type StudyBlock } from "@/lib/blocks";
+import { skippedCounts } from "@/lib/branching";
+import type { TreeNodeRow } from "@/pages/participant/TreeTestParticipant";
+import FirstClickResults from "@/pages/results/FirstClickResults";
+import SurveyResults from "@/pages/results/SurveyResults";
+import CardSortResults from "@/pages/results/CardSortResults";
+import TreeTestResults from "@/pages/results/TreeTestResults";
+
+export interface BlockResponseRow {
+  id: string;
+  session_id: string;
+  block_id: string | null;
+  data: Record<string, unknown>;
+  created_at: string;
+}
+
+/**
+ * One section per block, each with that method's results screen. Participants
+ * that branching sent past a block are counted as skipped, not as responses.
+ */
+export function BlockResults({
+  studyId,
+  blocks,
+  responses,
+  cardsFor,
+  nodesFor,
+}: {
+  studyId: string;
+  blocks: StudyBlock[];
+  responses: BlockResponseRow[];
+  cardsFor: (b: StudyBlock) => CardRow[];
+  nodesFor: (b: StudyBlock) => TreeNodeRow[];
+}) {
+  const skipped = skippedCounts(blocks, responses);
+  return (
+    <div className="space-y-12 py-6">
+      {blocks.map((b, i) => {
+        const blockResponses = responsesForBlock(blocks, responses, b);
+        const skip = skipped[b.id] ?? 0;
+        return (
+          <section key={b.id} className="space-y-4">
+            <p className="font-mono text-xs text-muted-foreground">
+              {i + 1} · {BLOCK_META[b.kind].label} · {blockResponses.length} responses
+              {skip > 0 && ` · ${skip} skipped`}
+            </p>
+            {blockResponses.length === 0 ? (
+              <p className="text-base text-muted-foreground">
+                {skip > 0 ? "Every participant so far skipped this block." : "No responses yet."}
+              </p>
+            ) : (
+              <>
+                {b.kind === "question" && (
+                  <SurveyResults
+                    studyId={studyId}
+                    config={(b.settings as SurveyConfig) ?? { questions: [] }}
+                    responses={blockResponses}
+                  />
+                )}
+                {b.kind === "card_sort" && (
+                  <CardSortResults studyId={studyId} cards={cardsFor(b)} responses={blockResponses} />
+                )}
+                {b.kind === "first_click" && (
+                  <FirstClickResults
+                    config={(b.settings as FirstClickConfig) ?? { task: "", image_url: "" }}
+                    responses={blockResponses}
+                  />
+                )}
+                {b.kind === "tree_test" && (
+                  <TreeTestResults
+                    studyId={studyId}
+                    config={(b.settings as TreeTestConfig) ?? { tasks: [] }}
+                    responses={blockResponses}
+                    initialNodes={nodesFor(b)}
+                  />
+                )}
+              </>
+            )}
+          </section>
+        );
+      })}
+    </div>
+  );
+}

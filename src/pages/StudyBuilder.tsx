@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { BranchRule } from "@/lib/branching";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -45,7 +46,7 @@ interface StudyRow {
 }
 
 type TabKey = "build" | "preview" | "results";
-const BLOCK_SELECT = "id, study_id, position, kind, settings";
+const BLOCK_SELECT = "id, study_id, position, kind, settings, rules";
 
 export default function StudyBuilder() {
   const { id } = useParams();
@@ -56,7 +57,7 @@ export default function StudyBuilder() {
   const [blocks, setBlocks] = useState<StudyBlock[]>([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState<"saved" | "pending" | "saving" | "error">("saved");
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
@@ -65,9 +66,84 @@ export default function StudyBuilder() {
   const registry = useRef(new Map<string, () => Promise<boolean>>()).current;
   const { exportCsv, setMeta } = useStudyToolbar();
 
+  // ---- Autosave: edits mark the study or a block dirty; a short pause saves them. ----
+  const dirtyStudy = useRef(false);
+  const dirtyBlocks = useRef(new Set<string>());
+  const running = useRef<Promise<void> | null>(null);
+  const timer = useRef<number | undefined>(undefined);
+  const latest = useRef({ id, title, description });
+  latest.current = { id, title, description };
+
+  const flush = useCallback(async (): Promise<void> => {
+    window.clearTimeout(timer.current);
+    if (running.current) await running.current;
+    if (!dirtyStudy.current && dirtyBlocks.current.size === 0) return;
+    const saveStudy = dirtyStudy.current;
+    const blockIds = [...dirtyBlocks.current];
+    dirtyStudy.current = false;
+    dirtyBlocks.current.clear();
+    setSaveStatus("saving");
+    const run = (async () => {
+      let ok = true;
+      const { id: studyId, title: t, description: d } = latest.current;
+      if (saveStudy && studyId) {
+        const { error } = await supabase
+          .from("studies")
+          .update({ title: t.trim() || "Untitled", description: d.trim() || null })
+          .eq("id", studyId);
+        if (error) {
+          ok = false;
+          dirtyStudy.current = true;
+        }
+      }
+      for (const blockId of blockIds) {
+        const save = registry.get(blockId);
+        if (save && !(await save())) {
+          ok = false;
+          dirtyBlocks.current.add(blockId);
+        }
+      }
+      const stillDirty = dirtyStudy.current || dirtyBlocks.current.size > 0;
+      setSaveStatus(!ok ? "error" : stillDirty ? "pending" : "saved");
+    })();
+    running.current = run;
+    await run;
+    running.current = null;
+  }, [registry]);
+
+  const markDirty = useCallback(
+    (blockId?: string) => {
+      if (blockId) dirtyBlocks.current.add(blockId);
+      else dirtyStudy.current = true;
+      setSaveStatus("pending");
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => void flush(), 800);
+    },
+    [flush],
+  );
+
+  // Save whatever is left when leaving the page; warn if the tab closes mid-save.
+  useEffect(() => {
+    const onUnload = (e: BeforeUnloadEvent) => {
+      if (dirtyStudy.current || dirtyBlocks.current.size > 0 || running.current) {
+        void flush();
+        e.preventDefault();
+      }
+    };
+    window.addEventListener("beforeunload", onUnload);
+    return () => {
+      window.removeEventListener("beforeunload", onUnload);
+      void flush();
+    };
+  }, [flush]);
+
   const tabParam = searchParams.get("tab");
   const activeTab: TabKey = tabParam === "preview" || tabParam === "results" ? tabParam : "build";
-  const setTab = (next: TabKey) => {
+  const setTab = async (next: TabKey) => {
+    if (next !== "build") {
+      await flush();
+      await loadBlocks();
+    }
     setSearchParams((prev) => {
       const params = new URLSearchParams(prev);
       if (next === "build") params.delete("tab");
@@ -102,6 +178,12 @@ export default function StudyBuilder() {
         navigate("/");
         return;
       }
+      if (!data.slug) {
+        // Every study is shareable from the start: give it its one link now.
+        const slug = generateSlug();
+        const { error: slugError } = await supabase.from("studies").update({ slug }).eq("id", data.id);
+        if (!slugError) data.slug = slug;
+      }
       setStudy(data);
       setTitle(data.title);
       setDescription(data.description ?? "");
@@ -122,32 +204,6 @@ export default function StudyBuilder() {
       list.map((b, i) => (b.position === i ? null : supabase.from("study_blocks").update({ position: i }).eq("id", b.id))),
     );
     await loadBlocks();
-  };
-
-  /** Saves title, description and every block; gives the study a link the first time. */
-  const saveAll = async (): Promise<boolean> => {
-    if (!study) return false;
-    setSaving(true);
-    try {
-      const slug = study.slug ?? generateSlug();
-      const { error } = await supabase
-        .from("studies")
-        .update({ title: title.trim() || "Untitled", description: description.trim() || null, slug, status: "live" })
-        .eq("id", study.id);
-      if (error) {
-        toast.error(error.message);
-        return false;
-      }
-      setStudy({ ...study, slug });
-      for (const b of blocks) {
-        const save = registry.get(b.id);
-        if (save && !(await save())) return false;
-      }
-      await loadBlocks();
-      return true;
-    } finally {
-      setSaving(false);
-    }
   };
 
   const addBlock = async (kind: BlockKind, at: number) => {
@@ -181,8 +237,7 @@ export default function StudyBuilder() {
   const duplicateBlock = async (index: number) => {
     const source = blocks[index];
     if (!study || busy) return;
-    const save = registry.get(source.id);
-    if (save && !(await save())) return;
+    await flush();
     setBusy(true);
     try {
       const { data: fresh } = await supabase.from("study_blocks").select(BLOCK_SELECT).eq("id", source.id).single();
@@ -247,6 +302,7 @@ export default function StudyBuilder() {
 
   const deleteBlock = async (block: StudyBlock) => {
     setBusy(true);
+    dirtyBlocks.current.delete(block.id);
     const { error } = await supabase.from("study_blocks").delete().eq("id", block.id);
     if (error) toast.error(error.message);
     else await renumber(blocks.filter((b) => b.id !== block.id));
@@ -301,19 +357,39 @@ export default function StudyBuilder() {
       <PageContainer width="wide" space="md">
         <div className="mx-auto w-full max-w-5xl">
           <div className={activeTab === "build" ? "" : "hidden"}>
-            <BlockSaveProvider registry={registry}>
+            <BlockSaveProvider registry={registry} onDirty={markDirty}>
+              <p aria-live="polite" className="mb-2 flex h-5 items-center justify-end gap-2 font-mono text-xs text-muted-foreground">
+                {saveStatus === "error" ? (
+                  <>
+                    Couldn't save
+                    <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => void flush()}>
+                      Retry
+                    </button>
+                  </>
+                ) : saveStatus === "saved" ? (
+                  "Saved"
+                ) : (
+                  "Saving…"
+                )}
+              </p>
               <div className="space-y-2">
                 <input
                   aria-label="Title"
                   value={title}
-                  onChange={(e) => setTitle(e.target.value)}
+                  onChange={(e) => {
+                    setTitle(e.target.value);
+                    markDirty();
+                  }}
                   placeholder="Untitled"
                   className="w-full bg-transparent font-serif text-4xl font-semibold leading-tight tracking-tight outline-none placeholder:text-muted-foreground"
                 />
                 <textarea
                   aria-label="Description"
                   value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  onChange={(e) => {
+                    setDescription(e.target.value);
+                    markDirty();
+                  }}
                   placeholder="Add a description for participants"
                   rows={Math.max(1, description.split("\n").length)}
                   className="w-full resize-none bg-transparent text-base leading-relaxed text-muted-foreground outline-none placeholder:text-muted-foreground/60"
@@ -321,7 +397,6 @@ export default function StudyBuilder() {
               </div>
 
               <div className="mt-6">
-                <AddBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} label={blocks.length === 0 ? "Add a block" : undefined} />
                 {blocks.map((b, i) => (
                   <div key={b.id}>
                     <article className="rounded-lg border border-border p-6">
@@ -334,25 +409,16 @@ export default function StudyBuilder() {
                         <IconAction label="Duplicate" disabled={busy} onClick={() => duplicateBlock(i)}><Copy /></IconAction>
                         <IconAction label="Delete block" disabled={busy} onClick={() => setBlockToDelete(b)}><Trash2 /></IconAction>
                       </div>
-                      <BlockEditor block={b} />
+                      <BlockEditor
+                        block={b}
+                        laterBlocks={blocks.slice(i + 1).map((later, j) => ({ id: later.id, label: blockLabel(later, i + j + 1) }))}
+                      />
                     </article>
-                    <AddBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />
+                    {i < blocks.length - 1 && <InsertBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />}
                   </div>
                 ))}
+                <AddBlock onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} spaced={blocks.length > 0} />
               </div>
-
-              <Button
-                className="mt-4"
-                disabled={saving || busy}
-                onClick={async () => {
-                  if (await saveAll()) {
-                    toast.success("Study saved");
-                    setTab("preview");
-                  }
-                }}
-              >
-                {saving ? "Saving…" : "Save"}
-              </Button>
             </BlockSaveProvider>
           </div>
 
@@ -426,10 +492,21 @@ export default function StudyBuilder() {
   );
 }
 
-function BlockEditor({ block }: { block: StudyBlock }) {
+function blockLabel(block: StudyBlock, index: number) {
+  const question = block.kind === "question" ? (block.settings as SurveyConfig)?.questions?.[0]?.label?.trim() : "";
+  return `${index + 1} · ${question || BLOCK_META[block.kind].label}`;
+}
+
+function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: { id: string; label: string }[] }) {
   const s = block.settings;
   if (block.kind === "question")
-    return <QuestionBlockEditor blockId={block.id} initial={{ config: s as SurveyConfig }} />;
+    return (
+      <QuestionBlockEditor
+        blockId={block.id}
+        laterBlocks={laterBlocks}
+        initial={{ config: s as SurveyConfig, rules: Array.isArray(block.rules) ? (block.rules as BranchRule[]) : [] }}
+      />
+    );
   if (block.kind === "card_sort")
     return <CardSortBuilder studyId={block.study_id} blockId={block.id} initial={{ config: (s as CardSortConfig) ?? { sort_type: "open" } }} />;
   if (block.kind === "tree_test")
@@ -463,28 +540,47 @@ function IconAction({ label, onClick, disabled, children }: { label: string; onC
   );
 }
 
-/** The "+" between blocks. */
-function AddBlock({ onAdd, disabled, label }: { onAdd: (kind: BlockKind) => void; disabled?: boolean; label?: string }) {
+/** The main "Add a block" button, aligned with the study content. */
+function AddBlock({ onAdd, disabled, spaced }: { onAdd: (kind: BlockKind) => void; disabled?: boolean; spaced?: boolean }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="outline" disabled={disabled} className={spaced ? "mt-6" : ""}>
+          <Plus className="h-4 w-4" strokeWidth={1.5} />
+          Add a block
+        </Button>
+      </DropdownMenuTrigger>
+      <BlockKindMenu onAdd={onAdd} />
+    </DropdownMenu>
+  );
+}
+
+/** A quiet "+" between two blocks, for inserting in the middle. */
+function InsertBlock({ onAdd, disabled }: { onAdd: (kind: BlockKind) => void; disabled?: boolean }) {
   return (
     <div className="group flex items-center gap-2 py-2">
-      <div className="h-px flex-1 bg-border opacity-0 transition-opacity group-hover:opacity-100" />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="sm" disabled={disabled} aria-label="Add block" className="text-muted-foreground">
+          <Button variant="ghost" size="icon" disabled={disabled} aria-label="Insert block here" className="h-8 w-8 text-muted-foreground">
             <Plus className="h-4 w-4" strokeWidth={1.5} />
-            {label}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="center">
-          {BLOCK_KINDS.map((k) => (
-            <DropdownMenuItem key={k} onSelect={() => onAdd(k)}>
-              {BLOCK_META[k].label}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
+        <BlockKindMenu onAdd={onAdd} />
       </DropdownMenu>
       <div className="h-px flex-1 bg-border opacity-0 transition-opacity group-hover:opacity-100" />
     </div>
+  );
+}
+
+function BlockKindMenu({ onAdd }: { onAdd: (kind: BlockKind) => void }) {
+  return (
+    <DropdownMenuContent align="start">
+      {BLOCK_KINDS.map((k) => (
+        <DropdownMenuItem key={k} onSelect={() => onAdd(k)}>
+          {BLOCK_META[k].label}
+        </DropdownMenuItem>
+      ))}
+    </DropdownMenuContent>
   );
 }
 

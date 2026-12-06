@@ -31,6 +31,8 @@ interface Props {
    */
   inMemory?: boolean;
   onSubmitInMemory?: (answers: Record<string, string | string[]>) => void;
+  /** Called with the submitted answers before onDone, so the study can branch on them. */
+  onAnswers?: (answers: Record<string, string | string[]>) => void;
   onDone: () => void;
 }
 
@@ -43,6 +45,7 @@ export default function SurveyParticipant({
   preview = false,
   inMemory = false,
   onSubmitInMemory,
+  onAnswers,
   onDone,
 }: Props) {
   const [answers, setAnswers] = useState<Record<string, string | string[]>>({});
@@ -65,6 +68,7 @@ export default function SurveyParticipant({
       }
     }
     setSubmitting(true);
+    onAnswers?.(answers);
     if (inMemory) {
       onSubmitInMemory?.(answers);
       setSubmitting(false);

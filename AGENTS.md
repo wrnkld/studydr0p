@@ -6,7 +6,10 @@
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.
 - A study is an ordered list of `study_blocks` (question, card_sort, tree_test, first_click); `studies.type`/`config` are retired but kept, so old rows stay readable.
 - Each block reuses the existing per-method builder, participant and results components, scoped by `block_id`, so one UI per method remains.
-- `study_blocks.rules` is reserved for future branching and nothing reads it yet.
+- Branching lives in `study_blocks.rules` (answer → later block or end) and is evaluated only by `src/lib/branching.ts`, so runner, results and examples agree on paths.
+- Results count a block as skipped by replaying each participant's answers through the rules, so no skip markers are stored.
+- The builder autosaves: editors report a content snapshot via `useRegisterBlockSave` and the page saves dirty blocks after a short pause; there is no manual Save.
+- Multi-block examples run through `BlockRunner`'s in-memory mode and `BlockResults`, keeping one UI for examples and real studies.
 - Responses without a block belong to every question block and to the first block of their kind (`responsesForBlock`), so pre-block data still shows.
 - The named profile menu owns sign-out and account deletion; no separate account dashboard is required.
 - Payment code stays dormant and results/export never depend on payment status, preserving Stripe for future use without charging users.

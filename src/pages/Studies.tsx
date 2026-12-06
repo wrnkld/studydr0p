@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
-import { STUDY_TYPE_META, type StudyType } from "@/lib/types";
+import type { StudyType } from "@/lib/types";
 import { EXAMPLE_STUDIES } from "@/lib/exampleStudies";
 import { PageContainer } from "@/components/study/primitives";
 import { Button } from "@/components/ui/button";
@@ -62,9 +62,8 @@ export default function Studies() {
       <p className="mt-2 text-base text-muted-foreground">Try one as a participant and see its results.</p>
       <ul className="mt-6 border-t border-border">
         {EXAMPLE_STUDIES.map(study => <li key={study.id} className="border-b border-border">
-          <Link to={`/examples/${study.id}`} className="flex items-baseline gap-4 rounded-lg py-4 text-base hover:bg-muted/50">
+          <Link to={`/examples/${study.id}`} className="-mx-3 flex items-baseline gap-4 rounded-lg px-3 py-4 text-base hover:bg-muted/50">
             <span className="min-w-0 flex-1 truncate">{study.title}</span>
-            <span className="font-mono text-xs text-muted-foreground">{STUDY_TYPE_META[study.type].label}</span>
           </Link>
         </li>)}
       </ul>
@@ -72,15 +71,17 @@ export default function Studies() {
     <h2 className="mb-4 mt-16 font-serif text-2xl font-semibold">Your studies</h2>
     {authLoading || loading ? <p className="py-10 text-base text-muted-foreground">Loading…</p> :
       studies.length === 0 ? <p className="py-6 text-base text-muted-foreground">{user ? "No studies yet. Use New study to make your first one." : "Sign in to see your studies."}</p> :
-      <table className="w-full table-fixed text-left">
-        <thead><tr className="border-b border-border">
-          <th className="w-full font-medium sm:w-3/5">{sortHeader("title", "Study")}</th>
-          <th className="hidden text-right font-medium sm:table-cell">{sortHeader("responses", "Responses")}</th>
-        </tr></thead>
-        <tbody>{sorted.map(study => <tr key={study.id} className="border-b border-border">
-          <td><Link to={`/studies/${study.id}`} className="block truncate rounded-lg py-4 pr-4 text-base hover:bg-muted/50">{study.title}</Link></td>
-          <td className="hidden text-right font-mono text-xs tabular-nums text-muted-foreground sm:table-cell">{study.responseCount}</td>
-        </tr>)}</tbody>
-      </table>}
+      <>
+        <div className="flex items-center justify-between border-b border-border">
+          {sortHeader("title", "Study")}
+          <span className="hidden sm:block">{sortHeader("responses", "Responses")}</span>
+        </div>
+        <ul>{sorted.map(study => <li key={study.id} className="border-b border-border">
+          <Link to={`/studies/${study.id}`} className="-mx-3 flex items-baseline gap-4 rounded-lg px-3 py-4 text-base hover:bg-muted/50">
+            <span className="min-w-0 flex-1 truncate">{study.title}</span>
+            <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">{study.responseCount}</span>
+          </Link>
+        </li>)}</ul>
+      </>}
   </PageContainer>;
 }

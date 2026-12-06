@@ -128,23 +128,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
     }
   };
 
-  const handleSave = async (): Promise<boolean> => {
-    if (!task.trim()) {
-      toast.error("Add a task prompt");
-      return false;
-    }
-    if (!imageUrl) {
-      toast.error("Upload an image first");
-      return false;
-    }
-    if (!zone) {
-      toast.error("Draw a correct click zone on the image");
-      return false;
-    }
-    return save();
-  };
-
-  useRegisterBlockSave(blockId, handleSave);
+  useRegisterBlockSave(blockId, save, { task, imageUrl, zone });
 
   return (
     <div className="space-y-6">

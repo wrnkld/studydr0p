@@ -46,7 +46,7 @@ export default function ParticipantStudy() {
       }
       const { data: blockRows } = await supabase
         .from("study_blocks")
-        .select("id, study_id, position, kind, settings")
+        .select("id, study_id, position, kind, settings, rules")
         .eq("study_id", data.id)
         .order("position");
       setBlocks((blockRows ?? []) as StudyBlock[]);

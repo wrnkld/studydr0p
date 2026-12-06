@@ -22,8 +22,10 @@ import {
 } from "@/lib/types";
 import { TreeNodeRow, TaskResult } from "@/pages/participant/TreeTestParticipant";
 import orderItAgainImage from "@/assets/firstclick-order-it-again.png";
+import type { StudyBlock } from "@/lib/blocks";
+import { blockPath, type BranchRule } from "@/lib/branching";
 
-export type ExampleStudyId = "fridge" | "gasstation" | "grocery" | "orderitagain";
+export type ExampleStudyId = "weeknight" | "fridge" | "gasstation" | "grocery" | "orderitagain";
 
 export interface ExampleResponseRow {
   id: string;
@@ -71,7 +73,25 @@ export interface ExampleFirstClick {
   seedResponses: ExampleResponseRow[];
 }
 
+export interface ExampleBlockResponseRow extends ExampleResponseRow {
+  block_id: string;
+}
+
+/** A study made of several blocks, run through the same BlockRunner and block results as real studies. */
+export interface ExampleUnified {
+  id: "weeknight";
+  type: "unified";
+  title: string;
+  description: string;
+  blocks: StudyBlock[];
+  cards: Record<string, CardRow[]>;
+  categories: Record<string, CategoryRow[]>;
+  nodes: Record<string, TreeNodeRow[]>;
+  seedResponses: ExampleBlockResponseRow[];
+}
+
 export type ExampleStudy =
+  | ExampleUnified
   | ExampleCardSort
   | ExampleSurvey
   | ExampleTreeTest
@@ -584,7 +604,75 @@ export const ORDER_IT_AGAIN_STUDY: ExampleFirstClick = {
 
 // ---------- Exports ----------
 
+// ---------- Unified study: several blocks with branching ----------
+// Reuses the seeded data above so every block shows the real results screens.
+
+const WK = {
+  cook: "wk-cook",
+  fridge: "wk-fridge",
+  list: "wk-list",
+  aisle: "wk-aisle",
+  reorder: "wk-reorder",
+} as const;
+
+const WK_TASKS = GROCERY_TASKS.slice(0, 2);
+
+const WEEKNIGHT_BLOCKS: StudyBlock[] = [
+  {
+    id: WK.cook, study_id: "weeknight", position: 0, kind: "question",
+    settings: { layout: "one_per_page", questions: [{ id: "wk-q-cook", type: "single_choice", label: "How often do you cook dinner at home?", options: ["Most nights", "A few times a week", "Rarely"] }] } satisfies SurveyConfig,
+    // People who rarely cook skip straight to the ordering screen.
+    rules: [{ question_id: "wk-q-cook", equals: "Rarely", goto: WK.reorder }] satisfies BranchRule[],
+  },
+  { id: WK.fridge, study_id: "weeknight", position: 1, kind: "card_sort", settings: { sort_type: "closed" } satisfies CardSortConfig, rules: [] },
+  {
+    id: WK.list, study_id: "weeknight", position: 2, kind: "question",
+    settings: { layout: "one_per_page", questions: [{ id: "wk-q-list", type: "single_choice", label: "Do you shop with a grocery list?", options: ["Yes", "No"] }] } satisfies SurveyConfig,
+    // Only list-makers are asked to find things in the store.
+    rules: [{ question_id: "wk-q-list", equals: "No", goto: WK.reorder }] satisfies BranchRule[],
+  },
+  { id: WK.aisle, study_id: "weeknight", position: 3, kind: "tree_test", settings: { tasks: WK_TASKS } satisfies TreeTestConfig, rules: [] },
+  { id: WK.reorder, study_id: "weeknight", position: 4, kind: "first_click", settings: ORDER_IT_AGAIN_STUDY.config, rules: [] },
+];
+
+function weeknightSeed(): ExampleBlockResponseRow[] {
+  const rows: ExampleBlockResponseRow[] = [];
+  for (let i = 0; i < 16; i++) {
+    const session_id = `wk-sess-${i}`;
+    const answers = {
+      "wk-q-cook": i % 4 === 3 ? "Rarely" : i % 2 ? "A few times a week" : "Most nights",
+      "wk-q-list": i % 3 === 2 ? "No" : "Yes",
+    };
+    for (const blockId of blockPath(WEEKNIGHT_BLOCKS, answers)) {
+      let data: Record<string, unknown>;
+      if (blockId === WK.cook) data = { answers: { "wk-q-cook": answers["wk-q-cook"] } };
+      else if (blockId === WK.list) data = { answers: { "wk-q-list": answers["wk-q-list"] } };
+      else if (blockId === WK.fridge) data = FRIDGE_SEED_RESPONSES[i % FRIDGE_SEED_RESPONSES.length].data;
+      else if (blockId === WK.aisle) {
+        const d = GROCERY_SEED_RESPONSES[i % GROCERY_SEED_RESPONSES.length].data as { tasks: TaskResult[] };
+        const tasks = d.tasks.filter((t) => WK_TASKS.some((w) => w.id === t.task_id));
+        data = { tasks, duration_ms: tasks.reduce((s, t) => s + (t.duration_ms ?? 0), 0) };
+      } else data = ORDER_SEED_RESPONSES[i % ORDER_SEED_RESPONSES.length].data;
+      rows.push({ id: `${session_id}-${blockId}`, session_id, block_id: blockId, data, created_at: ts(i) });
+    }
+  }
+  return rows;
+}
+
+export const WEEKNIGHT_STUDY: ExampleUnified = {
+  id: "weeknight",
+  type: "unified",
+  title: "Weeknight dinners.",
+  description: "A few questions and tasks about cooking, shopping and ordering in. What you see depends on your answers.",
+  blocks: WEEKNIGHT_BLOCKS,
+  cards: { [WK.fridge]: FRIDGE_CARDS },
+  categories: { [WK.fridge]: FRIDGE_CATEGORIES },
+  nodes: { [WK.aisle]: GROCERY_NODES },
+  seedResponses: weeknightSeed(),
+};
+
 export const EXAMPLE_STUDIES: ExampleStudy[] = [
+  WEEKNIGHT_STUDY,
   FRIDGE_STUDY,
   GAS_STATION_STUDY,
   GROCERY_STUDY,
@@ -592,6 +680,7 @@ export const EXAMPLE_STUDIES: ExampleStudy[] = [
 ];
 
 export function getExampleStudy(id: string): ExampleStudy | null {
+  if (id === "weeknight") return WEEKNIGHT_STUDY;
   if (id === "fridge") return FRIDGE_STUDY;
   if (id === "gasstation") return GAS_STATION_STUDY;
   if (id === "grocery") return GROCERY_STUDY;
@@ -645,3 +734,4 @@ export function makeUserTreeTestResponse(
     created_at: new Date().toISOString(),
   };
 }
+

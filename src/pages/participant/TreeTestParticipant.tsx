@@ -173,6 +173,7 @@ export default function TreeTestParticipant({
     if (inMemory) {
       onSubmitInMemory?.(payload);
       setSubmitting(false);
+      onDone();
       return;
     }
 

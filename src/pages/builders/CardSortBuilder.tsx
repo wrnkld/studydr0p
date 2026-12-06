@@ -193,29 +193,11 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
     }
   };
 
-  const handleSave = async (): Promise<boolean> => {
-    if (cards.length < 2) {
-      toast.error("Add at least 2 cards");
-      return false;
-    }
-    if (cards.some((c) => !c.label.trim())) {
-      toast.error("All cards need a label");
-      return false;
-    }
-    if (sortType === "closed") {
-      if (categories.length < 2) {
-        toast.error("Closed sort needs at least 2 categories");
-        return false;
-      }
-      if (categories.some((c) => !c.label.trim())) {
-        toast.error("All categories need a label");
-        return false;
-      }
-    }
-    return save();
-  };
-
-  useRegisterBlockSave(blockId, handleSave);
+  useRegisterBlockSave(
+    blockId,
+    save,
+    loadingChildren ? undefined : { sortType, cards: cards.map(({ position: _p, ...c }) => c), categories: categories.map(({ position: _p, ...c }) => c) },
+  );
 
   
 

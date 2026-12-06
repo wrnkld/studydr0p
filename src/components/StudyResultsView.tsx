@@ -13,14 +13,12 @@ import {
   SurveyQuestion,
   TreeTestConfig,
 } from "@/lib/types";
-import FirstClickResults from "@/pages/results/FirstClickResults";
-import SurveyResults from "@/pages/results/SurveyResults";
-import CardSortResults from "@/pages/results/CardSortResults";
-import TreeTestResults from "@/pages/results/TreeTestResults";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
 import { Link as LinkIcon, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BLOCK_META, responsesForBlock, type StudyBlock } from "@/lib/blocks";
+import { skippedCounts } from "@/lib/branching";
+import { BlockResults } from "@/components/study/BlockResults";
 
 interface StudyData {
   id: string;
@@ -89,7 +87,7 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
         supabase.from("studies").select("id, title, slug").eq("id", studyId).single(),
         supabase
           .from("study_blocks")
-          .select("id, study_id, position, kind, settings")
+          .select("id, study_id, position, kind, settings, rules")
           .eq("study_id", studyId)
           .order("position"),
         supabase
@@ -153,10 +151,16 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
     if (!study) return;
     const headers = ["session_id", "submitted_at", "block", "block_type", "item", "answer", "correct", "duration_ms", "detail"];
     const rows: string[][] = [];
+    const sessions = [...new Set(responses.map((r) => r.session_id))];
     blocks.forEach((b, bi) => {
       const label = `${bi + 1}`;
       const kind = BLOCK_META[b.kind].label;
       const blockResponses = responsesForBlock(blocks, responses, b);
+      // Participants branching sent past this block get one "(skipped)" row.
+      sessions.forEach((sid) => {
+        const own = responses.filter((r) => r.session_id === sid);
+        if (skippedCounts(blocks, own)[b.id]) rows.push([sid, "", label, kind, "", "(skipped)", "", "", ""]);
+      });
       if (b.kind === "question") {
         const questions = ((b.settings as SurveyConfig)?.questions ?? []) as SurveyQuestion[];
         blockResponses.forEach((r) => {
@@ -273,42 +277,7 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
   }
 
   return (
-    <div className="space-y-12 py-6">
-      {blocks.map((b, i) => {
-        const blockResponses = responsesForBlock(blocks, responses, b);
-        return (
-          <section key={b.id} className="space-y-4">
-            <p className="font-mono text-xs text-muted-foreground">
-              {i + 1} · {BLOCK_META[b.kind].label} · {blockResponses.length} responses
-            </p>
-            {b.kind === "question" && (
-              <SurveyResults
-                studyId={study.id}
-                config={(b.settings as SurveyConfig) ?? { questions: [] }}
-                responses={blockResponses}
-              />
-            )}
-            {b.kind === "card_sort" && (
-              <CardSortResults studyId={study.id} cards={ownCards(b)} responses={blockResponses} />
-            )}
-            {b.kind === "first_click" && (
-              <FirstClickResults
-                config={(b.settings as FirstClickConfig) ?? { task: "", image_url: "" }}
-                responses={blockResponses}
-              />
-            )}
-            {b.kind === "tree_test" && (
-              <TreeTestResults
-                studyId={study.id}
-                config={(b.settings as TreeTestConfig) ?? { tasks: [] }}
-                responses={blockResponses}
-                initialNodes={ownNodes(b)}
-              />
-            )}
-          </section>
-        );
-      })}
-    </div>
+    <BlockResults studyId={study.id} blocks={blocks} responses={responses} cardsFor={ownCards} nodesFor={ownNodes} />
   );
 }
 

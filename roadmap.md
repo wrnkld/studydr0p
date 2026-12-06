@@ -4,4 +4,5 @@
 - [x] Responses grouped per block; CSV includes a block column.
 - [x] Document-style builder: add, edit, reorder, duplicate, delete blocks.
 - [x] Studies: text example list, no Type column; New study is one action.
-- [ ] Later: conditional branching between blocks.
+- [x] Conditional branching between blocks, with skipped counts in Responses.
+- [x] Autosave in the builder; multi-block branching example.

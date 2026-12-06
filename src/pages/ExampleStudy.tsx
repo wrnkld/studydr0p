@@ -5,12 +5,15 @@
 // components with seeded data — never parallel implementations."
 
 import { useState } from "react";
+import BlockRunner from "@/components/study/BlockRunner";
+import { BlockResults, type BlockResponseRow } from "@/components/study/BlockResults";
 import { Link, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import {
   EXAMPLE_STUDIES,
   ExampleResponseRow,
+  type ExampleUnified,
   getExampleStudy,
   makeUserCardSortResponse,
   makeUserFirstClickResponse,
@@ -50,6 +53,8 @@ export default function ExampleStudy() {
       </PageContainer>
     );
   }
+
+  if (study.type === "unified") return <UnifiedExample study={study} />;
 
   const allResponses = userResponse
     ? [userResponse, ...study.seedResponses]
@@ -190,3 +195,63 @@ export default function ExampleStudy() {
 
 // Re-export so existing imports continue to work.
 export { EXAMPLE_STUDIES };
+
+/** The multi-block example: the real BlockRunner and block results, with in-memory data. */
+function UnifiedExample({ study }: { study: ExampleUnified }) {
+  const [tab, setTab] = useState<"preview" | "results">("results");
+  const [mine, setMine] = useState<BlockResponseRow[]>([]);
+  const [run, setRun] = useState(0);
+  const responses: BlockResponseRow[] = [...mine, ...study.seedResponses];
+
+  return (
+    <>
+      <StudyPageHeader
+        backTo="/studies"
+        tabs={[
+          { value: "preview", label: "Preview" },
+          { value: "results", label: "Responses" },
+        ]}
+        activeTab={tab}
+        onTabChange={(v) => {
+          if (v === "preview") setRun((r) => r + 1);
+          setTab(v);
+        }}
+      />
+      <PageContainer width="wide" space="md">
+        <ParticipantShell title={study.title} description={study.description}>
+          {tab === "preview" ? (
+            <BlockRunner
+              key={run}
+              study={{ id: study.id, title: study.title, description: study.description }}
+              blocks={study.blocks}
+              sessionId={`you-${run}`}
+              startedAt={Date.now()}
+              memory={{
+                cards: study.cards,
+                categories: study.categories,
+                nodes: study.nodes,
+                onResponse: (blockId, data) =>
+                  setMine((rows) => [
+                    { id: `you-${run}-${blockId}`, session_id: `you-${run}`, block_id: blockId, data, created_at: new Date().toISOString() },
+                    ...rows,
+                  ]),
+              }}
+              onDone={() => {
+                toast.success("Thank you");
+                setTab("results");
+              }}
+            />
+          ) : (
+            <BlockResults
+              studyId={study.id}
+              blocks={study.blocks}
+              responses={responses}
+              cardsFor={(b) => study.cards[b.id] ?? []}
+              nodesFor={(b) => study.nodes[b.id] ?? []}
+            />
+          )}
+        </ParticipantShell>
+      </PageContainer>
+    </>
+  );
+}

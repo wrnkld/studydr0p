@@ -373,32 +373,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     }
   };
 
-  const handleSave = async (): Promise<boolean> => {
-    const roots = nodes.filter((n) => n.parent_id === null);
-    if (roots.length === 0) {
-      toast.error("Add at least one top-level node");
-      return false;
-    }
-    if (nodes.some((n) => !n.label.trim())) {
-      toast.error("All nodes need a label");
-      return false;
-    }
-    if (tasks.length === 0) {
-      toast.error("Add at least one task");
-      return false;
-    }
-    if (tasks.some((t) => !t.text.trim())) {
-      toast.error("All tasks need a description");
-      return false;
-    }
-    if (tasks.some((t) => !t.correct_node_id)) {
-      toast.error("Set the correct answer for every task");
-      return false;
-    }
-    return save();
-  };
-
-  useRegisterBlockSave(blockId, handleSave);
+  useRegisterBlockSave(blockId, save, loadingChildren ? undefined : { tasks, nodes });
 
   if (loadingChildren) {
     return <p className="py-6 text-base text-muted-foreground">Loading…</p>;
