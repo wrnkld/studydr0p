@@ -1,5 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { DocumentText } from "@/components/study/DocumentText";
+import { EditorOverflow } from "@/components/study/EditorOverflow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -134,20 +136,9 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
     <div className="space-y-6">
       <section className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="task">Task prompt</Label>
-          <Textarea
-            id="task"
-            rows={2}
-            value={task}
-            onChange={(e) => setTask(e.target.value)}
-            placeholder="e.g. Where would you click to reorder your last meal?"
-          />
+          <DocumentText label="Task prompt" value={task} onChange={setTask} placeholder="Where would you click…?" />
         </div>
       </section>
-
-      {task.trim() && (
-        <SectionHeader kicker="Task preview" title={task} />
-      )}
 
       <section className="space-y-2">
         <Label>Image</Label>
@@ -170,7 +161,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
               />
               {previewZone && previewZone.w > 0 && previewZone.h > 0 && (
                 <div
-                  className="pointer-events-none absolute border-2 border-emerald-500 bg-emerald-500/15"
+                  className="pointer-events-none absolute border-2 border-foreground bg-foreground/15"
                   style={{
                     left: `${previewZone.x}%`,
                     top: `${previewZone.y}%`,
@@ -199,29 +190,20 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
                   Clear zone
                 </Button>
               )}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  setImageUrl("");
-                  setZone(null);
-                }}
-              >
-                Remove image
-              </Button>
+              <EditorOverflow label="Image actions" deleteLabel="Remove image" onDelete={() => { setImageUrl(""); setZone(null); }} />
             </div>
           </div>
         ) : (
-          <button
-            type="button"
+          <Button
+            variant="outline"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 px-6 py-12 text-base text-muted-foreground transition-colors hover:bg-muted/60"
+            className="flex h-auto w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-muted/30 px-6 py-12 text-base text-muted-foreground transition-colors hover:bg-muted/60"
           >
             <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
             <span>{uploading ? "Uploading…" : "Click to upload an image"}</span>
             <span className="text-xs">PNG or JPG, up to 10 MB</span>
-          </button>
+          </Button>
         )}
         <input
           ref={fileInputRef}

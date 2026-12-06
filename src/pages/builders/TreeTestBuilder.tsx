@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { DocumentText } from "@/components/study/DocumentText";
+import { EditorOverflow } from "@/components/study/EditorOverflow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -146,7 +148,7 @@ function SortableNode({
         placeholder="Node label"
         value={node.label}
         onChange={(e) => onUpdate(e.target.value)}
-        className="h-9"
+        className="h-10 border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
       />
 
       <Tooltip>
@@ -157,20 +159,7 @@ function SortableNode({
         </TooltipTrigger>
         <TooltipContent side="bottom">Add child</TooltipContent>
       </Tooltip>
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={onRemove}
-            aria-label="Remove node"
-            className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-          >
-            <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent side="bottom">Remove node</TooltipContent>
-      </Tooltip>
+      <EditorOverflow label={`Node ${node.label || "untitled"} actions`} deleteLabel="Remove node" onDelete={onRemove} />
 
     </div>
   );
@@ -235,7 +224,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     for (const n of nodes) {
       const key = n.parent_id;
       if (!map.has(key)) map.set(key, []);
-      map.get(key)!.push(n);
+      map.get(key)?.push(n);
     }
     for (const [, list] of map) list.sort((a, b) => a.position - b.position);
     return map;
@@ -326,7 +315,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
       for (const n of nodes) {
         const key = n.parent_id;
         if (!grouped.has(key)) grouped.set(key, []);
-        grouped.get(key)!.push(n);
+        grouped.get(key)?.push(n);
       }
       const rows: {
         id: string;
@@ -442,7 +431,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     <div className="space-y-6">
       {/* Tree structure */}
       <section className="space-y-4">
-        <h2>Tree structure</h2>
+        <h2 className="text-xl font-semibold">Tree structure</h2>
 
         {nodes.length > 0 && (
           <DndContext
@@ -463,37 +452,19 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
 
       {/* Tasks */}
       <section className="space-y-4">
-        <h2>Tasks</h2>
+        <h2 className="text-xl font-semibold">Tasks</h2>
 
         <ul className="space-y-3">
           {tasks.map((t, i) => (
-            <li key={t.id} className="group rounded-lg border p-4 bg-background">
+            <li key={t.id} className="group py-4">
               <div className="flex items-start gap-3">
                 <div className="mt-2 text-base text-muted-foreground">{i + 1}.</div>
-                <div className="flex-1 space-y-3">
+                <div className="min-w-0 flex-1 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="text-base text-muted-foreground">Task</span>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive ml-auto"
-                          onClick={() => removeTask(t.id)}
-                          aria-label="Remove task"
-                        >
-                          <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent side="bottom">Remove task</TooltipContent>
-                    </Tooltip>
+                    <div className="ml-auto"><EditorOverflow label={`Task ${i + 1} actions`} deleteLabel="Remove task" onDelete={() => removeTask(t.id)} /></div>
                   </div>
-                  <Textarea
-                    rows={2}
-                    placeholder="e.g. Find where you would go to reset your password."
-                    value={t.text}
-                    onChange={(e) => updateTask(t.id, { text: e.target.value })}
-                  />
+                  <DocumentText label={`Task ${i + 1}`} placeholder="Write your task…" value={t.text} onChange={(value) => updateTask(t.id, { text: value })} />
                   <div className="space-y-1.5">
                     <Label className="text-base text-muted-foreground">Correct answer</Label>
                     <Select

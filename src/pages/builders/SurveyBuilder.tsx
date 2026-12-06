@@ -1,6 +1,9 @@
 import { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { DocumentText } from "@/components/study/DocumentText";
+import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { CircleDot, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -301,9 +304,9 @@ export function SortableQuestionRow({
   };
 
   return (
-    <li ref={setNodeRef} style={style} className="group rounded-lg border p-4 bg-background">
+    <li ref={setNodeRef} style={style} className={hideIndex ? "group" : "group py-4"}>
       <div className="flex items-start gap-3">
-        <Tooltip>
+        {!hideIndex && <Tooltip>
           <TooltipTrigger asChild>
             <button
               type="button"
@@ -316,9 +319,9 @@ export function SortableQuestionRow({
             </button>
           </TooltipTrigger>
           <TooltipContent side="bottom">Drag to reorder</TooltipContent>
-        </Tooltip>
+        </Tooltip>}
         {!hideIndex && <div className="mt-2 text-base text-muted-foreground">{i + 1}.</div>}
-        <div className="flex-1 space-y-3">
+        <div className="min-w-0 flex-1 space-y-4">
           <div className="flex items-center gap-2">
             <Select
               value={q.type}
@@ -332,7 +335,7 @@ export function SortableQuestionRow({
                 });
               }}
             >
-              <SelectTrigger className="w-[200px]">
+              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-base text-muted-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -357,16 +360,16 @@ export function SortableQuestionRow({
               <TooltipContent side="bottom">Remove question</TooltipContent>
             </Tooltip>}
           </div>
-          <Input
-            placeholder="Question…"
-            value={q.label}
-            onChange={(e) => updateQuestion(q.id, { label: e.target.value })}
-          />
+          <DocumentText label="Question" placeholder="Write your question…" value={q.label}
+            onChange={(value) => updateQuestion(q.id, { label: value })} />
           {isChoiceQuestion(q) && (
             <div className="space-y-2">
               {(q.options ?? []).map((opt, oi) => (
                 <div key={oi} className="flex items-center gap-2">
+                  {q.type === "single_choice" ? <CircleDot className="h-4 w-4 shrink-0 text-muted-foreground" /> : <Square className="h-4 w-4 shrink-0 text-muted-foreground" />}
                   <Input
+                    aria-label={`Option ${oi + 1}`}
+                    className="h-10 border-0 bg-transparent px-1 text-base shadow-none focus-visible:ring-1"
                     value={opt}
                     onChange={(e) => {
                       const opts = [...(q.options ?? [])];
@@ -374,29 +377,12 @@ export function SortableQuestionRow({
                       updateQuestion(q.id, { options: opts });
                     }}
                   />
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                        onClick={() => {
-                          const opts = (q.options ?? []).filter(
-                            (_, idx) => idx !== oi,
-                          );
-                          updateQuestion(q.id, { options: opts });
-                        }}
-                        aria-label="Remove option"
-                      >
-                        <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">Remove option</TooltipContent>
-                  </Tooltip>
+                  <EditorOverflow label={`Option ${oi + 1} actions`} deleteLabel="Remove option"
+                    onDelete={() => updateQuestion(q.id, { options: (q.options ?? []).filter((_, idx) => idx !== oi) })} />
                 </div>
               ))}
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={() =>
                   updateQuestion(q.id, {

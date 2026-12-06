@@ -9,6 +9,7 @@
 - Branching lives in `study_blocks.rules` (answer → later block or end) and is evaluated only by `src/lib/branching.ts`, so runner, results and examples agree on paths.
 - Results count a block as skipped by replaying each participant's answers through the rules, so no skip markers are stored.
 - The builder autosaves: editors report a content snapshot via `useRegisterBlockSave` and the page saves dirty blocks after a short pause; there is no manual Save.
+- Builder titles and prompts use auto-growing native textareas with document typography; one shared picker inserts method or question-type blocks at every boundary, preserving existing editors and storage.
 - Multi-block examples run through `BlockRunner`'s in-memory mode and `BlockResults`, keeping one UI for examples and real studies.
 - Responses without a block belong to every question block and to the first block of their kind (`responsesForBlock`), so pre-block data still shows.
 - The named profile menu owns sign-out and account deletion; no separate account dashboard is required.

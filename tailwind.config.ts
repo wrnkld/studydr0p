@@ -6,6 +6,7 @@ export default {
   prefix: "",
   theme: {
     fontSize: {
+      "document-title": ["40px", { lineHeight: "48px" }],
       xs: ["13px", { lineHeight: "18px" }],
       sm: ["16px", { lineHeight: "24px" }],
       base: ["16px", { lineHeight: "24px" }],

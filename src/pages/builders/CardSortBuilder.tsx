@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { EditorOverflow } from "@/components/study/EditorOverflow";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -218,14 +219,14 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             className="gap-2"
           >
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
-              <RadioGroupItem value="open" id="sort-open" className="mt-0.5" />
+              <RadioGroupItem value="open" id={`${blockId}-sort-open`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-medium">Open</span>
                 <span className="text-base text-muted-foreground">Participants name categories</span>
               </span>
             </label>
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
-              <RadioGroupItem value="closed" id="sort-closed" className="mt-0.5" />
+              <RadioGroupItem value="closed" id={`${blockId}-sort-closed`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-medium">Closed</span>
                 <span className="text-base text-muted-foreground">You define categories</span>
@@ -236,25 +237,20 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
       </section>
 
       <section className="space-y-2">
-        <div><Label>Cards</Label></div>
+        <div><h3 className="text-xl font-semibold">Cards</h3></div>
         {cards.length > 0 && (
           <ul className="space-y-3">
             {cards.map((c, i) => (
               <li key={c.id} className="flex items-center gap-2">
                 <div className="w-6 text-base text-muted-foreground">{i + 1}.</div>
                 <Input
+                  className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+                  aria-label={`Card ${i + 1}`}
                   placeholder="Card label"
                   value={c.label}
                   onChange={(e) => updateCard(c.id, { label: e.target.value })}
                 />
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive" onClick={() => removeCard(c.id)} aria-label="Remove card">
-                      <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                    </Button>
-                  </TooltipTrigger>
-                  <TooltipContent side="bottom">Remove card</TooltipContent>
-                </Tooltip>
+                <EditorOverflow label={`Card ${i + 1} actions`} deleteLabel="Remove card" onDelete={() => removeCard(c.id)} />
               </li>
             ))}
           </ul>
@@ -266,31 +262,20 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
 
       {sortType === "closed" && (
         <section className="space-y-2">
-          <div><Label>Categories</Label></div>
+          <div><h3 className="text-xl font-semibold">Categories</h3></div>
           {categories.length > 0 && (
             <ul className="space-y-2">
               {categories.map((c, i) => (
                 <li key={c.id} className="flex items-center gap-2">
                   <div className="w-6 text-base text-muted-foreground">{i + 1}.</div>
                   <Input
+                    className="border-0 bg-transparent px-1 shadow-none focus-visible:ring-1"
+                    aria-label={`Category ${i + 1}`}
                     placeholder="Category label"
                     value={c.label}
                     onChange={(e) => updateCategory(c.id, { label: e.target.value })}
                   />
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-                        onClick={() => removeCategory(c.id)}
-                        aria-label="Remove category"
-                      >
-                        <Trash2 className="h-4 w-4" strokeWidth={1.5} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom">Remove category</TooltipContent>
-                  </Tooltip>
+                  <EditorOverflow label={`Category ${i + 1} actions`} deleteLabel="Remove category" onDelete={() => removeCategory(c.id)} />
                 </li>
               ))}
             </ul>

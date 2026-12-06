@@ -162,6 +162,15 @@
 /* Backwards-compat utilities — kept so existing class usages still work,
    now mapped to plain shadcn card/button styling. */
 @layer components {
+  .document-text {
+    letter-spacing: 0;
+  }
+  .document-text:hover:not(:focus) {
+    background-color: hsl(var(--muted) / 0.35);
+  }
+  .study-document-section {
+    color: hsl(var(--foreground));
+  }
   .btn-press {
     @apply border border-input bg-background rounded-lg transition-colors;
   }

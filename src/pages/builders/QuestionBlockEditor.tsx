@@ -8,6 +8,8 @@ import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 import { END_OF_STUDY, type BranchRule } from "@/lib/branching";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { SortableQuestionRow } from "./SurveyBuilder";
+import { Button } from "@/components/ui/button";
+import { GitBranch, Plus } from "lucide-react";
 
 interface Props {
   blockId: string;
@@ -30,6 +32,7 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
       },
   );
   const [rules, setRules] = useState<BranchRule[]>(() => initial.rules ?? []);
+  const [addingLogic, setAddingLogic] = useState(false);
 
   const options = isChoiceQuestion(question) ? (question.options ?? []).filter((o) => o.trim()) : [];
   // Only rules for this question's current options are kept.
@@ -78,14 +81,14 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
       </DndContext>
 
       {options.length > 0 && (
-        <div className="space-y-2 border-t border-border pt-4">
-          <p className="font-mono text-xs text-muted-foreground">Branching</p>
-          {options.map((option) => {
+        <div className="space-y-3">
+          {options.filter((option) => addingLogic || liveRules.some((r) => r.equals === option)).map((option) => {
             const goto = liveRules.find((r) => r.equals === option)?.goto ?? NEXT;
             const known = goto === NEXT || goto === END_OF_STUDY || laterBlocks.some((b) => b.id === goto);
             return (
               <div key={option} className="flex flex-wrap items-center gap-3">
-                <span className="min-w-0 flex-1 truncate text-base">If “{option}”</span>
+                <GitBranch className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <span className="min-w-0 flex-1 break-words text-base">If “{option}”</span>
                 <Select value={known ? goto : NEXT} onValueChange={(v) => setGoto(option, v)}>
                   <SelectTrigger aria-label={`After “${option}”`} className="w-full text-base sm:w-64">
                     <SelectValue />
@@ -103,6 +106,9 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
               </div>
             );
           })}
+          <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground" onClick={() => setAddingLogic((v) => !v)}>
+            <Plus className="h-4 w-4" />{addingLogic ? "Done adding logic" : "Add logic"}
+          </Button>
         </div>
       )}
     </div>

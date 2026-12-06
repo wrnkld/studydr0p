@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BranchRule } from "@/lib/branching";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowDown, ArrowUp, Copy, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { generateSlug } from "@/lib/slug";
-import { BLOCK_KINDS, BLOCK_META, defaultSettings, type BlockKind, type StudyBlock } from "@/lib/blocks";
+import { BLOCK_META, defaultSettings, type StudyBlock } from "@/lib/blocks";
 import type { CardSortConfig, FirstClickConfig, SurveyConfig, TreeTestConfig } from "@/lib/types";
 import QuestionBlockEditor from "./builders/QuestionBlockEditor";
 import CardSortBuilder from "./builders/CardSortBuilder";
@@ -20,12 +20,9 @@ import { ParticipantShell } from "@/components/study/ParticipantShell";
 import { StudyPageHeader } from "@/components/study/StudyPageHeader";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { DocumentText } from "@/components/study/DocumentText";
+import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { BlockPicker, type BlockSelection } from "@/components/study/BlockPicker";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   AlertDialog,
@@ -206,12 +203,20 @@ export default function StudyBuilder() {
     await loadBlocks();
   };
 
-  const addBlock = async (kind: BlockKind, at: number) => {
+  const addBlock = async (selection: BlockSelection, at: number) => {
+    const { kind, questionType, sortType } = selection;
+    const settings = defaultSettings(kind);
+    if (kind === "question" && questionType) {
+      const config = settings as SurveyConfig;
+      config.questions[0].type = questionType;
+      config.questions[0].options = questionType === "single_choice" || questionType === "multiple_choice" ? ["Option 1", "Option 2"] : undefined;
+    }
+    if (kind === "card_sort" && sortType) (settings as CardSortConfig).sort_type = sortType;
     if (!study || busy) return;
     setBusy(true);
     const { data, error } = await supabase
       .from("study_blocks")
-      .insert({ study_id: study.id, kind, position: at, settings: defaultSettings(kind) as never })
+      .insert({ study_id: study.id, kind, position: at, settings: settings as never })
       .select(BLOCK_SELECT)
       .single();
     if (error || !data) toast.error(error?.message ?? "Couldn't add block");
@@ -264,7 +269,7 @@ export default function StudyBuilder() {
         if (nodes?.length) {
           const { error: e } = await supabase.from("tree_nodes").insert(
             nodes.map((n) => ({
-              id: nodeIds.get(n.id)!, study_id: study.id, block_id: copy.id,
+              id: nodeIds.get(n.id) ?? crypto.randomUUID(), study_id: study.id, block_id: copy.id,
               parent_id: n.parent_id ? nodeIds.get(n.parent_id) ?? null : null, label: n.label, position: n.position,
             })),
           );
@@ -351,20 +356,22 @@ export default function StudyBuilder() {
         activeTab={activeTab}
         onTabChange={(v) => setTab(v as TabKey)}
         shareUrl={shareUrl}
+        onBeforeShare={async () => {
+          await flush();
+          if (dirtyStudy.current || dirtyBlocks.current.size > 0) throw new Error("Unsaved changes");
+        }}
         onExport={exportCsv ?? undefined}
         onDelete={() => setConfirmDelete(true)}
       />
-      <PageContainer width="wide" space="md">
-        <div className="mx-auto w-full max-w-5xl">
+      <PageContainer width="wide" space="md" className="px-5 sm:px-8">
+        <div className="mx-auto w-full max-w-3xl">
           <div className={activeTab === "build" ? "" : "hidden"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>
-              <p aria-live="polite" className="mb-2 flex h-5 items-center justify-end gap-2 font-mono text-xs text-muted-foreground">
+              <p aria-live="polite" className="mb-6 flex h-5 items-center gap-2 text-xs text-muted-foreground">
                 {saveStatus === "error" ? (
                   <>
                     Couldn't save
-                    <button type="button" className="underline underline-offset-2 hover:text-foreground" onClick={() => void flush()}>
-                      Retry
-                    </button>
+                    <Button variant="ghost" size="sm" onClick={() => void flush()}>Retry</Button>
                   </>
                 ) : saveStatus === "saved" ? (
                   "Saved"
@@ -372,42 +379,26 @@ export default function StudyBuilder() {
                   "Saving…"
                 )}
               </p>
-              <div className="space-y-2">
-                <input
-                  aria-label="Title"
-                  value={title}
-                  onChange={(e) => {
-                    setTitle(e.target.value);
-                    markDirty();
-                  }}
-                  placeholder="Untitled"
-                  className="w-full bg-transparent font-serif text-4xl font-semibold leading-tight tracking-tight outline-none placeholder:text-muted-foreground"
-                />
-                <textarea
-                  aria-label="Description"
-                  value={description}
-                  onChange={(e) => {
-                    setDescription(e.target.value);
-                    markDirty();
-                  }}
-                  placeholder="Add a description for participants"
-                  rows={Math.max(1, description.split("\n").length)}
-                  className="w-full resize-none bg-transparent text-base leading-relaxed text-muted-foreground outline-none placeholder:text-muted-foreground/60"
-                />
+              <div className="space-y-3">
+                <DocumentText title label="Title" value={title} placeholder="Untitled"
+                  onChange={(value) => { setTitle(value); markDirty(); }} />
+                <DocumentText label="Description" value={description} placeholder="Add a description for participants"
+                  className="text-base font-normal" onChange={(value) => { setDescription(value); markDirty(); }} />
               </div>
 
-              <div className="mt-6">
+              <div className="mt-8">
+                {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article className="rounded-lg border border-border p-6">
+                    <article className="study-document-section py-6 sm:py-8" aria-label={`Block ${i + 1}`}>
                       <div className="mb-4 flex items-center gap-1">
-                        <p className="mr-auto font-mono text-xs text-muted-foreground">
+                        <p className="mr-auto text-base font-medium text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
                         </p>
                         <IconAction label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconAction>
                         <IconAction label="Move down" disabled={busy || i === blocks.length - 1} onClick={() => moveBlock(i, 1)}><ArrowDown /></IconAction>
                         <IconAction label="Duplicate" disabled={busy} onClick={() => duplicateBlock(i)}><Copy /></IconAction>
-                        <IconAction label="Delete block" disabled={busy} onClick={() => setBlockToDelete(b)}><Trash2 /></IconAction>
+                        <EditorOverflow label={`Block ${i + 1} actions`} deleteLabel="Delete block" onDelete={() => setBlockToDelete(b)} />
                       </div>
                       <BlockEditor
                         block={b}
@@ -417,7 +408,7 @@ export default function StudyBuilder() {
                     {i < blocks.length - 1 && <InsertBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />}
                   </div>
                 ))}
-                <AddBlock onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} spaced={blocks.length > 0} />
+                <div className="pt-6"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
               </div>
             </BlockSaveProvider>
           </div>
@@ -540,48 +531,12 @@ function IconAction({ label, onClick, disabled, children }: { label: string; onC
   );
 }
 
-/** The main "Add a block" button, aligned with the study content. */
-function AddBlock({ onAdd, disabled, spaced }: { onAdd: (kind: BlockKind) => void; disabled?: boolean; spaced?: boolean }) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" disabled={disabled} className={spaced ? "mt-6" : ""}>
-          <Plus className="h-4 w-4" strokeWidth={1.5} />
-          Add a block
-        </Button>
-      </DropdownMenuTrigger>
-      <BlockKindMenu onAdd={onAdd} />
-    </DropdownMenu>
-  );
-}
-
-/** A quiet "+" between two blocks, for inserting in the middle. */
-function InsertBlock({ onAdd, disabled }: { onAdd: (kind: BlockKind) => void; disabled?: boolean }) {
-  return (
-    <div className="group flex items-center gap-2 py-2">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" disabled={disabled} aria-label="Insert block here" className="h-8 w-8 text-muted-foreground">
-            <Plus className="h-4 w-4" strokeWidth={1.5} />
-          </Button>
-        </DropdownMenuTrigger>
-        <BlockKindMenu onAdd={onAdd} />
-      </DropdownMenu>
-      <div className="h-px flex-1 bg-border opacity-0 transition-opacity group-hover:opacity-100" />
-    </div>
-  );
-}
-
-function BlockKindMenu({ onAdd }: { onAdd: (kind: BlockKind) => void }) {
-  return (
-    <DropdownMenuContent align="start">
-      {BLOCK_KINDS.map((k) => (
-        <DropdownMenuItem key={k} onSelect={() => onAdd(k)}>
-          {BLOCK_META[k].label}
-        </DropdownMenuItem>
-      ))}
-    </DropdownMenuContent>
-  );
+/** Every boundary, including before the first block, uses the same picker. */
+function InsertBlock({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
+  return <div className="flex items-center gap-3 py-1">
+    <BlockPicker insert onAdd={onAdd} disabled={disabled} />
+    <div className="h-px flex-1 bg-border" />
+  </div>;
 }
 
 function InlinePreview({

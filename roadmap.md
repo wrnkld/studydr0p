@@ -1,4 +1,6 @@
 # Tasks
+- [x] Document editor: large editable text, unframed blocks, direct question picker, inline optional logic, insertion, Share and overflow actions.
+- [x] Verify autosave, branching, participant submission and mobile layout end to end.
 - [x] Add study blocks and convert existing studies (data kept, links unchanged).
 - [x] Participant link and Preview step through blocks.
 - [x] Responses grouped per block; CSV includes a block column.
