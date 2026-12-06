@@ -89,7 +89,7 @@ export function ChoiceChart({
         return (
           <li key={d.label} className="space-y-1">
             <div className="flex items-baseline justify-between gap-3 text-base">
-              <span className="truncate font-medium">{d.label}</span>
+              <span className="truncate font-normal">{d.label}</span>
               <span className="shrink-0 tabular-nums text-muted-foreground">
                 {d.value} · {pct}%
               </span>
@@ -152,7 +152,7 @@ export function BinaryDonut({
                   return (
                      <div className="flex w-full justify-between gap-4">
                        <span>{String(name)}</span>
-                       <span className="font-medium tabular-nums">
+                       <span className="font-normal tabular-nums">
                          {n} · {pct}%
                        </span>
                      </div>
@@ -253,14 +253,14 @@ export function ScaleChart({
           <XAxis
             dataKey="score"
             stroke={AXIS_COLOR}
-            fontSize={12}
+            fontSize={16}
             fontFamily={AXIS_FONT}
             tickLine={false}
             axisLine={false}
           />
           <YAxis
             stroke={AXIS_COLOR}
-            fontSize={12}
+            fontSize={16}
             fontFamily={AXIS_FONT}
             tickLine={false}
             axisLine={false}
@@ -273,7 +273,7 @@ export function ScaleChart({
                 formatter={(value) => (
                    <div className="flex w-full justify-between gap-4">
                      <span>Responses</span>
-                     <span className="font-medium tabular-nums">{value}</span>
+                     <span className="font-normal tabular-nums">{value}</span>
                   </div>
                 )}
               />

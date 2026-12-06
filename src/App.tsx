@@ -13,6 +13,7 @@ import ProtectedRoute from "@/components/ProtectedRoute";
 import AppShell from "@/components/AppShell";
 import { StudyToolbarProvider } from "@/components/StudyToolbarContext";
 import Studies from "./pages/Studies";
+import Account from "./pages/Account";
 import Legal from "./pages/Legal";
 import ExampleStudy from "./pages/ExampleStudy";
 import NewStudy from "./pages/NewStudy";
@@ -51,6 +52,7 @@ const App = () => (
                   <Route path="/terms" element={<Legal type="terms" />} />
 
                   <Route path="/studies" element={<Studies />} />
+                  <Route path="/account" element={<ProtectedRoute><Account /></ProtectedRoute>} />
                   <Route
                     path="/studies/new"
                     element={<ProtectedRoute><NewStudy /></ProtectedRoute>}

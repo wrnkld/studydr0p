@@ -57,8 +57,8 @@ function BarTooltip({
               className="inline-block h-2 w-2 rounded-full"
               style={{ backgroundColor: colorFor(cat) }}
             />
-            <span className="font-medium">{cat}</span>
-            <span className="ml-auto font-medium tabular-nums">{count}</span>
+            <span className="font-normal">{cat}</span>
+            <span className="ml-auto font-normal tabular-nums">{count}</span>
           </div>
         );
       })}
@@ -87,7 +87,7 @@ function BarRow({
   return (
     <li className="space-y-1">
       <div className="flex items-baseline justify-between gap-3 text-base">
-        <span className="truncate font-medium">{entry.name}</span>
+        <span className="truncate font-normal">{entry.name}</span>
         <span className="shrink-0 tabular-nums text-muted-foreground">
           {cardTotal} {cardTotal === 1 ? "response" : "responses"}
         </span>
@@ -265,7 +265,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
         <Kicker>By card</Kicker>
 
         {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-muted-foreground">
           {categories.map((c) => (
             <span key={c} className="inline-flex items-center gap-1.5">
               <span
@@ -295,14 +295,14 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
       <section className="space-y-3">
         <Kicker>Matrix</Kicker>
         <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full border-collapse text-xs">
+          <table className="w-full border-collapse text-base">
             <thead>
               <tr className="border-b">
-                <th className="px-3 py-2 text-left font-medium" />
+                <th className="px-3 py-2 text-left font-normal" />
                 {categories.map((c) => (
                   <th
                     key={c}
-                    className="px-3 py-2 text-center font-medium whitespace-nowrap"
+                    className="px-3 py-2 text-center font-normal whitespace-nowrap"
                   >
                     {c}
                   </th>
@@ -315,7 +315,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
                 const placedTotal = Object.values(counts).reduce((a, b) => a + b, 0);
                 return (
                   <tr key={card.id} className="border-b last:border-b-0">
-                    <td className="px-3 py-2 font-medium whitespace-nowrap">
+                    <td className="px-3 py-2 font-normal whitespace-nowrap">
                       {card.label}
                     </td>
                     {categories.map((c) => {

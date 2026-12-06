@@ -2,7 +2,7 @@
 - Example studies render the existing participant and results components with seeded data, so examples and real studies cannot diverge.
 - Researcher and example pages share the AppShell top navigation (no sidebar); public participant links bypass it to preserve the standalone participant experience.
 - Entry and legacy Home routes open Studies; the single pinned example shares its list, and legal pages remain public so the app needs no separate dashboard.
-- Typography is defined in the root Tailwind font-size scale, not extended from defaults; legacy size names map to shared steps to prevent extra sizes.
+- Typography is defined only in the root Tailwind font-size scale; shared page and editor headings use its same steps, with no legacy size aliases.
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.
 - A study is an ordered list of `study_blocks` (question, card_sort, tree_test, first_click); `studies.type`/`config` are retired but kept, so old rows stay readable.
 - Each block reuses the existing per-method builder, participant and results components, scoped by `block_id`, so one UI per method remains.
@@ -12,9 +12,10 @@
 - Builder titles and prompts use auto-growing native textareas with document typography; one shared picker inserts method or question-type blocks at every boundary, preserving existing editors and storage.
 - The sole example runs through `BlockRunner`'s in-memory mode and `BlockResults`; its only route is explicit, so removed example URLs cannot render it.
 - Responses without a block belong to every question block and to the first block of their kind (`responsesForBlock`), so pre-block data still shows.
-- The named profile menu owns sign-out and opens AccountDialog for account details and separately confirmed deletion; no account page is required.
+- The named profile menu links to the protected Account page and owns sign-out; the page owns account details, legal links and one deletion confirmation dialog.
 - Example duplication copies only content with fresh block, question, task and child-record IDs, remaps branching and tree references, and rolls back failed copies; seed responses never enter user data.
 - StudyToolbarContext holds only the active CSV export callback; local study headers own their actions without legacy global toolbar state.
 - QuestionFields is the shared question editor; there is no retired single-study survey builder or drag wrapper for an individual block.
 - The example's first-click image uses a stable public path so copied studies remain readable across preview and production deployments.
 - Payment code stays dormant and results/export never depend on payment status, preserving Stripe for future use without charging users.
+- IconButton centralizes named secondary actions and hover/focus tooltips; delete-only overflow menus and the duplicate-action wrapper are not separate UI implementations.

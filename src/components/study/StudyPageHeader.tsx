@@ -7,21 +7,15 @@ import {
   Link as LinkIcon,
   Trash2,
   Share2,
-  MoreHorizontal,
   ExternalLink,
 } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { IconButton } from "@/components/ui/icon-button";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export interface StudyPageTab<T extends string = string> {
   value: T;
@@ -96,7 +90,7 @@ export function StudyPageHeader<T extends string>({
                 type="button"
                 onClick={() => onTabChange(t.value)}
                 className={cn(
-                  "relative h-16 rounded-none px-3 text-base font-medium transition-colors hover:bg-transparent",
+                  "relative h-16 rounded-none px-3 text-base font-normal transition-colors hover:bg-transparent",
                   active
                     ? "text-foreground"
                     : "text-muted-foreground hover:text-foreground",
@@ -127,26 +121,10 @@ export function StudyPageHeader<T extends string>({
             }}><Share2 className="h-4 w-4" />Share study</Button>
           )}
           {onExport && (
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Export CSV"
-                  className={iconBtn}
-                  onClick={() => onExport()}
-                >
-                  <Download className="h-4 w-4" strokeWidth={1.5} />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">Export CSV</TooltipContent>
-            </Tooltip>
+            <IconButton label="Export CSV" className={iconBtn} onClick={onExport}><Download /></IconButton>
           )}
           {onDelete && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Study actions" className={iconBtn}><MoreHorizontal className="h-4 w-4" /></Button></DropdownMenuTrigger>
-              <DropdownMenuContent align="end"><DropdownMenuItem className="text-destructive focus:text-destructive" onSelect={() => onDelete()}><Trash2 className="mr-2 h-4 w-4" />Delete study</DropdownMenuItem></DropdownMenuContent>
-            </DropdownMenu>
+            <IconButton label="Delete study" className={iconBtn} onClick={onDelete}><Trash2 /></IconButton>
           )}
         </div>
       </div>

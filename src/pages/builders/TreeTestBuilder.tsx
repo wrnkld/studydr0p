@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { DocumentText } from "@/components/study/DocumentText";
-import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { IconButton } from "@/components/ui/icon-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -107,15 +107,16 @@ function SortableNode({
     >
       <Tooltip>
         <TooltipTrigger asChild>
-          <button
-            type="button"
-            className="flex h-8 w-5 shrink-0 cursor-grab touch-none items-center justify-center text-muted-foreground hover:text-foreground"
+          <Button
+            variant="ghost"
+            size="icon"
+            className="cursor-grab touch-none text-muted-foreground hover:text-foreground"
             {...attributes}
             {...listeners}
             aria-label="Drag to reorder"
           >
             <GripVertical className="h-4 w-4" strokeWidth={1.5} />
-          </button>
+          </Button>
         </TooltipTrigger>
         <TooltipContent side="bottom">Drag to reorder</TooltipContent>
       </Tooltip>
@@ -140,7 +141,7 @@ function SortableNode({
           <TooltipContent side="bottom">{isCollapsed ? "Expand" : "Collapse"}</TooltipContent>
         </Tooltip>
       ) : (
-        <span className="inline-block w-8 shrink-0" />
+        <span className="inline-block w-11 shrink-0" />
       )}
 
       <Input
@@ -158,7 +159,7 @@ function SortableNode({
         </TooltipTrigger>
         <TooltipContent side="bottom">Add child</TooltipContent>
       </Tooltip>
-      <EditorOverflow label={`Node ${node.label || "untitled"} actions`} deleteLabel="Remove node" onDelete={onRemove} />
+      <IconButton label={`Remove node ${node.label || "untitled"}`} onClick={onRemove}><Trash2 className="h-4 w-4" /></IconButton>
 
     </div>
   );
@@ -430,7 +431,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     <div className="space-y-6">
       {/* Tree structure */}
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Tree structure</h2>
+        <h2 className="text-xl font-normal">Tree structure</h2>
 
         {nodes.length > 0 && (
           <DndContext
@@ -451,7 +452,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
 
       {/* Tasks */}
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">Tasks</h2>
+        <h2 className="text-xl font-normal">Tasks</h2>
 
         <ul className="space-y-3">
           {tasks.map((t, i) => (
@@ -461,7 +462,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
                 <div className="min-w-0 flex-1 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className="text-base text-muted-foreground">Task</span>
-                    <div className="ml-auto"><EditorOverflow label={`Task ${i + 1} actions`} deleteLabel="Remove task" onDelete={() => removeTask(t.id)} /></div>
+                    <div className="ml-auto"><IconButton label={`Remove task ${i + 1}`} onClick={() => removeTask(t.id)}><Trash2 className="h-4 w-4" /></IconButton></div>
                   </div>
                   <DocumentText label={`Task ${i + 1}`} placeholder="Write your task…" value={t.text} onChange={(value) => updateTask(t.id, { text: value })} />
                   <div className="space-y-1.5">

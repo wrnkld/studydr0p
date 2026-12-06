@@ -26,13 +26,13 @@ export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selec
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
       <DialogHeader><DialogTitle className="font-serif text-xl">Add a block</DialogTitle></DialogHeader>
       <section className="space-y-2">
-        <h3 className="text-base font-semibold">Questions</h3>
+        <h3 className="text-base font-normal">Questions</h3>
         <div className="grid grid-cols-2 gap-2">
           {questions.map(({ label, type, icon: Icon }) => <Button key={type} variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left text-base" onClick={() => select({ kind: "question", questionType: type })}><Icon className="h-5 w-5" />{label}</Button>)}
         </div>
       </section>
       <section className="space-y-2 pt-2">
-        <h3 className="text-base font-semibold">Research tasks</h3>
+        <h3 className="text-base font-normal">Research tasks</h3>
         <div className="grid grid-cols-2 gap-2">
           <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "card_sort", sortType: "open" })}><Layers className="h-5 w-5" />Open card sort</Button>
           <Button variant="ghost" className="h-auto min-h-20 flex-col items-start gap-3 whitespace-normal bg-muted/40 p-4 text-left" onClick={() => select({ kind: "card_sort", sortType: "closed" })}><LayoutList className="h-5 w-5" />Closed card sort</Button>

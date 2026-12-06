@@ -252,7 +252,7 @@ export default function StudyResultsView({ studyId, pendingResponse, onResponses
           <p className="text-base text-muted-foreground">Loading responses…</p>
         ) : (
           <>
-            <p className="text-base font-medium text-foreground">No responses yet</p>
+            <p className="text-base font-normal text-foreground">No responses yet</p>
             <p className="mt-1 text-base text-muted-foreground">
               Share your study link with participants to start collecting data.
             </p>

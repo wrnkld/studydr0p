@@ -40,7 +40,7 @@ export function BlockResults({
         const skip = skipped[b.id] ?? 0;
         return (
           <section key={b.id} className="space-y-4">
-            <p className="font-mono text-xs text-muted-foreground">
+            <p className="font-mono text-base text-muted-foreground">
               {i + 1} · {BLOCK_META[b.kind].label} · {blockResponses.length} responses
               {skip > 0 && ` · ${skip} skipped`}
             </p>

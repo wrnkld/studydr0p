@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { BranchRule } from "@/lib/branching";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowDown, ArrowUp, Copy } from "lucide-react";
+import { ArrowDown, ArrowUp, Copy, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -21,9 +21,8 @@ import { StudyPageHeader } from "@/components/study/StudyPageHeader";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
 import { Button } from "@/components/ui/button";
 import { DocumentText } from "@/components/study/DocumentText";
-import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { IconButton } from "@/components/ui/icon-button";
 import { BlockPicker, type BlockSelection } from "@/components/study/BlockPicker";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -386,13 +385,13 @@ export default function StudyBuilder() {
                   <div key={b.id}>
                     <article className="study-document-section py-6 sm:py-8" aria-label={`Block ${i + 1}`}>
                       <div className="mb-4 flex items-center gap-1">
-                        <p className="mr-auto text-base font-medium text-muted-foreground">
+                        <p className="mr-auto text-base font-normal text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
                         </p>
-                        <IconAction label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconAction>
-                        <IconAction label="Move down" disabled={busy || i === blocks.length - 1} onClick={() => moveBlock(i, 1)}><ArrowDown /></IconAction>
-                        <IconAction label="Duplicate" disabled={busy} onClick={() => duplicateBlock(i)}><Copy /></IconAction>
-                        <EditorOverflow label={`Block ${i + 1} actions`} deleteLabel="Delete block" onDelete={() => setBlockToDelete(b)} />
+                        <IconButton label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconButton>
+                        <IconButton label="Move down" disabled={busy || i === blocks.length - 1} onClick={() => moveBlock(i, 1)}><ArrowDown /></IconButton>
+                        <IconButton label="Duplicate" disabled={busy} onClick={() => duplicateBlock(i)}><Copy /></IconButton>
+                        <IconButton label={`Delete block ${i + 1}`} onClick={() => setBlockToDelete(b)}><Trash2 className="h-4 w-4" /></IconButton>
                       </div>
                       <BlockEditor
                         block={b}
@@ -502,26 +501,6 @@ function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: {
       blockId={block.id}
       initial={{ config: (s as FirstClickConfig) ?? { task: "", image_url: "", correct_zone: null } }}
     />
-  );
-}
-
-function IconAction({ label, onClick, disabled, children }: { label: string; onClick: () => void; disabled?: boolean; children: React.ReactNode }) {
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          disabled={disabled}
-          onClick={onClick}
-          className="h-8 w-8 text-muted-foreground hover:text-foreground [&_svg]:h-4 [&_svg]:w-4"
-        >
-          {children}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent side="bottom">{label}</TooltipContent>
-    </Tooltip>
   );
 }
 

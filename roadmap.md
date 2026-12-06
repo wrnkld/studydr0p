@@ -12,3 +12,6 @@
 - [x] Unified pinned Studies list and editable example duplication.
 - [x] Account dialog with explicit deletion confirmation.
 - [x] Remove audited obsolete code and dependencies; verify central flows.
+- [x] Replace account modal with Account page and one deletion confirmation; simplify profile menu.
+- [x] Four-size typography, stronger contrast and labeled tooltip icon actions; remove superseded UI.
+- [x] Verify account navigation, confirmation safety and study actions on desktop/mobile.

@@ -5,8 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import AuthDialog from "@/components/AuthDialog";
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { AccountDialog } from "@/components/AccountDialog";
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const { user, signOut } = useAuth();
@@ -15,10 +14,8 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [authDestination, setAuthDestination] = useState("/studies");
   const [personName, setPersonName] = useState("Your account");
-  const [accountOpen, setAccountOpen] = useState(false);
 
   useEffect(() => {
-    setAccountOpen(false);
     if (!user) return;
     let cancelled = false;
     setPersonName(user.user_metadata?.full_name || user.user_metadata?.first_name || "Your account");
@@ -49,19 +46,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <p className="max-w-64 truncate px-2 py-2 text-xs text-muted-foreground">{user.email}</p>
-              <DropdownMenuItem asChild><Link to="/privacy">Privacy</Link></DropdownMenuItem>
-              <DropdownMenuItem asChild><Link to="/terms">Terms</Link></DropdownMenuItem>
-              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild><Link to="/account"><UserRound />Account</Link></DropdownMenuItem>
               <DropdownMenuItem onSelect={() => { void signOut().then(() => navigate("/studies")); }}><LogOut />Sign out</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => setAccountOpen(true)}><UserRound />Account</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu> : <Button variant="ghost" className="h-10 px-2" onClick={() => requestAuth("/studies")}><LogIn />Sign in</Button>}
         </div>
       </header>
       {children}
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={() => navigate(authDestination)} />
-      <AccountDialog open={accountOpen} onOpenChange={setAccountOpen} name={personName} />
     </div>
   );
 }

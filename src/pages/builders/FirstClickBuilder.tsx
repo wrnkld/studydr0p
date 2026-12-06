@@ -1,14 +1,14 @@
 import { useCallback, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { DocumentText } from "@/components/study/DocumentText";
-import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { IconButton } from "@/components/ui/icon-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { FirstClickConfig, FirstClickZone } from "@/lib/types";
-import { ImageIcon, Upload } from "lucide-react";
+import { ImageIcon, Upload, Trash2, Eraser } from "lucide-react";
 import { SectionHeader } from "@/components/study/primitives";
 import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 
@@ -175,21 +175,17 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
               {zone ? " Drag again to redraw." : ""}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button
-                variant="outline"
-                size="sm"
+              <IconButton
+                label="Replace image"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
               >
                 <Upload className="h-3.5 w-3.5" strokeWidth={1.5} />
-                {uploading ? "Uploading…" : "Replace image"}
-              </Button>
+              </IconButton>
               {zone && (
-                <Button variant="ghost" size="sm" onClick={() => setZone(null)}>
-                  Clear zone
-                </Button>
+                <IconButton label="Clear zone" onClick={() => setZone(null)}><Eraser /></IconButton>
               )}
-              <EditorOverflow label="Image actions" deleteLabel="Remove image" onDelete={() => { setImageUrl(""); setZone(null); }} />
+              <IconButton label="Remove image" onClick={() => { setImageUrl(""); setZone(null); }}><Trash2 className="h-4 w-4" /></IconButton>
             </div>
           </div>
         ) : (
@@ -201,7 +197,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
           >
             <ImageIcon className="h-8 w-8" strokeWidth={1.5} />
             <span>{uploading ? "Uploading…" : "Click to upload an image"}</span>
-            <span className="text-xs">PNG or JPG, up to 10 MB</span>
+            <span className="text-base">PNG or JPG, up to 10 MB</span>
           </Button>
         )}
         <input

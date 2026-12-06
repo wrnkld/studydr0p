@@ -6,20 +6,10 @@ export default {
   prefix: "",
   theme: {
     fontSize: {
-      "document-title": ["40px", { lineHeight: "48px" }],
-      xs: ["13px", { lineHeight: "18px" }],
-      sm: ["16px", { lineHeight: "24px" }],
+      xs: ["14px", { lineHeight: "20px" }],
       base: ["16px", { lineHeight: "24px" }],
-      lg: ["16px", { lineHeight: "24px" }],
-      xl: ["26px", { lineHeight: "32px" }],
-      "2xl": ["26px", { lineHeight: "32px" }],
-      "3xl": ["26px", { lineHeight: "32px" }],
-      "4xl": ["26px", { lineHeight: "32px" }],
-      "5xl": ["26px", { lineHeight: "32px" }],
-      "6xl": ["26px", { lineHeight: "32px" }],
-      "7xl": ["26px", { lineHeight: "32px" }],
-      "8xl": ["26px", { lineHeight: "32px" }],
-      "9xl": ["26px", { lineHeight: "32px" }],
+      xl: ["24px", { lineHeight: "32px" }],
+      "4xl": ["36px", { lineHeight: "44px" }],
     },
     container: {
       center: true,

@@ -4,10 +4,10 @@ import { Copy } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/hooks/useAuth";
 import { duplicateExample } from "@/lib/duplicateExample";
-import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import AuthDialog from "@/components/AuthDialog";
 
-export function DuplicateExampleButton({ compact = false }: { compact?: boolean }) {
+export function DuplicateExampleButton() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [authOpen, setAuthOpen] = useState(false);
@@ -22,11 +22,10 @@ export function DuplicateExampleButton({ compact = false }: { compact?: boolean 
     finally { busy.current = false; setCopying(false); }
   };
   return <>
-    <Button variant={compact ? "ghost" : "outline"} size={compact ? "icon" : "default"}
-      aria-label="Duplicate example" title="Duplicate example" disabled={copying}
+    <IconButton label="Duplicate example" disabled={copying}
       onClick={() => user ? void copy(user.id) : setAuthOpen(true)}>
-      <Copy className="h-4 w-4" />{!compact && (copying ? "Duplicating…" : "Duplicate example")}
-    </Button>
+      <Copy className="h-4 w-4" />
+    </IconButton>
     <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={account => void copy(account.id)} />
   </>;
 }

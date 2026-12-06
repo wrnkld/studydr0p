@@ -70,11 +70,11 @@ export function PageHeader({
     >
       <div className="min-w-0 space-y-2">
         {kicker ? (
-          <div className="text-xs uppercase tracking-[0.08em] text-muted-foreground/80 font-medium">
+          <div className="text-base text-muted-foreground font-normal">
             {kicker}
           </div>
         ) : null}
-        <h1 className="text-4xl font-semibold tracking-tight leading-tight font-serif">{title}</h1>
+        <h1 className="text-4xl font-normal leading-tight font-serif">{title}</h1>
         {description ? (
           <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
         ) : null}
@@ -104,7 +104,7 @@ export function SectionHeader({
   return (
     <div className={cn("border-b border-border/70 pb-3", className)}>
       {kicker ? <ResultLabel>{kicker}</ResultLabel> : null}
-      <h3 className="mt-1.5 text-base font-medium tracking-tight">{title}</h3>
+      <h3 className="mt-1.5 text-base font-normal ">{title}</h3>
     </div>
   );
 }
@@ -124,7 +124,7 @@ export function ResultLabel({
   return (
     <div
       className={cn(
-        "text-xs font-medium uppercase tracking-[0.08em] text-muted-foreground/80",
+        "text-base font-normal text-muted-foreground",
         className,
       )}
     >
@@ -134,7 +134,7 @@ export function ResultLabel({
 }
 
 /**
- * Small uppercase label — used inside containers (drop zones, etc.) where
+ * Small label — used inside containers (drop zones, etc.) where
  * a full SectionHeader would be too heavy.
  */
 export function Kicker({
@@ -199,11 +199,7 @@ export function Stat({
     <div className={cn("relative py-2", className)}>
       <ResultLabel>{label}</ResultLabel>
       <div
-        className="mt-1 text-4xl font-bold text-foreground"
-        style={{
-          letterSpacing: "-0.035em",
-          fontVariantNumeric: "tabular-nums",
-        }}
+        className="mt-1 text-4xl font-normal tabular-nums text-foreground"
       >
         {value}
       </div>
@@ -276,7 +272,7 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         type="button"
         className={cn(
           // base
-          "inline-flex items-center justify-center rounded-lg border bg-background text-base font-medium select-none transition-colors",
+          "inline-flex items-center justify-center rounded-lg border bg-background text-base font-normal select-none transition-colors",
           "hover:bg-accent hover:text-accent-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",

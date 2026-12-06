@@ -18,14 +18,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Calibre';
-  src: url('/fonts/calibre-web-bold.woff2') format('woff2'),
-       url('/fonts/calibre-web-bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: 'Tiempos Text';
@@ -40,14 +32,6 @@
   src: url('/fonts/tiempos-text-web-semibold.woff2') format('woff2'),
        url('/fonts/tiempos-text-web-semibold.woff') format('woff');
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Tiempos Text';
-  src: url('/fonts/tiempos-text-web-bold.woff2') format('woff2'),
-       url('/fonts/tiempos-text-web-bold.woff') format('woff');
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -72,12 +56,12 @@
     --secondary-foreground: 222.2 47.4% 11.2%;
 
     --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted-foreground: 215 12% 35%;
 
     --accent: 210 40% 96.1%;
     --accent-foreground: 222.2 47.4% 11.2%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 214.3 31.8% 91.4%;
@@ -97,11 +81,10 @@
     --chart-6: 338 78% 70%;  /* rose */
     --chart-7: 285 55% 55%;  /* plum */
     --chart-8: 30 85% 58%;   /* orange */
-    --chart-axis: 215.4 16.3% 46.9%;
+    --chart-axis: 215 12% 35%;
     --chart-grid: 214.3 31.8% 91.4%;
 
     /* Single accent color used sparingly — links, primary stat tone. Ink blue. */
-    --accent-ink: 224 76% 48%;
 
   }
 
@@ -117,15 +100,14 @@
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted-foreground: 215 20% 76%;
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 70% 70%;
+    --destructive-foreground: 222.2 84% 4.9%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
-    --accent-ink: 217 91% 60%;
   }
 }
 
@@ -137,8 +119,8 @@
     font-family: 'Calibre', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
   body {
-    @apply text-foreground;
-    background-color: hsl(220 14% 98.5%);
+    @apply bg-background text-base text-foreground;
+    letter-spacing: 0;
   }
 }
 

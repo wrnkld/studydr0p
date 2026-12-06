@@ -155,7 +155,7 @@ export default function FirstClickResults({
             type="button"
             onClick={() => setView(v)}
             className={cn(
-              "rounded-lg px-3 py-1.5 text-base font-medium capitalize transition-all",
+              "rounded-lg px-3 py-1.5 text-base font-normal capitalize transition-all",
               view === v
                 ? "bg-background text-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground",

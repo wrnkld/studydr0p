@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { EditorOverflow } from "@/components/study/EditorOverflow";
+import { IconButton } from "@/components/ui/icon-button";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -220,14 +220,14 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
               <RadioGroupItem value="open" id={`${blockId}-sort-open`} className="mt-0.5" />
               <span className="flex flex-col">
-                <span className="font-medium">Open</span>
+                <span className="font-normal">Open</span>
                 <span className="text-base text-muted-foreground">Participants name categories</span>
               </span>
             </label>
             <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
               <RadioGroupItem value="closed" id={`${blockId}-sort-closed`} className="mt-0.5" />
               <span className="flex flex-col">
-                <span className="font-medium">Closed</span>
+                <span className="font-normal">Closed</span>
                 <span className="text-base text-muted-foreground">You define categories</span>
               </span>
             </label>
@@ -236,7 +236,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
       </section>
 
       <section className="space-y-2">
-        <div><h3 className="text-xl font-semibold">Cards</h3></div>
+        <div><h3 className="text-xl font-normal">Cards</h3></div>
         {cards.length > 0 && (
           <ul className="space-y-3">
             {cards.map((c, i) => (
@@ -249,7 +249,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
                   value={c.label}
                   onChange={(e) => updateCard(c.id, { label: e.target.value })}
                 />
-                <EditorOverflow label={`Card ${i + 1} actions`} deleteLabel="Remove card" onDelete={() => removeCard(c.id)} />
+                <IconButton label={`Remove card ${i + 1}`} onClick={() => removeCard(c.id)}><Trash2 className="h-4 w-4" /></IconButton>
               </li>
             ))}
           </ul>
@@ -261,7 +261,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
 
       {sortType === "closed" && (
         <section className="space-y-2">
-          <div><h3 className="text-xl font-semibold">Categories</h3></div>
+          <div><h3 className="text-xl font-normal">Categories</h3></div>
           {categories.length > 0 && (
             <ul className="space-y-2">
               {categories.map((c, i) => (
@@ -274,7 +274,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
                     value={c.label}
                     onChange={(e) => updateCategory(c.id, { label: e.target.value })}
                   />
-                  <EditorOverflow label={`Category ${i + 1} actions`} deleteLabel="Remove category" onDelete={() => removeCategory(c.id)} />
+                  <IconButton label={`Remove category ${i + 1}`} onClick={() => removeCategory(c.id)}><Trash2 className="h-4 w-4" /></IconButton>
                 </li>
               ))}
             </ul>

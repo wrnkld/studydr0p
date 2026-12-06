@@ -50,7 +50,7 @@ export default function Studies() {
   });
   const sortHeader = (key: SortKey, label: string) => {
     const Icon = sortKey !== key ? ArrowUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
-    return <Button variant="ghost" size="sm" className="h-10 px-0 text-xs text-muted-foreground"
+    return <Button variant="ghost" size="sm" className="h-10 px-0 text-base text-muted-foreground"
       onClick={() => { setSortKey(key); setSortDir(sortKey === key && sortDir === "asc" ? "desc" : "asc"); }}>
       {label}<Icon className="h-3 w-3" />
     </Button>;
@@ -58,7 +58,7 @@ export default function Studies() {
 
   const rowStyle = "relative flex min-h-16 items-center gap-4 rounded-lg px-3 py-3 text-base transition-colors hover:bg-muted/50 focus-within:bg-muted/50";
   return <PageContainer width="wide" space="lg">
-    <h1 className="font-serif text-2xl font-semibold">Studies</h1>
+    <h1 className="font-serif text-xl font-normal">Studies</h1>
     <section aria-label="Studies list">
       <div className="flex items-center justify-between px-3">
         {sortHeader("title", "Study")}
@@ -70,12 +70,12 @@ export default function Studies() {
             {WEEKNIGHT_STUDY.title}
           </Link>
           <span className="text-xs text-muted-foreground">Example</span>
-          <div className="relative z-10"><DuplicateExampleButton compact /></div>
+          <div className="relative z-10"><DuplicateExampleButton /></div>
         </li>
         {sorted.map(study => <li key={study.id}>
           <Link to={`/studies/${study.id}`} className={rowStyle}>
             <span className="min-w-0 flex-1 truncate">{study.title}</span>
-            <span className="hidden font-mono text-xs tabular-nums text-muted-foreground sm:inline">{study.responseCount}</span>
+            <span className="hidden font-mono text-base tabular-nums text-muted-foreground sm:inline">{study.responseCount}</span>
           </Link>
         </li>)}
       </ul>

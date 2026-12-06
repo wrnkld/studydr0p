@@ -1,6 +1,6 @@
 import { DocumentText } from "@/components/study/DocumentText";
-import { EditorOverflow } from "@/components/study/EditorOverflow";
-import { CircleDot, Square, Plus } from "lucide-react";
+import { IconButton } from "@/components/ui/icon-button";
+import { CircleDot, Square, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -56,8 +56,8 @@ export function QuestionFields({ question: q, updateQuestion }: {
                       updateQuestion(q.id, { options: opts });
                     }}
                   />
-                  <EditorOverflow label={`Option ${oi + 1} actions`} deleteLabel="Remove option"
-                    onDelete={() => updateQuestion(q.id, { options: (q.options ?? []).filter((_, idx) => idx !== oi) })} />
+                  <IconButton label={`Remove option ${oi + 1}`}
+                    onClick={() => updateQuestion(q.id, { options: (q.options ?? []).filter((_, idx) => idx !== oi) })}><Trash2 className="h-4 w-4" /></IconButton>
                 </div>
               ))}
               <Button
@@ -116,7 +116,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                       >
                         <div className="flex flex-col leading-tight py-0.5">
                           <span>{p.label}</span>
-                          <span className="text-xs text-muted-foreground">
+                          <span className="text-base text-muted-foreground">
                             {p.left} → {p.right}
                           </span>
                         </div>

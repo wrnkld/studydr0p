@@ -10,6 +10,7 @@ import {
   useSensors,
 } from "@dnd-kit/core";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -390,24 +391,18 @@ function CategoryZone({
               value={label}
               onChange={(e) => onRename(e.target.value)}
               placeholder="Category name"
-              className="h-7 text-xs"
+              className="h-10 text-base"
             />
-            <Button
-              type="button"
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={onRemove}
-            >
+            <IconButton label="Remove category" onClick={onRemove}>
               <X className="h-3.5 w-3.5" strokeWidth={1.5} />
-            </Button>
+            </IconButton>
           </div>
         ) : (
           <Kicker>{label}</Kicker>
         )}
         {isEmpty ? (
           <div className="flex flex-1 items-center justify-center py-3">
-            <span className="text-xs uppercase tracking-[0.08em] text-muted-foreground/70 font-medium">
+            <span className="text-base text-muted-foreground font-normal">
               Drop cards here
             </span>
           </div>
