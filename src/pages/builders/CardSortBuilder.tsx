@@ -8,8 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { toast } from "sonner";
-import { generateSlug } from "@/lib/slug";
-import { CardSortConfig, CardRow, CategoryRow, StudyStatus } from "@/lib/types";
+import { CardSortConfig, CardRow, CategoryRow } from "@/lib/types";
 import { Trash2, Plus } from "lucide-react";
 import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 import {

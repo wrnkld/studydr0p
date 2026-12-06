@@ -1,737 +1,151 @@
-// Hardcoded example studies for the landing page.
-//
-// IMPORTANT: examples MUST feed the same components used by real studies
-// (CardSortParticipant, SurveyParticipant, TreeTestParticipant,
-// CardSortResults, SurveyResults, TreeTestResults).
-// Never build parallel demo/result UIs — see mem://index.md core rule.
-//
-// This file only exports DATA (in the real component shapes) and seed
-// responses (in the real ResponseRow shape). The components themselves
-// are imported and rendered by the example study page directly.
-
-import {
-  CardRow,
-  CardSortConfig,
-  CardSortResponseData,
-  CategoryRow,
-  FirstClickConfig,
-  SurveyConfig,
-  SurveyQuestion,
-  TreeTestConfig,
-  TreeTestTask,
-} from "@/lib/types";
-import { TreeNodeRow, TaskResult } from "@/pages/participant/TreeTestParticipant";
-import orderItAgainImage from "@/assets/firstclick-order-it-again.png";
+// The single example uses the same blocks, participant flow and results as real studies.
+import type { CardRow, CategoryRow } from "@/lib/types";
+import type { TreeNodeRow } from "@/pages/participant/TreeTestParticipant";
 import type { StudyBlock } from "@/lib/blocks";
-import { blockPath, type BranchRule } from "@/lib/branching";
+import type { BlockResponseRow } from "@/components/study/BlockResults";
+const dinnerScreen = "/examples/weeknight-order-screen.png";
 
-export type ExampleStudyId = "weeknight" | "fridge" | "gasstation" | "grocery" | "orderitagain";
-
-export interface ExampleResponseRow {
+export interface ExampleStudyData {
   id: string;
-  session_id: string;
-  data: Record<string, unknown>;
-  created_at: string;
-}
-
-export interface ExampleCardSort {
-  id: "fridge";
-  type: "card_sort";
-  title: string;
-  description: string;
-  config: CardSortConfig;
-  cards: CardRow[];
-  categories: CategoryRow[];
-  seedResponses: ExampleResponseRow[];
-}
-
-export interface ExampleSurvey {
-  id: "gasstation";
-  type: "survey";
-  title: string;
-  description: string;
-  config: SurveyConfig;
-  seedResponses: ExampleResponseRow[];
-}
-
-export interface ExampleTreeTest {
-  id: "grocery";
-  type: "tree_test";
-  title: string;
-  description: string;
-  config: TreeTestConfig;
-  nodes: TreeNodeRow[];
-  seedResponses: ExampleResponseRow[];
-}
-
-export interface ExampleFirstClick {
-  id: "orderitagain";
-  type: "first_click";
-  title: string;
-  description: string;
-  config: FirstClickConfig;
-  seedResponses: ExampleResponseRow[];
-}
-
-export interface ExampleBlockResponseRow extends ExampleResponseRow {
-  block_id: string;
-}
-
-/** A study made of several blocks, run through the same BlockRunner and block results as real studies. */
-export interface ExampleUnified {
-  id: "weeknight";
-  type: "unified";
   title: string;
   description: string;
   blocks: StudyBlock[];
   cards: Record<string, CardRow[]>;
   categories: Record<string, CategoryRow[]>;
   nodes: Record<string, TreeNodeRow[]>;
-  seedResponses: ExampleBlockResponseRow[];
+  seedResponses: BlockResponseRow[];
 }
 
-export type ExampleStudy =
-  | ExampleUnified
-  | ExampleCardSort
-  | ExampleSurvey
-  | ExampleTreeTest
-  | ExampleFirstClick;
-
-// ---------- Helpers ----------
-
-function makeCard(label: string, position: number): CardRow {
-  return { id: `fridge-${label.toLowerCase().replace(/\W+/g, "-")}`, label, description: null, position };
-}
-
-function makeCategory(label: string, position: number): CategoryRow {
-  return { id: `fridge-cat-${label.toLowerCase().replace(/\W+/g, "-")}`, label, position };
-}
-
-const ts = (i: number) => new Date(2026, 3, 1, 12, i).toISOString();
-
-// ---------- Card sort: Fridge ----------
-
-const FRIDGE_CARDS: CardRow[] = [
-  "Ketchup",
-  "Mayo",
-  "Leftover pizza",
-  "Beer",
-  "Oat milk",
-  "Mystery tupperware",
-  "Wilting spinach",
-  "Cheese",
-  "Hot sauce",
-  "Birthday cake",
-  "Baking soda",
-  "Eggs",
-].map((l, i) => makeCard(l, i));
-
-const FRIDGE_CATEGORIES: CategoryRow[] = [
-  "Door",
-  "Top shelf",
-  "Middle shelf",
-  "Bottom shelf",
-  "Freezer",
-  "Trash",
-].map((l, i) => makeCategory(l, i));
-
-const cardId = (label: string) =>
-  FRIDGE_CARDS.find((c) => c.label === label)!.id;
-const catId = (label: string) =>
-  FRIDGE_CATEGORIES.find((c) => c.label === label)!.id;
-
-const FRIDGE_PLACEMENTS: Record<string, string>[] = [
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Door", Eggs: "Top shelf" },
-  { Ketchup: "Middle shelf", Mayo: "Middle shelf", "Leftover pizza": "Top shelf", Beer: "Door", "Oat milk": "Top shelf", "Mystery tupperware": "Middle shelf", "Wilting spinach": "Bottom shelf", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Middle shelf", "Baking soda": "Top shelf", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Middle shelf", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Freezer", "Baking soda": "Door", Eggs: "Middle shelf" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Top shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Bottom shelf", Cheese: "Bottom shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Top shelf", Eggs: "Top shelf" },
-  { Ketchup: "Middle shelf", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Door", "Oat milk": "Middle shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Bottom shelf", "Hot sauce": "Middle shelf", "Birthday cake": "Middle shelf", "Baking soda": "Bottom shelf", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Door", "Oat milk": "Door", "Mystery tupperware": "Bottom shelf", "Wilting spinach": "Bottom shelf", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Door", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Middle shelf", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Middle shelf", "Baking soda": "Bottom shelf", Eggs: "Door" },
-  { Ketchup: "Middle shelf", Mayo: "Door", "Leftover pizza": "Top shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Bottom shelf", Cheese: "Bottom shelf", "Hot sauce": "Door", "Birthday cake": "Freezer", "Baking soda": "Door", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Top shelf", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Middle shelf", "Leftover pizza": "Bottom shelf", Beer: "Door", "Oat milk": "Door", "Mystery tupperware": "Middle shelf", "Wilting spinach": "Bottom shelf", Cheese: "Bottom shelf", "Hot sauce": "Middle shelf", "Birthday cake": "Middle shelf", "Baking soda": "Door", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Top shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Middle shelf", "Baking soda": "Top shelf", Eggs: "Top shelf" },
-  { Ketchup: "Middle shelf", Mayo: "Middle shelf", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Bottom shelf", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Door", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Door", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Bottom shelf", "Hot sauce": "Door", "Birthday cake": "Freezer", "Baking soda": "Top shelf", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Middle shelf", "Leftover pizza": "Top shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Bottom shelf", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Bottom shelf", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Middle shelf", "Baking soda": "Door", Eggs: "Top shelf" },
-  { Ketchup: "Middle shelf", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Door", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Bottom shelf", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Top shelf", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Middle shelf", "Leftover pizza": "Bottom shelf", Beer: "Bottom shelf", "Oat milk": "Top shelf", "Mystery tupperware": "Middle shelf", "Wilting spinach": "Trash", Cheese: "Bottom shelf", "Hot sauce": "Middle shelf", "Birthday cake": "Middle shelf", "Baking soda": "Door", Eggs: "Top shelf" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Top shelf", Eggs: "Top shelf" },
-  { Ketchup: "Middle shelf", Mayo: "Middle shelf", "Leftover pizza": "Top shelf", Beer: "Door", "Oat milk": "Top shelf", "Mystery tupperware": "Trash", "Wilting spinach": "Bottom shelf", Cheese: "Middle shelf", "Hot sauce": "Door", "Birthday cake": "Freezer", "Baking soda": "Door", Eggs: "Door" },
-  { Ketchup: "Door", Mayo: "Door", "Leftover pizza": "Middle shelf", Beer: "Bottom shelf", "Oat milk": "Door", "Mystery tupperware": "Trash", "Wilting spinach": "Trash", Cheese: "Bottom shelf", "Hot sauce": "Door", "Birthday cake": "Top shelf", "Baking soda": "Door", Eggs: "Top shelf" },
-];
-
-function placementToResponseData(
-  placement: Record<string, string>,
-): CardSortResponseData {
-  const groupsMap = new Map<string, { category_id: string; category_label: string; card_ids: string[] }>();
-  for (const cat of FRIDGE_CATEGORIES) {
-    groupsMap.set(cat.id, {
-      category_id: cat.id,
-      category_label: cat.label,
-      card_ids: [],
-    });
-  }
-  for (const [cardLabel, catLabel] of Object.entries(placement)) {
-    const cid = cardId(cardLabel);
-    const gid = catId(catLabel);
-    groupsMap.get(gid)!.card_ids.push(cid);
-  }
-  return {
-    sort_type: "closed",
-    groups: Array.from(groupsMap.values()),
-    unsorted_card_ids: [],
-  };
-}
-
-const FRIDGE_SEED_RESPONSES: ExampleResponseRow[] = FRIDGE_PLACEMENTS.map(
-  (p, i) => ({
-    id: `fridge-resp-${i}`,
-    session_id: `fridge-sess-${i}`,
-    data: placementToResponseData(p) as unknown as Record<string, unknown>,
-    created_at: ts(i),
-  }),
-);
-
-export const FRIDGE_STUDY: ExampleCardSort = {
-  id: "fridge",
-  type: "card_sort",
-  title: "Where does it go in the fridge?",
-  description: "Put each item in the fridge.",
-  config: { sort_type: "closed" },
-  cards: FRIDGE_CARDS,
-  categories: FRIDGE_CATEGORIES,
-  seedResponses: FRIDGE_SEED_RESPONSES,
-};
-
-// ---------- Survey: Gas station ----------
-
-const GAS_QUESTIONS: SurveyQuestion[] = [
-  {
-    id: "q1",
-    type: "single_choice",
-    label: "Have you ever eaten a gas station hot dog?",
-    options: ["Yes", "No"],
-  },
-  {
-    id: "q2",
-    type: "likert",
-    label: "Rate your go-to gas station on food quality.",
-  },
-  {
-    id: "q3",
-    type: "multiple_choice",
-    label: "Which of these have you eaten at a gas station?",
-    options: [
-      "Hot dog",
-      "Taquito",
-      "Donut",
-      "Beef jerky",
-      "Pizza slice",
-      "Just snacks",
-    ],
-  },
-  {
-    id: "q4",
-    type: "single_choice",
-    label: "What's the best gas station chain for food?",
-    options: ["Wawa", "Buc-ee's", "Sheetz", "Casey's", "7-Eleven", "They're all the same"],
-  },
-  {
-    id: "q5",
-    type: "open_text",
-    label: "Describe your ideal gas station snack in one sentence.",
-  },
-];
-
-export const GAS_STATION_CONFIG: SurveyConfig = {
-  questions: GAS_QUESTIONS,
-  layout: "single_page",
-};
-
-const GAS_ANSWER_SETS: Record<string, string | string[]>[] = [
-  { q1: "Yes", q2: "4", q3: ["Hot dog", "Taquito"], q4: "Wawa", q5: "Slim Jim and a Gatorade" },
-  { q1: "No",  q2: "2", q3: ["Just snacks"],         q4: "7-Eleven", q5: "Just water" },
-  { q1: "Yes", q2: "3", q3: ["Beef jerky", "Donut"], q4: "Buc-ee's", q5: "Coffee and a donut" },
-  { q1: "Yes", q2: "5", q3: ["Hot dog", "Pizza slice"], q4: "Sheetz", q5: "Hot pretzel, no question" },
-  { q1: "No",  q2: "3", q3: ["Just snacks", "Beef jerky"], q4: "Casey's", q5: "Sour Patch Kids" },
-  { q1: "Yes", q2: "4", q3: ["Taquito"], q4: "7-Eleven", q5: "Whatever's hot and rolling" },
-  { q1: "No",  q2: "1", q3: ["Just snacks"], q4: "They're all the same", q5: "I avoid them entirely" },
-  { q1: "Yes", q2: "4", q3: ["Hot dog", "Pizza slice", "Donut"], q4: "Wawa", q5: "Sandwich, fresh, with chips" },
-  { q1: "Yes", q2: "5", q3: ["Hot dog"], q4: "Buc-ee's", q5: "Brisket sandwich, ideally" },
-  { q1: "No",  q2: "2", q3: ["Donut"], q4: "Sheetz", q5: "Glazed donut and orange juice" },
-  { q1: "Yes", q2: "4", q3: ["Hot dog", "Taquito", "Donut"], q4: "Wawa", q5: "Hoagie" },
-  { q1: "Yes", q2: "5", q3: ["Beef jerky", "Hot dog"], q4: "Casey's", q5: "Casey's pizza is unbeatable" },
-  { q1: "No",  q2: "2", q3: ["Just snacks"], q4: "7-Eleven", q5: "A bag of chips" },
-  { q1: "Yes", q2: "3", q3: ["Taquito", "Beef jerky"], q4: "Buc-ee's", q5: "Beaver Nuggets" },
-  { q1: "Yes", q2: "4", q3: ["Hot dog"], q4: "Sheetz", q5: "MTO sandwich at 2am" },
-  { q1: "Yes", q2: "3", q3: ["Donut", "Taquito"], q4: "7-Eleven", q5: "Tornado and a Slurpee" },
-  { q1: "No",  q2: "2", q3: ["Just snacks"], q4: "Wawa", q5: "Trail mix" },
-  { q1: "Yes", q2: "4", q3: ["Hot dog", "Beef jerky"], q4: "Casey's", q5: "Pepperoni slice" },
-  { q1: "Yes", q2: "3", q3: ["Pizza slice"], q4: "Sheetz", q5: "Two slices and a slushie" },
-  { q1: "Yes", q2: "5", q3: ["Hot dog", "Donut"], q4: "Wawa", q5: "Sizzli for breakfast" },
-];
-
-const GAS_SEED_RESPONSES: ExampleResponseRow[] = GAS_ANSWER_SETS.map(
-  (answers, i) => ({
-    id: `gas-resp-${i}`,
-    session_id: `gas-sess-${i}`,
-    data: { answers } as Record<string, unknown>,
-    created_at: ts(i),
-  }),
-);
-
-export const GAS_STATION_STUDY: ExampleSurvey = {
-  id: "gasstation",
-  type: "survey",
-  title: "Gas station food. No judgment.",
-  description: "Five quick questions about gas station snacks.",
-  config: GAS_STATION_CONFIG,
-  seedResponses: GAS_SEED_RESPONSES,
-};
-
-// ---------- Tree test: Grocery store ----------
-
-const g = (slug: string) => `groc-${slug}`;
-
-const GROCERY_NODES: TreeNodeRow[] = [
-  // Top-level
-  { id: g("fresh"),      parent_id: null,           label: "Fresh",              position: 0 },
-  { id: g("pantry"),     parent_id: null,           label: "Pantry",             position: 1 },
-  { id: g("frozen"),     parent_id: null,           label: "Frozen",             position: 2 },
-  { id: g("beverages"),  parent_id: null,           label: "Beverages",          position: 3 },
-  { id: g("health"),     parent_id: null,           label: "Health & Beauty",    position: 4 },
-  // Fresh children
-  { id: g("produce"),    parent_id: g("fresh"),     label: "Produce",            position: 0 },
-  { id: g("meat"),       parent_id: g("fresh"),     label: "Meat & Seafood",     position: 1 },
-  { id: g("deli"),       parent_id: g("fresh"),     label: "Deli",               position: 2 },
-  { id: g("bakery"),     parent_id: g("fresh"),     label: "Bakery",             position: 3 },
-  { id: g("dairy"),      parent_id: g("fresh"),     label: "Dairy & Eggs",       position: 4 },
-  // Pantry children
-  { id: g("canned"),     parent_id: g("pantry"),    label: "Canned & Jarred",    position: 0 },
-  { id: g("pasta"),      parent_id: g("pantry"),    label: "Pasta & Grains",     position: 1 },
-  { id: g("condiments"), parent_id: g("pantry"),    label: "Condiments & Sauces",position: 2 },
-  { id: g("snacks"),     parent_id: g("pantry"),    label: "Snacks",             position: 3 },
-  { id: g("breakfast"),  parent_id: g("pantry"),    label: "Breakfast & Cereal", position: 4 },
-  // Frozen children
-  { id: g("frozmeals"), parent_id: g("frozen"),     label: "Frozen Meals",       position: 0 },
-  { id: g("frozveg"),   parent_id: g("frozen"),     label: "Frozen Vegetables",  position: 1 },
-  { id: g("icecream"),  parent_id: g("frozen"),     label: "Ice Cream & Desserts",position: 2 },
-  { id: g("frozbfast"), parent_id: g("frozen"),     label: "Frozen Breakfast",   position: 3 },
-  // Beverages children
-  { id: g("water"),      parent_id: g("beverages"), label: "Water & Sparkling",  position: 0 },
-  { id: g("juice"),      parent_id: g("beverages"), label: "Juice & Smoothies",  position: 1 },
-  { id: g("coffee"),     parent_id: g("beverages"), label: "Coffee & Tea",       position: 2 },
-  { id: g("alcohol"),    parent_id: g("beverages"), label: "Beer Wine & Spirits",position: 3 },
-  // Health & Beauty children
-  { id: g("vitamins"),   parent_id: g("health"),    label: "Vitamins",           position: 0 },
-  { id: g("personal"),   parent_id: g("health"),    label: "Personal Care",      position: 1 },
-];
-
-const GROCERY_TASKS: TreeTestTask[] = [
-  { id: "t1", text: "Find where you'd look for Greek yogurt",       correct_node_id: g("dairy") },
-  { id: "t2", text: "Find almond butter",                           correct_node_id: g("condiments") },
-  { id: "t3", text: "Find sparkling water",                         correct_node_id: g("water") },
-  { id: "t4", text: "Find a rotisserie chicken",                    correct_node_id: g("deli") },
-];
-
-const GROCERY_CONFIG: TreeTestConfig = { tasks: GROCERY_TASKS };
-
-function makeGroceryResponse(
-  i: number,
-  taskResults: Array<{
-    taskIdx: number;
-    selectedId: string;
-    pathIds: string[];
-    durationMs: number;
-  }>,
-): ExampleResponseRow {
-  const tasks: TaskResult[] = taskResults.map((tr) => {
-    const task = GROCERY_TASKS[tr.taskIdx];
-    return {
-      task_id: task.id,
-      task_text: task.text,
-      correct_node_id: task.correct_node_id,
-      selected_node_id: tr.selectedId,
-      selected_label: GROCERY_NODES.find((nd) => nd.id === tr.selectedId)?.label ?? "",
-      path: tr.pathIds.map((pid, j) => ({
-        node_id: pid,
-        label: GROCERY_NODES.find((nd) => nd.id === pid)?.label ?? "",
-        at_ms: 1000 * (j + 1),
-      })),
-      duration_ms: tr.durationMs,
-    };
-  });
-  return {
-    id: `groc-resp-${i}`,
-    session_id: `groc-sess-${i}`,
-    data: { tasks, duration_ms: taskResults.reduce((s, t) => s + t.durationMs, 0) } as unknown as Record<string, unknown>,
-    created_at: ts(i),
-  };
-}
-
-// 20 hand-crafted responses with realistic confusion
-// Task 1 (yogurt): correct=dairy, confused with produce, health/vitamins
-// Task 2 (almond butter): correct=condiments, confused with snacks, breakfast
-// Task 3 (sparkling water): correct=water, confused with juice
-// Task 4 (rotisserie chicken): correct=deli, confused with meat, frozmeals
-const GROCERY_SEED_RESPONSES: ExampleResponseRow[] = [
-  // 1: All correct, direct
-  makeGroceryResponse(0, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3200 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 4100 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2800 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3500 },
-  ]),
-  // 2: Yogurt wrong (produce), almond butter wrong (snacks)
-  makeGroceryResponse(1, [
-    { taskIdx: 0, selectedId: g("produce"),    pathIds: [g("fresh"), g("produce")],                        durationMs: 3800 },
-    { taskIdx: 1, selectedId: g("snacks"),     pathIds: [g("pantry"), g("snacks")],                        durationMs: 5200 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 3100 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3900 },
-  ]),
-  // 3: All correct, backtracking on almond butter
-  makeGroceryResponse(2, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3400 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("snacks"), g("pantry"), g("condiments")], durationMs: 7200 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2900 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3300 },
-  ]),
-  // 4: Yogurt wrong (health/vitamins), chicken wrong (meat)
-  makeGroceryResponse(3, [
-    { taskIdx: 0, selectedId: g("vitamins"),   pathIds: [g("health"), g("vitamins")],                      durationMs: 5500 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 4300 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 3000 },
-    { taskIdx: 3, selectedId: g("meat"),       pathIds: [g("fresh"), g("meat")],                           durationMs: 4100 },
-  ]),
-  // 5: All correct, direct
-  makeGroceryResponse(4, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 2900 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3800 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2600 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3200 },
-  ]),
-  // 6: Almond butter wrong (breakfast), sparkling water wrong (juice)
-  makeGroceryResponse(5, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3100 },
-    { taskIdx: 1, selectedId: g("breakfast"),  pathIds: [g("pantry"), g("breakfast")],                     durationMs: 5800 },
-    { taskIdx: 2, selectedId: g("juice"),      pathIds: [g("beverages"), g("juice")],                      durationMs: 4500 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3600 },
-  ]),
-  // 7: All correct, backtracking on yogurt
-  makeGroceryResponse(6, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("produce"), g("fresh"), g("dairy")],durationMs: 6100 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 4000 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2700 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3100 },
-  ]),
-  // 8: Yogurt wrong (produce), almond butter wrong (snacks), chicken wrong (frozmeals)
-  makeGroceryResponse(7, [
-    { taskIdx: 0, selectedId: g("produce"),    pathIds: [g("fresh"), g("produce")],                        durationMs: 3700 },
-    { taskIdx: 1, selectedId: g("snacks"),     pathIds: [g("pantry"), g("snacks")],                        durationMs: 4600 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 3200 },
-    { taskIdx: 3, selectedId: g("frozmeals"),  pathIds: [g("frozen"), g("frozmeals")],                     durationMs: 5100 },
-  ]),
-  // 9: All correct
-  makeGroceryResponse(8, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3000 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3900 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2500 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3400 },
-  ]),
-  // 10: Almond butter wrong (breakfast), chicken wrong (meat)
-  makeGroceryResponse(9, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3300 },
-    { taskIdx: 1, selectedId: g("breakfast"),  pathIds: [g("pantry"), g("breakfast")],                     durationMs: 5400 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2800 },
-    { taskIdx: 3, selectedId: g("meat"),       pathIds: [g("fresh"), g("meat")],                           durationMs: 4700 },
-  ]),
-  // 11: All correct, direct
-  makeGroceryResponse(10, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 2800 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3700 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2400 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3000 },
-  ]),
-  // 12: Yogurt wrong (produce), sparkling water wrong (juice)
-  makeGroceryResponse(11, [
-    { taskIdx: 0, selectedId: g("produce"),    pathIds: [g("fresh"), g("produce")],                        durationMs: 3600 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 4200 },
-    { taskIdx: 2, selectedId: g("juice"),      pathIds: [g("beverages"), g("juice")],                      durationMs: 4800 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3500 },
-  ]),
-  // 13: All correct, backtracking on chicken
-  makeGroceryResponse(12, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3100 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3800 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2600 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("meat"), g("fresh"), g("deli")],    durationMs: 6800 },
-  ]),
-  // 14: Almond butter wrong (snacks)
-  makeGroceryResponse(13, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3200 },
-    { taskIdx: 1, selectedId: g("snacks"),     pathIds: [g("pantry"), g("snacks")],                        durationMs: 4900 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2700 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3400 },
-  ]),
-  // 15: All correct
-  makeGroceryResponse(14, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 2700 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3600 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2300 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 2900 },
-  ]),
-  // 16: Yogurt wrong (health/personal care), chicken wrong (meat)
-  makeGroceryResponse(15, [
-    { taskIdx: 0, selectedId: g("personal"),   pathIds: [g("health"), g("personal")],                      durationMs: 6200 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 4100 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 3000 },
-    { taskIdx: 3, selectedId: g("meat"),       pathIds: [g("fresh"), g("meat")],                           durationMs: 4400 },
-  ]),
-  // 17: All correct, backtracking on almond butter
-  makeGroceryResponse(16, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3000 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("breakfast"), g("pantry"), g("condiments")], durationMs: 7500 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2500 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3200 },
-  ]),
-  // 18: Almond butter wrong (breakfast), chicken wrong (frozmeals)
-  makeGroceryResponse(17, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 3400 },
-    { taskIdx: 1, selectedId: g("breakfast"),  pathIds: [g("pantry"), g("breakfast")],                     durationMs: 5100 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2900 },
-    { taskIdx: 3, selectedId: g("frozmeals"),  pathIds: [g("frozen"), g("frozmeals")],                     durationMs: 5300 },
-  ]),
-  // 19: All correct, direct
-  makeGroceryResponse(18, [
-    { taskIdx: 0, selectedId: g("dairy"),      pathIds: [g("fresh"), g("dairy")],                          durationMs: 2600 },
-    { taskIdx: 1, selectedId: g("condiments"), pathIds: [g("pantry"), g("condiments")],                    durationMs: 3500 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 2200 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 2800 },
-  ]),
-  // 20: Yogurt wrong (produce), almond butter wrong (snacks)
-  makeGroceryResponse(19, [
-    { taskIdx: 0, selectedId: g("produce"),    pathIds: [g("fresh"), g("produce")],                        durationMs: 3900 },
-    { taskIdx: 1, selectedId: g("snacks"),     pathIds: [g("pantry"), g("snacks")],                        durationMs: 5000 },
-    { taskIdx: 2, selectedId: g("water"),      pathIds: [g("beverages"), g("water")],                      durationMs: 3100 },
-    { taskIdx: 3, selectedId: g("deli"),       pathIds: [g("fresh"), g("deli")],                           durationMs: 3600 },
-  ]),
-];
-
-export const GROCERY_STUDY: ExampleTreeTest = {
-  id: "grocery",
-  type: "tree_test",
-  title: "Help us stock the shelves.",
-  description: "Click through the menu below. When you find your answer, click it to select, then confirm.",
-  config: GROCERY_CONFIG,
-  nodes: GROCERY_NODES,
-  seedResponses: GROCERY_SEED_RESPONSES,
-};
-
-// ---------- First-click: Order it again ----------
-
-const ORDER_ZONE = { x: 17, y: 16, w: 26, h: 20 }; // full first "Try it again" card
-
-// Most clicks land on the first card under "Try it again" (leftmost grey rect).
-// A few stragglers on bottom-left Orders, the search field, and the account icon.
-const ORDER_CLICKS: Array<{ x: number; y: number; t: number }> = [
-  // First "Try it again" card (correct) — 11 tightly clustered
-  { x: 21.5, y: 27.8, t: 1500 },
-  { x: 23.4, y: 29.1, t: 1800 },
-  { x: 22.0, y: 31.4, t: 1700 },
-  { x: 24.6, y: 26.5, t: 2100 },
-  { x: 20.8, y: 30.2, t: 1400 },
-  { x: 25.1, y: 32.0, t: 2000 },
-  { x: 22.7, y: 28.5, t: 1900 },
-  { x: 23.9, y: 33.1, t: 2300 },
-  { x: 21.0, y: 26.0, t: 1600 },
-  { x: 26.0, y: 29.7, t: 2500 },
-  { x: 22.3, y: 34.2, t: 2200 },
-  // Bottom-left "Orders" nav (incorrect) — 4
-  { x: 6.5, y: 91.0, t: 4900 },
-  { x: 8.2, y: 92.4, t: 5300 },
-  { x: 7.1, y: 90.2, t: 4400 },
-  { x: 9.0, y: 91.8, t: 5800 },
-  // Search field (incorrect) — 3
-  { x: 48.0, y: 4.6, t: 6100 },
-  { x: 55.7, y: 5.2, t: 5500 },
-  { x: 42.3, y: 4.1, t: 6700 },
-  // Account icon top-right (incorrect) — 2
-  { x: 93.5, y: 4.8, t: 7200 },
-  { x: 94.8, y: 5.6, t: 6800 },
-];
-
-
-function inOrderZone(x: number, y: number) {
-  return (
-    x >= ORDER_ZONE.x &&
-    x <= ORDER_ZONE.x + ORDER_ZONE.w &&
-    y >= ORDER_ZONE.y &&
-    y <= ORDER_ZONE.y + ORDER_ZONE.h
-  );
-}
-
-const ORDER_SEED_RESPONSES: ExampleResponseRow[] = ORDER_CLICKS.map((c, i) => ({
-  id: `order-resp-${i}`,
-  session_id: `order-sess-${i}`,
-  data: {
-    task: "Where would you click to reorder your last meal?",
-    image_url: orderItAgainImage,
-    x_pct: c.x,
-    y_pct: c.y,
-    time_to_click_ms: c.t,
-    in_zone: inOrderZone(c.x, c.y),
-    clicked_at: ts(i),
-  } as Record<string, unknown>,
-  created_at: ts(i),
-}));
-
-export const ORDER_IT_AGAIN_STUDY: ExampleFirstClick = {
-  id: "orderitagain",
-  type: "first_click",
-  title: "Order it again.",
-  description:
-    "Take a quick look at the home screen and click where you'd go first.",
-  config: {
-    task: "Where would you click to reorder your last meal?",
-    image_url: orderItAgainImage,
-    correct_zone: ORDER_ZONE,
-  },
-  seedResponses: ORDER_SEED_RESPONSES,
-};
-
-// ---------- Exports ----------
-
-// ---------- Unified study: several blocks with branching ----------
-// Reuses the seeded data above so every block shows the real results screens.
-
-const WK = {
-  cook: "wk-cook",
-  fridge: "wk-fridge",
-  list: "wk-list",
-  aisle: "wk-aisle",
-  reorder: "wk-reorder",
-} as const;
-
-const WK_TASKS = GROCERY_TASKS.slice(0, 2);
-
-const WEEKNIGHT_BLOCKS: StudyBlock[] = [
-  {
-    id: WK.cook, study_id: "weeknight", position: 0, kind: "question",
-    settings: { layout: "one_per_page", questions: [{ id: "wk-q-cook", type: "single_choice", label: "How often do you cook dinner at home?", options: ["Most nights", "A few times a week", "Rarely"] }] } satisfies SurveyConfig,
-    // People who rarely cook skip straight to the ordering screen.
-    rules: [{ question_id: "wk-q-cook", equals: "Rarely", goto: WK.reorder }] satisfies BranchRule[],
-  },
-  { id: WK.fridge, study_id: "weeknight", position: 1, kind: "card_sort", settings: { sort_type: "closed" } satisfies CardSortConfig, rules: [] },
-  {
-    id: WK.list, study_id: "weeknight", position: 2, kind: "question",
-    settings: { layout: "one_per_page", questions: [{ id: "wk-q-list", type: "single_choice", label: "Do you shop with a grocery list?", options: ["Yes", "No"] }] } satisfies SurveyConfig,
-    // Only list-makers are asked to find things in the store.
-    rules: [{ question_id: "wk-q-list", equals: "No", goto: WK.reorder }] satisfies BranchRule[],
-  },
-  { id: WK.aisle, study_id: "weeknight", position: 3, kind: "tree_test", settings: { tasks: WK_TASKS } satisfies TreeTestConfig, rules: [] },
-  { id: WK.reorder, study_id: "weeknight", position: 4, kind: "first_click", settings: ORDER_IT_AGAIN_STUDY.config, rules: [] },
-];
-
-function weeknightSeed(): ExampleBlockResponseRow[] {
-  const rows: ExampleBlockResponseRow[] = [];
-  for (let i = 0; i < 16; i++) {
-    const session_id = `wk-sess-${i}`;
-    const answers = {
-      "wk-q-cook": i % 4 === 3 ? "Rarely" : i % 2 ? "A few times a week" : "Most nights",
-      "wk-q-list": i % 3 === 2 ? "No" : "Yes",
-    };
-    for (const blockId of blockPath(WEEKNIGHT_BLOCKS, answers)) {
-      let data: Record<string, unknown>;
-      if (blockId === WK.cook) data = { answers: { "wk-q-cook": answers["wk-q-cook"] } };
-      else if (blockId === WK.list) data = { answers: { "wk-q-list": answers["wk-q-list"] } };
-      else if (blockId === WK.fridge) data = FRIDGE_SEED_RESPONSES[i % FRIDGE_SEED_RESPONSES.length].data;
-      else if (blockId === WK.aisle) {
-        const d = GROCERY_SEED_RESPONSES[i % GROCERY_SEED_RESPONSES.length].data as { tasks: TaskResult[] };
-        const tasks = d.tasks.filter((t) => WK_TASKS.some((w) => w.id === t.task_id));
-        data = { tasks, duration_ms: tasks.reduce((s, t) => s + (t.duration_ms ?? 0), 0) };
-      } else data = ORDER_SEED_RESPONSES[i % ORDER_SEED_RESPONSES.length].data;
-      rows.push({ id: `${session_id}-${blockId}`, session_id, block_id: blockId, data, created_at: ts(i) });
-    }
-  }
-  return rows;
-}
-
-export const WEEKNIGHT_STUDY: ExampleUnified = {
+export const WEEKNIGHT_STUDY: ExampleStudyData = {
   id: "weeknight",
-  type: "unified",
   title: "Weeknight dinners.",
   description: "A few questions and tasks about cooking, shopping and ordering in. What you see depends on your answers.",
-  blocks: WEEKNIGHT_BLOCKS,
-  cards: { [WK.fridge]: FRIDGE_CARDS },
-  categories: { [WK.fridge]: FRIDGE_CATEGORIES },
-  nodes: { [WK.aisle]: GROCERY_NODES },
-  seedResponses: weeknightSeed(),
+  blocks: [
+    {"id": "wk-cook","study_id": "weeknight","position": 0,"kind": "question","settings": {"layout": "one_per_page","questions": [{"id": "wk-q-cook","type": "single_choice","label": "How often do you cook dinner at home?","options": ["Most nights","A few times a week","Rarely"]}]},"rules": [{"question_id": "wk-q-cook","equals": "Rarely","goto": "wk-reorder"}]},
+    {"id": "wk-fridge","study_id": "weeknight","position": 1,"kind": "card_sort","settings": {"sort_type": "closed"},"rules": []},
+    {"id": "wk-list","study_id": "weeknight","position": 2,"kind": "question","settings": {"layout": "one_per_page","questions": [{"id": "wk-q-list","type": "single_choice","label": "Do you shop with a grocery list?","options": ["Yes","No"]}]},"rules": [{"question_id": "wk-q-list","equals": "No","goto": "wk-reorder"}]},
+    {"id": "wk-aisle","study_id": "weeknight","position": 3,"kind": "tree_test","settings": {"tasks": [{"id": "t1","text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy"},{"id": "t2","text": "Find almond butter","correct_node_id": "groc-condiments"}]},"rules": []},
+    {"id": "wk-reorder","study_id": "weeknight","position": 4,"kind": "first_click","settings": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"correct_zone": {"x": 17,"y": 16,"w": 26,"h": 20}},"rules": []},
+  ],
+  cards: {
+    "wk-fridge": [
+      {"id": "fridge-ketchup","label": "Ketchup","description": null,"position": 0},
+      {"id": "fridge-mayo","label": "Mayo","description": null,"position": 1},
+      {"id": "fridge-leftover-pizza","label": "Leftover pizza","description": null,"position": 2},
+      {"id": "fridge-beer","label": "Beer","description": null,"position": 3},
+      {"id": "fridge-oat-milk","label": "Oat milk","description": null,"position": 4},
+      {"id": "fridge-mystery-tupperware","label": "Mystery tupperware","description": null,"position": 5},
+      {"id": "fridge-wilting-spinach","label": "Wilting spinach","description": null,"position": 6},
+      {"id": "fridge-cheese","label": "Cheese","description": null,"position": 7},
+      {"id": "fridge-hot-sauce","label": "Hot sauce","description": null,"position": 8},
+      {"id": "fridge-birthday-cake","label": "Birthday cake","description": null,"position": 9},
+      {"id": "fridge-baking-soda","label": "Baking soda","description": null,"position": 10},
+      {"id": "fridge-eggs","label": "Eggs","description": null,"position": 11},
+    ],
+  },
+  categories: {
+    "wk-fridge": [
+      {"id": "fridge-cat-door","label": "Door","position": 0},
+      {"id": "fridge-cat-top-shelf","label": "Top shelf","position": 1},
+      {"id": "fridge-cat-middle-shelf","label": "Middle shelf","position": 2},
+      {"id": "fridge-cat-bottom-shelf","label": "Bottom shelf","position": 3},
+      {"id": "fridge-cat-freezer","label": "Freezer","position": 4},
+      {"id": "fridge-cat-trash","label": "Trash","position": 5},
+    ],
+  },
+  nodes: {
+    "wk-aisle": [
+      {"id": "groc-fresh","parent_id": null,"label": "Fresh","position": 0},
+      {"id": "groc-pantry","parent_id": null,"label": "Pantry","position": 1},
+      {"id": "groc-frozen","parent_id": null,"label": "Frozen","position": 2},
+      {"id": "groc-beverages","parent_id": null,"label": "Beverages","position": 3},
+      {"id": "groc-health","parent_id": null,"label": "Health & Beauty","position": 4},
+      {"id": "groc-produce","parent_id": "groc-fresh","label": "Produce","position": 0},
+      {"id": "groc-meat","parent_id": "groc-fresh","label": "Meat & Seafood","position": 1},
+      {"id": "groc-deli","parent_id": "groc-fresh","label": "Deli","position": 2},
+      {"id": "groc-bakery","parent_id": "groc-fresh","label": "Bakery","position": 3},
+      {"id": "groc-dairy","parent_id": "groc-fresh","label": "Dairy & Eggs","position": 4},
+      {"id": "groc-canned","parent_id": "groc-pantry","label": "Canned & Jarred","position": 0},
+      {"id": "groc-pasta","parent_id": "groc-pantry","label": "Pasta & Grains","position": 1},
+      {"id": "groc-condiments","parent_id": "groc-pantry","label": "Condiments & Sauces","position": 2},
+      {"id": "groc-snacks","parent_id": "groc-pantry","label": "Snacks","position": 3},
+      {"id": "groc-breakfast","parent_id": "groc-pantry","label": "Breakfast & Cereal","position": 4},
+      {"id": "groc-frozmeals","parent_id": "groc-frozen","label": "Frozen Meals","position": 0},
+      {"id": "groc-frozveg","parent_id": "groc-frozen","label": "Frozen Vegetables","position": 1},
+      {"id": "groc-icecream","parent_id": "groc-frozen","label": "Ice Cream & Desserts","position": 2},
+      {"id": "groc-frozbfast","parent_id": "groc-frozen","label": "Frozen Breakfast","position": 3},
+      {"id": "groc-water","parent_id": "groc-beverages","label": "Water & Sparkling","position": 0},
+      {"id": "groc-juice","parent_id": "groc-beverages","label": "Juice & Smoothies","position": 1},
+      {"id": "groc-coffee","parent_id": "groc-beverages","label": "Coffee & Tea","position": 2},
+      {"id": "groc-alcohol","parent_id": "groc-beverages","label": "Beer Wine & Spirits","position": 3},
+      {"id": "groc-vitamins","parent_id": "groc-health","label": "Vitamins","position": 0},
+      {"id": "groc-personal","parent_id": "groc-health","label": "Personal Care","position": 1},
+    ],
+  },
+  seedResponses: [
+    {"id": "wk-sess-0-wk-cook","session_id": "wk-sess-0","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:00:00.000Z"},
+    {"id": "wk-sess-0-wk-fridge","session_id": "wk-sess-0","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-oat-milk","fridge-hot-sauce","fridge-baking-soda"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-birthday-cake","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-leftover-pizza","fridge-cheese"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:00:00.000Z"},
+    {"id": "wk-sess-0-wk-list","session_id": "wk-sess-0","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:00:00.000Z"},
+    {"id": "wk-sess-0-wk-aisle","session_id": "wk-sess-0","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 3200},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-condiments","selected_label": "Condiments & Sauces","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-condiments","label": "Condiments & Sauces","at_ms": 2000}],"duration_ms": 4100}],"duration_ms": 7300},"created_at": "2026-04-01T12:00:00.000Z"},
+    {"id": "wk-sess-0-wk-reorder","session_id": "wk-sess-0","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 21.5,"y_pct": 27.8,"time_to_click_ms": 1500,"in_zone": true,"clicked_at": "2026-04-01T12:00:00.000Z"},"created_at": "2026-04-01T12:00:00.000Z"},
+    {"id": "wk-sess-1-wk-cook","session_id": "wk-sess-1","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "A few times a week"}},"created_at": "2026-04-01T12:01:00.000Z"},
+    {"id": "wk-sess-1-wk-fridge","session_id": "wk-sess-1","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-beer","fridge-hot-sauce","fridge-eggs"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-leftover-pizza","fridge-oat-milk","fridge-baking-soda"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-ketchup","fridge-mayo","fridge-mystery-tupperware","fridge-cheese","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-wilting-spinach"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": []}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:01:00.000Z"},
+    {"id": "wk-sess-1-wk-list","session_id": "wk-sess-1","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:01:00.000Z"},
+    {"id": "wk-sess-1-wk-aisle","session_id": "wk-sess-1","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-produce","selected_label": "Produce","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-produce","label": "Produce","at_ms": 2000}],"duration_ms": 3800},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-snacks","selected_label": "Snacks","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-snacks","label": "Snacks","at_ms": 2000}],"duration_ms": 5200}],"duration_ms": 9000},"created_at": "2026-04-01T12:01:00.000Z"},
+    {"id": "wk-sess-1-wk-reorder","session_id": "wk-sess-1","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 23.4,"y_pct": 29.1,"time_to_click_ms": 1800,"in_zone": true,"clicked_at": "2026-04-01T12:01:00.000Z"},"created_at": "2026-04-01T12:01:00.000Z"},
+    {"id": "wk-sess-2-wk-cook","session_id": "wk-sess-2","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:02:00.000Z"},
+    {"id": "wk-sess-2-wk-fridge","session_id": "wk-sess-2","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-oat-milk","fridge-hot-sauce","fridge-baking-soda"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": []},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-mayo","fridge-leftover-pizza","fridge-cheese","fridge-eggs"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": ["fridge-birthday-cake"]},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:02:00.000Z"},
+    {"id": "wk-sess-2-wk-list","session_id": "wk-sess-2","block_id": "wk-list","data": {"answers": {"wk-q-list": "No"}},"created_at": "2026-04-01T12:02:00.000Z"},
+    {"id": "wk-sess-2-wk-reorder","session_id": "wk-sess-2","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 22,"y_pct": 31.4,"time_to_click_ms": 1700,"in_zone": true,"clicked_at": "2026-04-01T12:02:00.000Z"},"created_at": "2026-04-01T12:02:00.000Z"},
+    {"id": "wk-sess-3-wk-cook","session_id": "wk-sess-3","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Rarely"}},"created_at": "2026-04-01T12:03:00.000Z"},
+    {"id": "wk-sess-3-wk-reorder","session_id": "wk-sess-3","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 24.6,"y_pct": 26.5,"time_to_click_ms": 2100,"in_zone": true,"clicked_at": "2026-04-01T12:03:00.000Z"},"created_at": "2026-04-01T12:03:00.000Z"},
+    {"id": "wk-sess-4-wk-cook","session_id": "wk-sess-4","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:04:00.000Z"},
+    {"id": "wk-sess-4-wk-fridge","session_id": "wk-sess-4","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-mayo","fridge-beer","fridge-eggs"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": []},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-ketchup","fridge-leftover-pizza","fridge-oat-milk","fridge-hot-sauce","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-cheese","fridge-baking-soda"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:04:00.000Z"},
+    {"id": "wk-sess-4-wk-list","session_id": "wk-sess-4","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:04:00.000Z"},
+    {"id": "wk-sess-4-wk-aisle","session_id": "wk-sess-4","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 2900},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-condiments","selected_label": "Condiments & Sauces","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-condiments","label": "Condiments & Sauces","at_ms": 2000}],"duration_ms": 3800}],"duration_ms": 6700},"created_at": "2026-04-01T12:04:00.000Z"},
+    {"id": "wk-sess-4-wk-reorder","session_id": "wk-sess-4","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 20.8,"y_pct": 30.2,"time_to_click_ms": 1400,"in_zone": true,"clicked_at": "2026-04-01T12:04:00.000Z"},"created_at": "2026-04-01T12:04:00.000Z"},
+    {"id": "wk-sess-5-wk-cook","session_id": "wk-sess-5","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "A few times a week"}},"created_at": "2026-04-01T12:05:00.000Z"},
+    {"id": "wk-sess-5-wk-fridge","session_id": "wk-sess-5","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-beer","fridge-oat-milk","fridge-hot-sauce","fridge-baking-soda"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-birthday-cake","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-leftover-pizza","fridge-cheese"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": []}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:05:00.000Z"},
+    {"id": "wk-sess-5-wk-list","session_id": "wk-sess-5","block_id": "wk-list","data": {"answers": {"wk-q-list": "No"}},"created_at": "2026-04-01T12:05:00.000Z"},
+    {"id": "wk-sess-5-wk-reorder","session_id": "wk-sess-5","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 25.1,"y_pct": 32,"time_to_click_ms": 2000,"in_zone": true,"clicked_at": "2026-04-01T12:05:00.000Z"},"created_at": "2026-04-01T12:05:00.000Z"},
+    {"id": "wk-sess-6-wk-cook","session_id": "wk-sess-6","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:06:00.000Z"},
+    {"id": "wk-sess-6-wk-fridge","session_id": "wk-sess-6","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-hot-sauce","fridge-eggs"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-oat-milk"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-mayo","fridge-leftover-pizza","fridge-cheese","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer","fridge-baking-soda"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:06:00.000Z"},
+    {"id": "wk-sess-6-wk-list","session_id": "wk-sess-6","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:06:00.000Z"},
+    {"id": "wk-sess-6-wk-aisle","session_id": "wk-sess-6","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-produce","label": "Produce","at_ms": 2000},{"node_id": "groc-fresh","label": "Fresh","at_ms": 3000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 4000}],"duration_ms": 6100},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-condiments","selected_label": "Condiments & Sauces","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-condiments","label": "Condiments & Sauces","at_ms": 2000}],"duration_ms": 4000}],"duration_ms": 10100},"created_at": "2026-04-01T12:06:00.000Z"},
+    {"id": "wk-sess-6-wk-reorder","session_id": "wk-sess-6","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 22.7,"y_pct": 28.5,"time_to_click_ms": 1900,"in_zone": true,"clicked_at": "2026-04-01T12:06:00.000Z"},"created_at": "2026-04-01T12:06:00.000Z"},
+    {"id": "wk-sess-7-wk-cook","session_id": "wk-sess-7","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Rarely"}},"created_at": "2026-04-01T12:07:00.000Z"},
+    {"id": "wk-sess-7-wk-reorder","session_id": "wk-sess-7","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 23.9,"y_pct": 33.1,"time_to_click_ms": 2300,"in_zone": true,"clicked_at": "2026-04-01T12:07:00.000Z"},"created_at": "2026-04-01T12:07:00.000Z"},
+    {"id": "wk-sess-8-wk-cook","session_id": "wk-sess-8","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:08:00.000Z"},
+    {"id": "wk-sess-8-wk-fridge","session_id": "wk-sess-8","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-hot-sauce"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-oat-milk","fridge-birthday-cake","fridge-baking-soda","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-leftover-pizza","fridge-cheese"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:08:00.000Z"},
+    {"id": "wk-sess-8-wk-list","session_id": "wk-sess-8","block_id": "wk-list","data": {"answers": {"wk-q-list": "No"}},"created_at": "2026-04-01T12:08:00.000Z"},
+    {"id": "wk-sess-8-wk-reorder","session_id": "wk-sess-8","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 21,"y_pct": 26,"time_to_click_ms": 1600,"in_zone": true,"clicked_at": "2026-04-01T12:08:00.000Z"},"created_at": "2026-04-01T12:08:00.000Z"},
+    {"id": "wk-sess-9-wk-cook","session_id": "wk-sess-9","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "A few times a week"}},"created_at": "2026-04-01T12:09:00.000Z"},
+    {"id": "wk-sess-9-wk-fridge","session_id": "wk-sess-9","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-beer","fridge-oat-milk","fridge-baking-soda","fridge-eggs"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": []},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-mayo","fridge-mystery-tupperware","fridge-hot-sauce","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-leftover-pizza","fridge-wilting-spinach","fridge-cheese"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": []}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:09:00.000Z"},
+    {"id": "wk-sess-9-wk-list","session_id": "wk-sess-9","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:09:00.000Z"},
+    {"id": "wk-sess-9-wk-aisle","session_id": "wk-sess-9","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 3300},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-breakfast","selected_label": "Breakfast & Cereal","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-breakfast","label": "Breakfast & Cereal","at_ms": 2000}],"duration_ms": 5400}],"duration_ms": 8700},"created_at": "2026-04-01T12:09:00.000Z"},
+    {"id": "wk-sess-9-wk-reorder","session_id": "wk-sess-9","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 26,"y_pct": 29.7,"time_to_click_ms": 2500,"in_zone": true,"clicked_at": "2026-04-01T12:09:00.000Z"},"created_at": "2026-04-01T12:09:00.000Z"},
+    {"id": "wk-sess-10-wk-cook","session_id": "wk-sess-10","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:10:00.000Z"},
+    {"id": "wk-sess-10-wk-fridge","session_id": "wk-sess-10","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-hot-sauce"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-leftover-pizza","fridge-oat-milk","fridge-baking-soda","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-cheese","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:10:00.000Z"},
+    {"id": "wk-sess-10-wk-list","session_id": "wk-sess-10","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:10:00.000Z"},
+    {"id": "wk-sess-10-wk-aisle","session_id": "wk-sess-10","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 2800},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-condiments","selected_label": "Condiments & Sauces","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-condiments","label": "Condiments & Sauces","at_ms": 2000}],"duration_ms": 3700}],"duration_ms": 6500},"created_at": "2026-04-01T12:10:00.000Z"},
+    {"id": "wk-sess-10-wk-reorder","session_id": "wk-sess-10","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 22.3,"y_pct": 34.2,"time_to_click_ms": 2200,"in_zone": true,"clicked_at": "2026-04-01T12:10:00.000Z"},"created_at": "2026-04-01T12:10:00.000Z"},
+    {"id": "wk-sess-11-wk-cook","session_id": "wk-sess-11","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Rarely"}},"created_at": "2026-04-01T12:11:00.000Z"},
+    {"id": "wk-sess-11-wk-reorder","session_id": "wk-sess-11","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 6.5,"y_pct": 91,"time_to_click_ms": 4900,"in_zone": false,"clicked_at": "2026-04-01T12:11:00.000Z"},"created_at": "2026-04-01T12:11:00.000Z"},
+    {"id": "wk-sess-12-wk-cook","session_id": "wk-sess-12","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:12:00.000Z"},
+    {"id": "wk-sess-12-wk-fridge","session_id": "wk-sess-12","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-beer","fridge-hot-sauce"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-oat-milk","fridge-baking-soda","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-leftover-pizza"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-cheese"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": ["fridge-birthday-cake"]},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:12:00.000Z"},
+    {"id": "wk-sess-12-wk-list","session_id": "wk-sess-12","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:12:00.000Z"},
+    {"id": "wk-sess-12-wk-aisle","session_id": "wk-sess-12","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 3100},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-condiments","selected_label": "Condiments & Sauces","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-condiments","label": "Condiments & Sauces","at_ms": 2000}],"duration_ms": 3800}],"duration_ms": 6900},"created_at": "2026-04-01T12:12:00.000Z"},
+    {"id": "wk-sess-12-wk-reorder","session_id": "wk-sess-12","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 8.2,"y_pct": 92.4,"time_to_click_ms": 5300,"in_zone": false,"clicked_at": "2026-04-01T12:12:00.000Z"},"created_at": "2026-04-01T12:12:00.000Z"},
+    {"id": "wk-sess-13-wk-cook","session_id": "wk-sess-13","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "A few times a week"}},"created_at": "2026-04-01T12:13:00.000Z"},
+    {"id": "wk-sess-13-wk-fridge","session_id": "wk-sess-13","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-oat-milk","fridge-hot-sauce"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-leftover-pizza","fridge-birthday-cake","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-mayo","fridge-cheese"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer","fridge-mystery-tupperware","fridge-baking-soda"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:13:00.000Z"},
+    {"id": "wk-sess-13-wk-list","session_id": "wk-sess-13","block_id": "wk-list","data": {"answers": {"wk-q-list": "Yes"}},"created_at": "2026-04-01T12:13:00.000Z"},
+    {"id": "wk-sess-13-wk-aisle","session_id": "wk-sess-13","block_id": "wk-aisle","data": {"tasks": [{"task_id": "t1","task_text": "Find where you'd look for Greek yogurt","correct_node_id": "groc-dairy","selected_node_id": "groc-dairy","selected_label": "Dairy & Eggs","path": [{"node_id": "groc-fresh","label": "Fresh","at_ms": 1000},{"node_id": "groc-dairy","label": "Dairy & Eggs","at_ms": 2000}],"duration_ms": 3200},{"task_id": "t2","task_text": "Find almond butter","correct_node_id": "groc-condiments","selected_node_id": "groc-snacks","selected_label": "Snacks","path": [{"node_id": "groc-pantry","label": "Pantry","at_ms": 1000},{"node_id": "groc-snacks","label": "Snacks","at_ms": 2000}],"duration_ms": 4900}],"duration_ms": 8100},"created_at": "2026-04-01T12:13:00.000Z"},
+    {"id": "wk-sess-13-wk-reorder","session_id": "wk-sess-13","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 7.1,"y_pct": 90.2,"time_to_click_ms": 4400,"in_zone": false,"clicked_at": "2026-04-01T12:13:00.000Z"},"created_at": "2026-04-01T12:13:00.000Z"},
+    {"id": "wk-sess-14-wk-cook","session_id": "wk-sess-14","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Most nights"}},"created_at": "2026-04-01T12:14:00.000Z"},
+    {"id": "wk-sess-14-wk-fridge","session_id": "wk-sess-14","block_id": "wk-fridge","data": {"sort_type": "closed","groups": [{"category_id": "fridge-cat-door","category_label": "Door","card_ids": ["fridge-ketchup","fridge-mayo","fridge-hot-sauce","fridge-baking-soda"]},{"category_id": "fridge-cat-top-shelf","category_label": "Top shelf","card_ids": ["fridge-oat-milk","fridge-eggs"]},{"category_id": "fridge-cat-middle-shelf","category_label": "Middle shelf","card_ids": ["fridge-leftover-pizza","fridge-cheese","fridge-birthday-cake"]},{"category_id": "fridge-cat-bottom-shelf","category_label": "Bottom shelf","card_ids": ["fridge-beer"]},{"category_id": "fridge-cat-freezer","category_label": "Freezer","card_ids": []},{"category_id": "fridge-cat-trash","category_label": "Trash","card_ids": ["fridge-mystery-tupperware","fridge-wilting-spinach"]}],"unsorted_card_ids": []},"created_at": "2026-04-01T12:14:00.000Z"},
+    {"id": "wk-sess-14-wk-list","session_id": "wk-sess-14","block_id": "wk-list","data": {"answers": {"wk-q-list": "No"}},"created_at": "2026-04-01T12:14:00.000Z"},
+    {"id": "wk-sess-14-wk-reorder","session_id": "wk-sess-14","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 9,"y_pct": 91.8,"time_to_click_ms": 5800,"in_zone": false,"clicked_at": "2026-04-01T12:14:00.000Z"},"created_at": "2026-04-01T12:14:00.000Z"},
+    {"id": "wk-sess-15-wk-cook","session_id": "wk-sess-15","block_id": "wk-cook","data": {"answers": {"wk-q-cook": "Rarely"}},"created_at": "2026-04-01T12:15:00.000Z"},
+    {"id": "wk-sess-15-wk-reorder","session_id": "wk-sess-15","block_id": "wk-reorder","data": {"task": "Where would you click to reorder your last meal?","image_url": dinnerScreen,"x_pct": 48,"y_pct": 4.6,"time_to_click_ms": 6100,"in_zone": false,"clicked_at": "2026-04-01T12:15:00.000Z"},"created_at": "2026-04-01T12:15:00.000Z"},
+  ],
 };
-
-export const EXAMPLE_STUDIES: ExampleStudy[] = [
-  WEEKNIGHT_STUDY,
-  FRIDGE_STUDY,
-  GAS_STATION_STUDY,
-  GROCERY_STUDY,
-  ORDER_IT_AGAIN_STUDY,
-];
-
-export function getExampleStudy(id: string): ExampleStudy | null {
-  if (id === "weeknight") return WEEKNIGHT_STUDY;
-  if (id === "fridge") return FRIDGE_STUDY;
-  if (id === "gasstation") return GAS_STATION_STUDY;
-  if (id === "grocery") return GROCERY_STUDY;
-  if (id === "orderitagain") return ORDER_IT_AGAIN_STUDY;
-  return null;
-}
-
-export function makeUserFirstClickResponse(data: {
-  x_pct: number;
-  y_pct: number;
-  time_to_click_ms: number;
-  in_zone: boolean;
-}): ExampleResponseRow {
-  return {
-    id: "user-first-click",
-    session_id: "user",
-    data: data as unknown as Record<string, unknown>,
-    created_at: new Date().toISOString(),
-  };
-}
-
-export function makeUserCardSortResponse(
-  data: CardSortResponseData,
-): ExampleResponseRow {
-  return {
-    id: "user-card-sort",
-    session_id: "user",
-    data: data as unknown as Record<string, unknown>,
-    created_at: new Date().toISOString(),
-  };
-}
-
-export function makeUserSurveyResponse(
-  answers: Record<string, string | string[]>,
-): ExampleResponseRow {
-  return {
-    id: "user-survey",
-    session_id: "user",
-    data: { answers } as Record<string, unknown>,
-    created_at: new Date().toISOString(),
-  };
-}
-
-export function makeUserTreeTestResponse(
-  data: { tasks: TaskResult[]; duration_ms: number },
-): ExampleResponseRow {
-  return {
-    id: "user-tree-test",
-    session_id: "user",
-    data: data as unknown as Record<string, unknown>,
-    created_at: new Date().toISOString(),
-  };
-}
-

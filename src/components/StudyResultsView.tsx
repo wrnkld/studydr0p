@@ -3,12 +3,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import {
   CardRow,
-  CardSortConfig,
   CardSortResponseData,
-  CategoryRow,
   FirstClickConfig,
-  StudyStatus,
-  StudyType,
   SurveyConfig,
   SurveyQuestion,
   TreeTestConfig,
@@ -26,13 +22,6 @@ interface StudyData {
   slug: string | null;
 }
 
-interface SessionRow {
-  id: string;
-  started_at: string;
-  completed_at: string | null;
-  metadata: { duration_ms?: number } | null;
-}
-
 interface ResponseRow {
   id: string;
   session_id: string;
@@ -43,8 +32,6 @@ interface ResponseRow {
 
 interface Props {
   studyId: string;
-  /** When true, show the export button + stats header. Defaults to true. */
-  showHeader?: boolean;
   /** Hint that a response was just submitted — suppress empty state briefly. */
   pendingResponse?: boolean;
   /** Called once responses have loaded after a pending submission. */

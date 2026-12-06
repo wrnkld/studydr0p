@@ -61,7 +61,7 @@ export default function StudyBuilder() {
   const [blockToDelete, setBlockToDelete] = useState<StudyBlock | null>(null);
   const [pendingResponse, setPendingResponse] = useState(false);
   const registry = useRef(new Map<string, () => Promise<boolean>>()).current;
-  const { exportCsv, setMeta } = useStudyToolbar();
+  const { exportCsv } = useStudyToolbar();
 
   // ---- Autosave: edits mark the study or a block dirty; a short pause saves them. ----
   const dirtyStudy = useRef(false);
@@ -189,12 +189,6 @@ export default function StudyBuilder() {
   }, [id, navigate, user, authLoading, loadBlocks]);
 
   const shareUrl = useMemo(() => (study?.slug ? `${window.location.origin}/s/${study.slug}` : null), [study?.slug]);
-
-  useEffect(() => {
-    if (!study) return;
-    setMeta({ title: title.trim() || "Untitled", status: "live", shareUrl });
-    return () => setMeta(null);
-  }, [study, title, shareUrl, setMeta]);
 
   const renumber = async (list: StudyBlock[]) => {
     await Promise.all(

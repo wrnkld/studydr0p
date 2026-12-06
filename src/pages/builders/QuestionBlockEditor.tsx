@@ -1,13 +1,11 @@
 import { useState } from "react";
-import { DndContext } from "@dnd-kit/core";
-import { SortableContext } from "@dnd-kit/sortable";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { SurveyConfig, SurveyQuestion, isChoiceQuestion } from "@/lib/types";
 import { useRegisterBlockSave } from "@/components/study/BlockSaveContext";
 import { END_OF_STUDY, type BranchRule } from "@/lib/branching";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { SortableQuestionRow } from "./SurveyBuilder";
+import { QuestionFields } from "./QuestionFields";
 import { Button } from "@/components/ui/button";
 import { GitBranch, Plus } from "lucide-react";
 
@@ -20,7 +18,7 @@ interface Props {
 
 const NEXT = "__next";
 
-/** One question per block, edited with the same fields as the survey builder, plus where each answer leads. */
+/** One question per block, edited with the shared question fields, plus where each answer leads. */
 export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: Props) {
   const [question, setQuestion] = useState<SurveyQuestion>(
     () =>
@@ -67,18 +65,7 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
 
   return (
     <div className="space-y-6">
-      <DndContext>
-        <SortableContext items={[question.id]}>
-          <ul>
-            <SortableQuestionRow
-              question={question}
-              index={0}
-              hideIndex
-              updateQuestion={(_, patch) => setQuestion((q) => ({ ...q, ...patch }))}
-            />
-          </ul>
-        </SortableContext>
-      </DndContext>
+      <QuestionFields question={question} updateQuestion={(_, patch) => setQuestion(q => ({ ...q, ...patch }))} />
 
       {options.length > 0 && (
         <div className="space-y-3">

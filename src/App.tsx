@@ -43,14 +43,12 @@ const App = () => (
                 <Routes>
                   <Route path="/" element={<AppEntry />} />
                   <Route path="/home" element={<Navigate to="/studies" replace />} />
-                  <Route path="/examples/:id" element={<ExampleStudy />} />
+                  <Route path="/examples/weeknight" element={<ExampleStudy />} />
                   <Route path="/s/:slug" element={<ParticipantStudy />} />
                   <Route path="/reset-password" element={<ResetPassword />} />
                   <Route path="/unsubscribe" element={<Unsubscribe />} />
                   <Route path="/privacy" element={<Legal type="privacy" />} />
                   <Route path="/terms" element={<Legal type="terms" />} />
-                  <Route path="/checkout" element={<Navigate to="/studies" replace />} />
-                  <Route path="/account" element={<Navigate to="/studies" replace />} />
 
                   <Route path="/studies" element={<Studies />} />
                   <Route

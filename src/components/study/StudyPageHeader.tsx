@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -19,18 +19,9 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
-import { StudyType } from "@/lib/types";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
-
-const TYPE_LABEL: Record<StudyType, string> = {
-  card_sort: "Card sort",
-  survey: "Survey",
-  first_click: "First click",
-  tree_test: "Tree test",
-  
-};
 
 export interface StudyPageTab<T extends string = string> {
   value: T;
@@ -46,7 +37,6 @@ export interface StudyPageTab<T extends string = string> {
  * beneath, so that Preview tab and /s/:slug stay byte-identical.
  */
 export function StudyPageHeader<T extends string>({
-  type,
   backTo = "/studies",
   backLabel = "Studies",
   tabs,
@@ -56,9 +46,9 @@ export function StudyPageHeader<T extends string>({
   onExport,
   onDelete,
   onBeforeShare,
+  actions,
   className,
 }: {
-  type?: StudyType;
   backTo?: string;
   backLabel?: string;
   tabs: StudyPageTab<T>[];
@@ -68,6 +58,7 @@ export function StudyPageHeader<T extends string>({
   onExport?: (() => void) | null;
   onDelete?: (() => void) | null;
   onBeforeShare?: () => Promise<void>;
+  actions?: ReactNode;
   className?: string;
 }) {
   const [copied, setCopied] = useState(false);
@@ -126,6 +117,7 @@ export function StudyPageHeader<T extends string>({
 
         {/* Actions — right */}
         <div className="flex shrink-0 items-center gap-1 py-2">
+          {actions}
           {shareUrl && (
             <Button disabled={preparingShare} onClick={async () => {
               setPreparingShare(true);

@@ -1,13 +1,12 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { ChevronDown, LogIn, Plus, LogOut, Trash2, UserRound } from "lucide-react";
-import { toast } from "sonner";
+import { ChevronDown, LogIn, Plus, LogOut, UserRound } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import AuthDialog from "@/components/AuthDialog";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
-import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
+import { AccountDialog } from "@/components/AccountDialog";
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const { user, signOut } = useAuth();
@@ -16,11 +15,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const [authOpen, setAuthOpen] = useState(false);
   const [authDestination, setAuthDestination] = useState("/studies");
   const [personName, setPersonName] = useState("Your account");
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [deleting, setDeleting] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   useEffect(() => {
-    setDeleteOpen(false);
+    setAccountOpen(false);
     if (!user) return;
     let cancelled = false;
     setPersonName(user.user_metadata?.full_name || user.user_metadata?.first_name || "Your account");
@@ -56,38 +54,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
               <DropdownMenuItem asChild><Link to="/terms">Terms</Link></DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => { void signOut().then(() => navigate("/studies")); }}><LogOut />Sign out</DropdownMenuItem>
-              <DropdownMenuItem onSelect={() => setDeleteOpen(true)} className="text-destructive"><Trash2 />Delete account</DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => setAccountOpen(true)}><UserRound />Account</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu> : <Button variant="ghost" className="h-10 px-2" onClick={() => requestAuth("/studies")}><LogIn />Sign in</Button>}
         </div>
       </header>
       {children}
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={() => navigate(authDestination)} />
-      <AlertDialog open={deleteOpen} onOpenChange={open => { if (!deleting) setDeleteOpen(open); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete your account?</AlertDialogTitle>
-            <AlertDialogDescription>This will permanently delete your account, all of your studies, and every response. You cannot undo this.</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
-            <AlertDialogAction disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={async event => {
-                event.preventDefault();
-                setDeleting(true);
-                try {
-                  const { error } = await supabase.functions.invoke("delete-account", { body: {} });
-                  if (error) throw error;
-                  await signOut();
-                  setDeleteOpen(false);
-                  toast.success("Your account has been deleted");
-                  navigate("/studies");
-                } catch { toast.error("Could not delete account. Try again."); }
-                finally { setDeleting(false); }
-              }}>{deleting ? "Deleting…" : "Delete account"}</AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <AccountDialog open={accountOpen} onOpenChange={setAccountOpen} name={personName} />
     </div>
   );
 }

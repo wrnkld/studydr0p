@@ -15,8 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { generateSlug } from "@/lib/slug";
-import { StudyStatus, TreeTestConfig, TreeTestTask } from "@/lib/types";
+import { TreeTestConfig, TreeTestTask } from "@/lib/types";
 import {
   ChevronDown,
   ChevronRight,

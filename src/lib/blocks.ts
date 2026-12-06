@@ -16,11 +16,9 @@ export interface StudyBlock {
   kind: BlockKind;
   /** question → SurveyConfig with one question; other kinds → that method's config. */
   settings: unknown;
-  /** Reserved for future conditional branching. Nothing reads it yet. */
+  /** Conditional rules evaluated by branching.ts. */
   rules?: unknown;
 }
-
-export const BLOCK_KINDS: BlockKind[] = ["question", "card_sort", "tree_test", "first_click"];
 
 export const BLOCK_META: Record<BlockKind, { label: string; type: StudyType }> = {
   question: { label: "Question", type: "survey" },

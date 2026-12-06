@@ -6,7 +6,6 @@ export type StudyType =
   | "first_click"
   | "tree_test";
 
-export type StudyStatus = "draft" | "live" | "closed";
 
 // Survey config
 export type SurveyQuestionType = "single_choice" | "multiple_choice" | "likert" | "open_text";
@@ -116,25 +115,3 @@ export interface TreeTestConfig {
   /** @deprecated single-task legacy — migrate to `tasks` */
   correct_node_id?: string;
 }
-
-export const STUDY_TYPE_META: Record<
-  StudyType,
-  { label: string; description: string }
-> = {
-  survey: {
-    label: "Survey",
-    description: "Multiple choice, Likert, and open text questions.",
-  },
-  card_sort: {
-    label: "Card sort",
-    description: "Open or closed sorting to discover mental models.",
-  },
-  first_click: {
-    label: "First click",
-    description: "Where do users click first to complete a task?",
-  },
-  tree_test: {
-    label: "Tree test",
-    description: "Validate information architecture without UI.",
-  },
-};

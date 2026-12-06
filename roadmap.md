@@ -8,3 +8,7 @@
 - [x] Studies: text example list, no Type column; New study is one action.
 - [x] Conditional branching between blocks, with skipped counts in Responses.
 - [x] Autosave in the builder; multi-block branching example.
+- [x] Keep only Weeknight dinners; remove standalone example data and routes.
+- [x] Unified pinned Studies list and editable example duplication.
+- [x] Account dialog with explicit deletion confirmation.
+- [x] Remove audited obsolete code and dependencies; verify central flows.

@@ -103,14 +103,6 @@
     /* Single accent color used sparingly — links, primary stat tone. Ink blue. */
     --accent-ink: 224 76% 48%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
@@ -159,8 +151,7 @@
   }
 }
 
-/* Backwards-compat utilities — kept so existing class usages still work,
-   now mapped to plain shadcn card/button styling. */
+/* Document editor interactions. */
 @layer components {
   .document-text {
     letter-spacing: 0;
@@ -171,52 +162,4 @@
   .study-document-section {
     color: hsl(var(--foreground));
   }
-  .btn-press {
-    @apply border border-input bg-background rounded-lg transition-colors;
-  }
-  .btn-press:hover:not(:disabled) {
-    @apply bg-accent text-accent-foreground;
-  }
-  .btn-press:disabled {
-    @apply opacity-50;
-  }
-
-  .panel-press {
-    @apply bg-card border border-border rounded-lg shadow-sm;
-  }
 }
-
-@layer utilities {
-  .mobile-navigation[data-state="open"] {
-    animation: navigation-enter 200ms ease-out !important;
-  }
-  .mobile-navigation[data-state="closed"] {
-    animation: navigation-exit 200ms ease-in !important;
-  }
-  @keyframes navigation-enter {
-    from { transform: translateX(-100%); }
-    to { transform: translateX(0); }
-  }
-  @keyframes navigation-exit {
-    from { transform: translateX(0); }
-    to { transform: translateX(-100%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .mobile-navigation[data-state] {
-      animation: none !important;
-    }
-  }
-  .faq-answer-grid {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s ease-out;
-  }
-  .faq-answer-grid.open {
-    grid-template-rows: 1fr;
-  }
-  .faq-answer-inner {
-    overflow: hidden;
-  }
-}
-
-
