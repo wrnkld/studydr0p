@@ -197,6 +197,7 @@ export type Database = {
           last_name: string | null
           show_examples: boolean
           stripe_customer_id: string | null
+          studies_intro_dismissed: boolean
         }
         ComputedFields: never
         Insert: {
@@ -208,6 +209,7 @@ export type Database = {
           last_name?: string | null
           show_examples?: boolean
           stripe_customer_id?: string | null
+          studies_intro_dismissed?: boolean
         }
         Update: {
           created_at?: string
@@ -218,6 +220,7 @@ export type Database = {
           last_name?: string | null
           show_examples?: boolean
           stripe_customer_id?: string | null
+          studies_intro_dismissed?: boolean
         }
         Relationships: []
       }

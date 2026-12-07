@@ -8,6 +8,13 @@
       "when": 1796572425177,
       "tag": "0000_study_blocks",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796687143132,
+      "tag": "0001_studies_intro_preference",
+      "breakpoints": true
     }
   ]
 }

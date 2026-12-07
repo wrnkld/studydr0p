@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { exportStudyCsv } from "@/lib/exportCsv";
 import { DuplicateExampleButton } from "@/components/DuplicateExampleButton";
+import { StudiesIntroduction } from "@/components/StudiesIntroduction";
 
 type StudyRow = { id: string; title: string; slug: string | null; responseCount: number; example?: boolean };
 type SortKey = "title" | "responses";
@@ -77,6 +78,7 @@ export default function Studies() {
 
   const rowStyle = "study-list-row relative flex items-center gap-4 px-3 py-4 sm:px-5";
   return <LayoutContainer as="main" className="py-8">
+    <StudiesIntroduction />
     <section aria-label="Studies list">
       <div className="mb-2 flex items-center justify-between px-1 sm:px-3">
         {sortHeader("title", "Study")}

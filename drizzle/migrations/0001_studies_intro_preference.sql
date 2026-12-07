@@ -1,0 +1,2 @@
+ALTER TABLE public.researchers ADD COLUMN studies_intro_dismissed boolean NOT NULL DEFAULT false;
+COMMENT ON COLUMN public.researchers.studies_intro_dismissed IS 'Whether the researcher has dismissed the editorial introduction on Studies.';
