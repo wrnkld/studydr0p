@@ -36,15 +36,15 @@ export default function Account() {
       <div className="grid grid-cols-[100px_1fr] gap-4 py-5"><span>Name</span><span className="break-words">{name}</span></div>
       <div className="grid grid-cols-[100px_1fr] gap-4 py-5"><span>Email</span><span className="break-all">{user.email}</span></div>
       <section aria-labelledby="privacy-heading" className="grid gap-4 py-5 sm:grid-cols-[100px_1fr]">
-        <h2 id="privacy-heading" className="text-base font-medium">Privacy</h2>
+        <h2 id="privacy-heading" className="text-base font-normal">Privacy</h2>
         <div className="min-w-0"><LegalContent type="privacy" /></div>
       </section>
       <section aria-labelledby="terms-heading" className="grid gap-4 py-5 sm:grid-cols-[100px_1fr]">
-        <h2 id="terms-heading" className="text-base font-medium">Terms</h2>
+        <h2 id="terms-heading" className="text-base font-normal">Terms</h2>
         <div className="min-w-0"><LegalContent type="terms" /></div>
       </section>
       <section aria-labelledby="delete-heading" className="grid grid-cols-[100px_1fr] items-center gap-4 py-5">
-        <h2 id="delete-heading" className="text-base font-medium">Uh-oh</h2>
+        <h2 id="delete-heading" className="text-base font-normal">Uh-oh</h2>
         <div><Button variant="link" className="h-auto p-0 text-destructive hover:text-destructive" onClick={() => setConfirming(true)}>Delete account</Button></div>
       </section>
     </div>
