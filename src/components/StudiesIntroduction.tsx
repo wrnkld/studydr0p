@@ -8,17 +8,18 @@ import { toast } from "sonner";
 
 /** Hand-drawn vector artwork; colors inherit the application's existing tokens. */
 function StudySheets() {
-  return <svg viewBox="0 0 224 152" aria-hidden="true" className="h-auto w-24 shrink-0 text-foreground sm:w-40 md:w-48" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round">
+  return <svg viewBox="0 0 224 152" aria-hidden="true" className="h-auto w-24 shrink-0 text-foreground sm:w-40 md:w-48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
     <g transform="rotate(-12 80 75)">
       <path d="M34 20h92v112H34z" className="fill-background" />
       <path d="M46 34h38m-38 7h25M46 56h65M46 67h65M46 78h65" />
-      <circle cx="50" cy="95" r="4" /><path d="m48 95 2 2 4-5m7 3h36M46 114h38" />
+      <circle cx="50" cy="95" r="4" className="fill-primary" /><path d="m48 95 2 2 4-5m7 3h36M46 114h38" />
     </g>
     <g transform="rotate(7 136 77)">
       <path d="M91 23h91l13 13v100H91z" className="fill-background" />
       <path d="M182 23v13h13M103 39h39m-39 7h25" />
       <path d="M104 58v37h70" />
-      <path d="M114 95V80h11v15m10 0V70h11v25" />
+      <path d="M114 95V80h11v15" />
+      <path d="M135 95V70h11v25z" className="fill-primary" />
       <path d="M157 95V60h11v35" className="fill-primary" />
       <path d="M104 110h27m-27 7h17m31-7h24m-24 7h17" />
     </g>
@@ -61,9 +62,9 @@ export function StudiesIntroduction() {
 
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
-  return <section aria-label="About StudyDrop" className="relative mb-8 flex items-center gap-4 py-4 pr-8 sm:gap-8">
-    <div className="min-w-0 flex-1 space-y-2">
-      <h1 className="text-xl font-medium">Less guessing. More asking.</h1>
+  return <section aria-label="About StudyDrop" className="relative mb-6 flex items-center gap-3 py-3 pr-8 sm:gap-6">
+    <div className="min-w-0 flex-[0_1_auto] space-y-1.5">
+      <h1 className="text-4xl font-medium">Less guessing. More asking.</h1>
       <p className="text-base">Create a study, share a link, and see what people do.</p>
     </div>
     <StudySheets />
