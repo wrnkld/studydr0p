@@ -28,7 +28,7 @@ export function PageContainer({
   return (
     <LayoutContainer as="main"
       className={cn(
-        "pt-10 pb-page sm:pt-14",
+        "py-10 sm:py-14",
         space === "sm" && "space-y-2",
         space === "md" && "space-y-4",
         space === "lg" && "space-y-6",
