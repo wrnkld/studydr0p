@@ -24,6 +24,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import { Stat } from "@/components/study/primitives";
+import { percentShares } from "@/lib/format";
 
 
 
@@ -79,12 +80,13 @@ export function ChoiceChart({
 
   const max = Math.max(...data.map((d) => d.value), 1);
   const domainMax = Math.max(total, max, 1);
+  const shares = percentShares(data.map((d) => d.value), total);
 
   return (
     <ul className="w-full space-y-3">
-      {data.map((d) => {
+      {data.map((d, i) => {
         const widthPct = (d.value / domainMax) * 100;
-        const pct = total > 0 ? Math.round((d.value / total) * 100) : 0;
+        const pct = shares[i];
         return (
           <li key={d.label} className="space-y-1">
             <div className="flex items-baseline justify-between gap-3 text-base">
@@ -121,6 +123,8 @@ export function BinaryDonut({
     return <p className="text-base text-foreground">No answers.</p>;
   }
 
+  const shares = percentShares(data.map((d) => d.value), total);
+
   // If options are Yes/No, force Yes=blue No=red. Otherwise color by index.
   const yesIndex = options.findIndex((o) => /^(yes|true)$/i.test(o));
   const colorFor = (i: number) => {
@@ -147,7 +151,7 @@ export function BinaryDonut({
               <ChartTooltipContent
                 formatter={(value, name) => {
                   const n = Number(value);
-                  const pct = total > 0 ? Math.round((n / total) * 100) : 0;
+                  const pct = shares[data.findIndex((d) => d.label === String(name))] ?? 0;
                   return (
                      <div className="flex w-full justify-between gap-4">
                        <span>{String(name)}</span>
@@ -178,7 +182,7 @@ export function BinaryDonut({
       </ChartContainer>
       <ul className="w-full min-w-0 space-y-3 text-base">
         {data.map((d, i) => {
-          const pct = total > 0 ? Math.round((d.value / total) * 100) : 0;
+          const pct = shares[i];
           return (
             <li
               key={d.label}

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { TreeTestConfig, TreeTestTask } from "@/lib/types";
 import { ResultLabel, SectionHeader, Stat, StatGrid } from "@/components/study/primitives";
+import { percentShares } from "@/lib/format";
 import { ChoiceChart, BinaryDonut, type CountMap } from "@/components/survey/SurveyChart";
 
 interface ResponseRow {
@@ -106,7 +107,8 @@ export default function TreeTestResults({ studyId, config, responses, initialNod
       const correct = results.filter(
         (r) => r.selected_node_id === task.correct_node_id,
       ).length;
-      const successRate = total > 0 ? Math.round((correct / total) * 100) : 0;
+      // Same shares as the Correct / Incorrect chart below, so the two always agree.
+      const successRate = percentShares([correct, total - correct])[0];
 
       const avgClicks =
         total > 0

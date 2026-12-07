@@ -81,7 +81,7 @@ export default function SurveyResults({ studyId, config, responses }: Props) {
         <section key={q.id} className="space-y-6">
           <SectionHeader
 
-            title={q.label || q.id}
+            title={q.label || "Untitled question"}
           />
           <QuestionViz q={q} counts={counts} texts={texts} total={total} />
         </section>

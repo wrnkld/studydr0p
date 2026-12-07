@@ -1,4 +1,7 @@
 import type { CardRow, FirstClickConfig, SurveyConfig, TreeTestConfig } from "@/lib/types";
+import { blockPrompts } from "@/lib/blockPrompts";
+import { plural } from "@/lib/format";
+import { SectionHeader } from "@/components/study/primitives";
 import { BLOCK_META, responsesForBlock, type StudyBlock } from "@/lib/blocks";
 import { skippedCounts } from "@/lib/branching";
 import type { TreeNodeRow } from "@/pages/participant/TreeTestParticipant";
@@ -41,13 +44,18 @@ export function BlockResults({
         return (
           <section key={b.id} className="space-y-6 border-b border-border pb-12 last:border-b-0">
             <p className="text-xs font-medium text-foreground">
-              {i + 1} · {BLOCK_META[b.kind].label} · {blockResponses.length} responses
+              {i + 1} · {BLOCK_META[b.kind].label} · {plural(blockResponses.length, "response")}
               {skip > 0 && ` · ${skip} skipped`}
             </p>
             {blockResponses.length === 0 ? (
-              <p className="text-base text-muted-foreground">
-                {skip > 0 ? "Every participant so far skipped this block." : "No responses yet."}
-              </p>
+              <>
+                {blockPrompts(b).map((p, pi) => (
+                  <SectionHeader key={pi} kicker={p.kicker} title={p.title} />
+                ))}
+                <p className="text-base text-muted-foreground">
+                  {skip > 0 ? "Every participant so far skipped this block." : "No responses yet."}
+                </p>
+              </>
             ) : (
               <>
                 {b.kind === "question" && (
@@ -57,6 +65,8 @@ export function BlockResults({
                     responses={blockResponses}
                   />
                 )}
+                {(b.kind === "card_sort" || b.kind === "first_click") &&
+                  blockPrompts(b).map((p, pi) => <SectionHeader key={pi} title={p.title} />)}
                 {b.kind === "card_sort" && (
                   <CardSortResults studyId={studyId} cards={cardsFor(b)} responses={blockResponses} />
                 )}

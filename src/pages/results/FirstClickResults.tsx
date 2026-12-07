@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FirstClickConfig } from "@/lib/types";
 import { Stat, StatGrid } from "@/components/study/primitives";
+import { percentShares } from "@/lib/format";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface ResponseRow {
@@ -128,9 +129,7 @@ export default function FirstClickResults({
   }
 
   const successCount = points.filter((p) => p.inZone).length;
-  const successRate = points.length
-    ? Math.round((successCount / points.length) * 100)
-    : 0;
+  const successRate = percentShares([successCount, points.length - successCount])[0];
 
   const avgTime = (() => {
     const times = points.map((p) => p.timeMs).filter((t): t is number => t !== null);

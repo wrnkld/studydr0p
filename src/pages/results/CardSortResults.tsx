@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { CardRow, CardSortResponseData } from "@/lib/types";
 import { Kicker } from "@/components/study/primitives";
+import { percentShares, plural } from "@/lib/format";
 
 interface ResponseRow {
   id: string;
@@ -89,7 +90,7 @@ function BarRow({
       <div className="flex items-baseline justify-between gap-3 text-base">
         <span className="truncate font-normal">{entry.name}</span>
         <span className="shrink-0 tabular-nums text-foreground">
-          {cardTotal} {cardTotal === 1 ? "response" : "responses"}
+          {plural(cardTotal, "response")}
         </span>
       </div>
       <div
@@ -312,15 +313,15 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
             <tbody>
               {cards.map((card) => {
                 const counts = byCard[card.id] ?? {};
-                const placedTotal = Object.values(counts).reduce((a, b) => a + b, 0);
+                const shares = percentShares(categories.map((c) => counts[c] ?? 0));
                 return (
                   <tr key={card.id} className="border-b last:border-b-0">
                     <td className="px-3 py-2 font-normal whitespace-nowrap">
                       {card.label}
                     </td>
-                    {categories.map((c) => {
+                    {categories.map((c, ci) => {
                       const n = counts[c] ?? 0;
-                      const pct = placedTotal > 0 ? Math.round((n / placedTotal) * 100) : 0;
+                      const pct = shares[ci];
                       const alpha = pct === 0 ? 0 : 0.08 + (pct / 100) * 0.6;
                       return (
                         <td
