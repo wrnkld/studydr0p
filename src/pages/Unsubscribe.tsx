@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
+import { LayoutContainer } from "@/components/LayoutContainer";
 
 type State =
   | { kind: "loading" }
@@ -53,8 +54,8 @@ export default function Unsubscribe() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-6">
-      <div className="max-w-md w-full text-center space-y-4">
+    <LayoutContainer as="main" className="min-h-screen flex items-center justify-center">
+      <div className="w-full text-center space-y-4">
         <h1 className="font-sans text-4xl font-medium">Unsubscribe</h1>
         {state.kind === "loading" && (
           <p className="text-muted-foreground">Checking your link…</p>
@@ -82,6 +83,6 @@ export default function Unsubscribe() {
           <p className="text-muted-foreground">{state.message}</p>
         )}
       </div>
-    </main>
+    </LayoutContainer>
   );
 }

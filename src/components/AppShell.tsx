@@ -5,6 +5,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import AuthDialog from "@/components/AuthDialog";
+import { LayoutContainer } from "@/components/LayoutContainer";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu";
 
 export default function AppShell({ children }: { children: ReactNode }) {
@@ -33,7 +34,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
-        <div className="app-gutter flex h-full items-center gap-3">
+        <LayoutContainer className="flex h-full items-center gap-3">
           <Link to="/studies" className="mr-auto font-sans text-xl font-medium">StudyDrop</Link>
           <Button className="px-3" onClick={() => {
             const destination = "/studies/new";
@@ -50,7 +51,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
               <DropdownMenuItem onSelect={() => { void signOut().then(() => navigate("/studies")); }}><LogOut />Sign out</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu> : <Button variant="ghost" className="px-2" onClick={() => requestAuth("/studies")}>Sign in</Button>}
-        </div>
+        </LayoutContainer>
       </header>
       {children}
       <AuthDialog open={authOpen} onOpenChange={setAuthOpen} onAuthed={() => navigate(authDestination)} />

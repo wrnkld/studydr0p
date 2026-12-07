@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import BlockRunner from "@/components/study/BlockRunner";
 import type { StudyBlock } from "@/lib/blocks";
 import { ParticipantShell } from "@/components/study/ParticipantShell";
+import { PageContainer } from "@/components/study/primitives";
 
 interface StudyData {
   id: string;
@@ -85,33 +86,33 @@ export default function ParticipantStudy() {
 
   if (loading) {
     return (
-      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
+      <PageContainer space="md" className="pt-6 sm:pt-8">
         <ParticipantShell title="Loading…">
           <p className="text-base text-muted-foreground">One moment.</p>
         </ParticipantShell>
-      </main>
+      </PageContainer>
     );
   }
 
   if (error === "not_found") {
     return (
-      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
+      <PageContainer space="md" className="pt-6 sm:pt-8">
         <ParticipantShell title="Study not found">
           <p className="text-muted-foreground">This link doesn't lead anywhere.</p>
         </ParticipantShell>
-      </main>
+      </PageContainer>
     );
   }
 
   if (error === "closed") {
     return (
-      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
+      <PageContainer space="md" className="pt-6 sm:pt-8">
         <ParticipantShell title="This study is closed">
           <p className="text-muted-foreground">
             Thanks for your interest — the researcher is no longer collecting responses.
           </p>
         </ParticipantShell>
-      </main>
+      </PageContainer>
     );
   }
 
@@ -119,13 +120,13 @@ export default function ParticipantStudy() {
 
   if (done) {
     return (
-      <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
+      <PageContainer space="md" className="pt-6 sm:pt-8">
         <ParticipantShell title="Thank you">
           <p className="text-muted-foreground">
             Your response has been recorded.
           </p>
         </ParticipantShell>
-      </main>
+      </PageContainer>
     );
   }
 
@@ -142,10 +143,10 @@ export default function ParticipantStudy() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-4xl px-5 py-8 lg:px-10">
+    <PageContainer space="md" className="pt-6 sm:pt-8">
       <ParticipantShell title={study.title} description={study.description}>
         {body}
       </ParticipantShell>
-    </main>
+    </PageContainer>
   );
 }

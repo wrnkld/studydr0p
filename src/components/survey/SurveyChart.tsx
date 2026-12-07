@@ -176,7 +176,7 @@ export function BinaryDonut({
           </Pie>
         </PieChart>
       </ChartContainer>
-      <ul className="w-full min-w-0 space-y-3 text-base sm:max-w-sm">
+      <ul className="w-full min-w-0 space-y-3 text-base">
         {data.map((d, i) => {
           const pct = total > 0 ? Math.round((d.value / total) * 100) : 0;
           return (
@@ -290,7 +290,7 @@ export function TextResponses({ responses }: { responses: string[] }) {
     return <p className="text-base text-foreground">No answers.</p>;
   }
   return (
-    <ul className="max-w-2xl space-y-3">
+    <ul className="w-full space-y-3">
       {responses.map((r, i) => (
         <li key={i} className="border-l-2 pl-4 text-base leading-relaxed">
           {r}

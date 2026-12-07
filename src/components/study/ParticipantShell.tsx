@@ -15,24 +15,22 @@ import { cn } from "@/lib/utils";
 export function ParticipantShell({
   title,
   description,
-  workspace = false,
   className,
   children,
 }: {
   title: string;
   description?: string | null;
-  workspace?: boolean;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <div className={cn("w-full space-y-8", !workspace && "max-w-4xl", className)}>
+    <div className={cn("w-full space-y-8", className)}>
       <header className="space-y-3 border-b border-foreground pb-8">
         <h1 className="text-4xl font-medium leading-tight font-sans text-foreground">
           {title}
         </h1>
         {description ? (
-          <p className="whitespace-pre-wrap max-w-2xl text-base text-foreground leading-relaxed">
+          <p className="whitespace-pre-wrap text-base text-foreground leading-relaxed">
             {description}
           </p>
         ) : null}

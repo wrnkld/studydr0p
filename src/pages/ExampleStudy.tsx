@@ -32,8 +32,8 @@ export default function ExampleStudy() {
           setTab(v);
         }}
       />
-      <PageContainer space="md">
-        <ParticipantShell workspace={tab === "results"} title={study.title} description={study.description}>
+      <PageContainer space="md" className={tab === "preview" ? "pt-6 sm:pt-8" : undefined}>
+        <ParticipantShell title={study.title} description={study.description}>
           {tab === "preview" ? (
             <BlockRunner
               key={run}

@@ -38,11 +38,11 @@ export default function Account() {
     </dl>
     <section aria-labelledby="privacy-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
       <h2 id="privacy-heading" className="text-base font-medium">Privacy</h2>
-      <div className="min-w-0 max-w-[760px]"><LegalContent type="privacy" /></div>
+      <div className="min-w-0"><LegalContent type="privacy" /></div>
     </section>
     <section aria-labelledby="terms-heading" className="grid gap-4 border-t border-border pt-6 sm:grid-cols-[100px_1fr]">
       <h2 id="terms-heading" className="text-base font-medium">Terms</h2>
-      <div className="min-w-0 max-w-[760px]"><LegalContent type="terms" /></div>
+      <div className="min-w-0"><LegalContent type="terms" /></div>
     </section>
     <div className="pt-6">
       <Button variant="link" className="px-0 text-destructive hover:text-destructive" onClick={() => setConfirming(true)}>Delete account</Button>

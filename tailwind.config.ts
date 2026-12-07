@@ -12,13 +12,6 @@ export default {
       "4xl": ["32px", { lineHeight: "40px" }],
     },
     fontWeight: { normal: "400", medium: "500" },
-    container: {
-      center: true,
-      padding: "1.5rem",
-      screens: {
-        "2xl": "1400px",
-      },
-    },
     extend: {
       fontFamily: {
         sans: ["'Allo'", "ui-sans-serif", "system-ui", "sans-serif"],

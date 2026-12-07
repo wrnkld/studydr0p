@@ -1,4 +1,5 @@
 # Tasks
+- [x] Unify page and navigation containers, remove nested reading-width limits, and verify Preview/live layout parity on desktop and mobile.
 - [x] Simplify shared tabs so padded tab width equally controls the active underline and compact hover; verify all groups without layout changes.
 - [x] Restrict tab hover to a compact padded label rectangle while preserving baselines, indicators and layout; visually verify all groups.
 - [x] Correct shared tab baselines, label-width indicators and neutral hover; visually verify all states in study, results and authentication.

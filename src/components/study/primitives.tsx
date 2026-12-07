@@ -7,11 +7,12 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { LayoutContainer } from "@/components/LayoutContainer";
 
 // ---------- Page shell ----------
 
 /**
- * Standard page shell. Full width with the shared app gutters, aligned to the top navigation.
+ * Standard page rhythm inside the same layout boundary as the navigation.
  *
  * `space` controls vertical rhythm between immediate children.
  */
@@ -25,9 +26,9 @@ export function PageContainer({
   className?: string;
 }) {
   return (
-    <main
+    <LayoutContainer as="main"
       className={cn(
-        "app-gutter py-10 sm:py-14",
+        "py-10 sm:py-14",
         space === "sm" && "space-y-2",
         space === "md" && "space-y-4",
         space === "lg" && "space-y-6",
@@ -35,7 +36,7 @@ export function PageContainer({
       )}
     >
       {children}
-    </main>
+    </LayoutContainer>
   );
 }
 

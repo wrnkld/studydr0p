@@ -16,6 +16,7 @@ import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LayoutContainer } from "@/components/LayoutContainer";
 
 export interface StudyPageTab<T extends string = string> {
   value: T;
@@ -78,7 +79,7 @@ export function StudyPageHeader<T extends string>({
         className,
       )}
     >
-      <div className="app-gutter flex min-h-14 flex-wrap items-center justify-between gap-x-3">
+      <LayoutContainer className="flex min-h-14 flex-wrap items-center justify-between gap-x-3">
         <div className="flex min-w-fit flex-1 items-center gap-1">
           <Button asChild variant="ghost" className="-ml-3 mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
@@ -111,7 +112,7 @@ export function StudyPageHeader<T extends string>({
             <IconButton label="Delete study" className={iconBtn} onClick={onDelete}><Trash2 /></IconButton>
           )}
         </div>
-      </div>
+      </LayoutContainer>
       <Dialog open={sharing} onOpenChange={setSharing}>
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader><DialogTitle className="font-sans text-xl font-medium">{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
