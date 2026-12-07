@@ -13,7 +13,7 @@ import { toast } from "sonner";
 import { exportStudyCsv } from "@/lib/exportCsv";
 import { DuplicateExampleButton } from "@/components/DuplicateExampleButton";
 
-type StudyRow = { id: string; title: string; slug: string | null; responseCount: number };
+type StudyRow = { id: string; title: string; slug: string | null; responseCount: number; example?: boolean };
 type SortKey = "title" | "responses";
 
 export default function Studies() {
@@ -58,7 +58,10 @@ export default function Studies() {
     return () => { cancelled = true; };
   }, [user]);
 
-  const sorted = [...studies].sort((a, b) => {
+  // The example is a row like any other, so it sorts with the researcher's own studies.
+  const exampleRow: StudyRow = { id: WEEKNIGHT_STUDY.id, title: WEEKNIGHT_STUDY.title, slug: null, example: true,
+    responseCount: new Set(WEEKNIGHT_STUDY.seedResponses.map(r => r.session_id)).size };
+  const sorted = [exampleRow, ...studies].sort((a, b) => {
     const value = (row: StudyRow) => sortKey === "responses" ? row.responseCount :
       row.title.toLowerCase();
     const av = value(a), bv = value(b);
@@ -73,7 +76,6 @@ export default function Studies() {
   };
 
   const rowStyle = "study-list-row relative flex items-center gap-4 px-3 py-4 sm:px-5";
-  const exampleCount = new Set(WEEKNIGHT_STUDY.seedResponses.map(r => r.session_id)).size;
   return <LayoutContainer as="main" className="py-8">
     <section aria-label="Studies list">
       <div className="mb-2 flex items-center justify-between px-1 sm:px-3">
@@ -81,25 +83,18 @@ export default function Studies() {
         <span className="hidden sm:flex sm:pr-[104px]">{sortHeader("responses", "Responses")}</span>
       </div>
       <ul className="divide-y divide-border border-y border-foreground">
-        <li className={rowStyle}>
-          <div className="min-w-0 flex-1 space-y-1">
-            <Link to="/examples/weeknight" className="block text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
-              {WEEKNIGHT_STUDY.title}
-            </Link>
-            <span className="text-base text-muted-foreground">Example</span>
-          </div>
-          <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{exampleCount}</span>
-          <div className="relative z-10 flex w-[104px] shrink-0 justify-end"><DuplicateExampleButton /></div>
-        </li>
         {sorted.map(study => <li key={study.id} className={rowStyle}>
-          <Link to={`/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link to={study.example ? "/examples/weeknight" : `/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {study.title}
           </Link>
+          <span className="hidden flex-1 text-base text-muted-foreground sm:block">{study.example ? "Example" : ""}</span>
           <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{study.responseCount}</span>
           <div className="relative z-10 flex w-[104px] shrink-0 justify-end gap-1">
-            <IconButton label={`Copy link to ${study.title}`} onClick={() => void copyLink(study)}><LinkIcon /></IconButton>
-            <IconButton label={study.responseCount ? `Export CSV for ${study.title}` : "No responses to export yet"} disabled={!study.responseCount} onClick={() => void exportStudyCsv(study.id)}><Download /></IconButton>
-            <IconButton label={`Delete ${study.title}`} onClick={() => setToDelete(study)}><Trash2 /></IconButton>
+            {study.example ? <DuplicateExampleButton /> : <>
+              <IconButton label={`Copy link to ${study.title}`} onClick={() => void copyLink(study)}><LinkIcon /></IconButton>
+              <IconButton label={study.responseCount ? `Export CSV for ${study.title}` : "No responses to export yet"} disabled={!study.responseCount} onClick={() => void exportStudyCsv(study.id)}><Download /></IconButton>
+              <IconButton label={`Delete ${study.title}`} onClick={() => setToDelete(study)}><Trash2 /></IconButton>
+            </>}
           </div>
         </li>)}
       </ul>

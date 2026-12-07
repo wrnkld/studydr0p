@@ -1,7 +1,7 @@
 # Architecture rules
 - Example studies render the existing participant and results components with seeded data, so examples and real studies cannot diverge.
 - Researcher and example pages share the AppShell top navigation (no sidebar); public participant links bypass it to preserve the standalone participant experience.
-- Entry and legacy Home routes open Studies; the single pinned example shares its list, and legal pages remain public so the app needs no separate dashboard.
+- Entry and legacy Home routes open Studies; the single example is an ordinary row in its list and sorts with the rest, and legal pages remain public so the app needs no separate dashboard.
 - Shared typography uses the root Tailwind font-size scale with no legacy size aliases; Studies index titles/counts alone use the requested local 18px exception, leaving the global scale unchanged.
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.
 - A study is an ordered list of `study_blocks` (question, card_sort, tree_test, first_click); `studies.type`/`config` are retired but kept, so old rows stay readable.
