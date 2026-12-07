@@ -106,6 +106,9 @@
   .study-document-section:focus-within { border-color: hsl(var(--foreground)); }
   .study-list-row { position: relative; }
   .study-list-row:hover, .study-list-row:focus-within { background: hsl(var(--muted)); }
+  /* Mobile browsers float a toolbar over the bottom of the page; keep the last
+     row of content clear of it. */
+  .pb-page { padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
