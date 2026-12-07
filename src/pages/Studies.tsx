@@ -73,10 +73,7 @@ export default function Studies() {
 
   const rowStyle = "study-list-row relative flex items-center gap-4 px-3 py-4 sm:px-5";
   const exampleCount = new Set(WEEKNIGHT_STUDY.seedResponses.map(r => r.session_id)).size;
-  return <LayoutContainer as="main" className="space-y-6 py-8">
-    <header className="flex items-baseline justify-between">
-      <h1 className="text-xl font-medium">Studies</h1>
-    </header>
+  return <LayoutContainer as="main" className="py-8">
     <section aria-label="Studies list">
       <div className="mb-2 flex items-center justify-between px-1 sm:px-3">
         {sortHeader("title", "Study")}
