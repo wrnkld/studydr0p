@@ -29,3 +29,4 @@
 - LayoutContainer owns every page and navigation width and gutter; ParticipantShell only renders participant content, preventing Preview and public-link layout drift.
 - BlockRunner determines final submission from the shared branching evaluator and current question answers; method screens use Continue until that path ends.
 - All view switches use the shared Radix Tabs primitives, keeping tab spacing, typography, underline and keyboard focus identical; Studies remains a separate link.
+- CSV export lives in `src/lib/exportCsv.ts` and loads the saved study on each call, so the Studies list and the study header share one export that cannot go stale.

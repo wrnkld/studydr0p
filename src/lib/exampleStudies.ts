@@ -18,7 +18,7 @@ export interface ExampleStudyData {
 
 export const WEEKNIGHT_STUDY: ExampleStudyData = {
   id: "weeknight",
-  title: "Weeknight dinners.",
+  title: "Weeknight dinners",
   description: "A few questions and tasks about cooking, shopping and ordering in. What you see depends on your answers.",
   blocks: [
     {"id": "wk-cook","study_id": "weeknight","position": 0,"kind": "question","settings": {"layout": "one_per_page","questions": [{"id": "wk-q-cook","type": "single_choice","label": "How often do you cook dinner at home?","options": ["Most nights","A few times a week","Rarely"]}]},"rules": [{"question_id": "wk-q-cook","equals": "Rarely","goto": "wk-reorder"}]},

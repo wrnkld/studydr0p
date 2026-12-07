@@ -1,19 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import {
-  CardRow,
-  CardSortResponseData,
-  FirstClickConfig,
-  SurveyConfig,
-  SurveyQuestion,
-  TreeTestConfig,
-} from "@/lib/types";
+import { CardRow } from "@/lib/types";
+import { exportStudyCsv } from "@/lib/exportCsv";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
 import { Link as LinkIcon, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BLOCK_META, responsesForBlock, type StudyBlock } from "@/lib/blocks";
-import { skippedCounts } from "@/lib/branching";
+import { type StudyBlock } from "@/lib/blocks";
 import { BlockResults } from "@/components/study/BlockResults";
 
 interface StudyData {
@@ -124,106 +117,18 @@ export default function StudyResultsView({ studyId }: Props) {
   const ownNodes = (b: StudyBlock) =>
     nodes.filter((n) => n.block_id === b.id || (!n.block_id && blocks.find((x) => x.kind === b.kind)?.id === b.id));
 
-  const exportCsv = () => {
-    if (!study) return;
-    const headers = ["session_id", "submitted_at", "block", "block_type", "item", "answer", "correct", "duration_ms", "detail"];
-    const rows: string[][] = [];
-    const sessions = [...new Set(responses.map((r) => r.session_id))];
-    blocks.forEach((b, bi) => {
-      const label = `${bi + 1}`;
-      const kind = BLOCK_META[b.kind].label;
-      const blockResponses = responsesForBlock(blocks, responses, b);
-      // Participants branching sent past this block get one "(skipped)" row.
-      sessions.forEach((sid) => {
-        const own = responses.filter((r) => r.session_id === sid);
-        if (skippedCounts(blocks, own)[b.id]) rows.push([sid, "", label, kind, "", "(skipped)", "", "", ""]);
-      });
-      if (b.kind === "question") {
-        const questions = ((b.settings as SurveyConfig)?.questions ?? []) as SurveyQuestion[];
-        blockResponses.forEach((r) => {
-          const answers = (r.data as { answers?: Record<string, string | string[]> })?.answers ?? {};
-          questions.forEach((q) => {
-            const v = answers[q.id];
-            if (v === undefined) return;
-            rows.push([r.session_id, r.created_at, label, kind, q.label || q.id, Array.isArray(v) ? v.join("; ") : String(v), "", "", ""]);
-          });
-        });
-      } else if (b.kind === "card_sort") {
-        const blockCards = ownCards(b);
-        blockResponses.forEach((r) => {
-          const data = r.data as unknown as CardSortResponseData;
-          (data.groups ?? []).forEach((g) =>
-            g.card_ids.forEach((cid) => {
-              const card = blockCards.find((c) => c.id === cid);
-              rows.push([r.session_id, r.created_at, label, kind, card?.label ?? cid, g.category_label, "", "", ""]);
-            }),
-          );
-        });
-      } else if (b.kind === "first_click") {
-        blockResponses.forEach((r) => {
-          const d = r.data as { x_pct?: number; y_pct?: number; time_to_click_ms?: number; in_zone?: boolean | null };
-          rows.push([
-            r.session_id,
-            r.created_at,
-            label,
-            kind,
-            (b.settings as FirstClickConfig)?.task ?? "",
-            d.x_pct != null && d.y_pct != null ? `${d.x_pct.toFixed(2)}%, ${d.y_pct.toFixed(2)}%` : "",
-            d.in_zone == null ? "" : d.in_zone ? "yes" : "no",
-            d.time_to_click_ms != null ? String(d.time_to_click_ms) : "",
-            "",
-          ]);
-        });
-      } else if (b.kind === "tree_test") {
-        blockResponses.forEach((r) => {
-          const d = r.data as {
-            tasks?: {
-              task_text?: string;
-              correct_node_id?: string;
-              selected_node_id?: string;
-              selected_label?: string;
-              path?: { label?: string }[];
-              duration_ms?: number;
-            }[];
-          };
-          (d.tasks ?? []).forEach((t) =>
-            rows.push([
-              r.session_id,
-              r.created_at,
-              label,
-              kind,
-              t.task_text ?? "",
-              t.selected_label ?? t.selected_node_id ?? "",
-              t.selected_node_id && t.correct_node_id ? (t.selected_node_id === t.correct_node_id ? "yes" : "no") : "",
-              t.duration_ms != null ? String(t.duration_ms) : "",
-              (t.path ?? []).map((p) => p.label ?? "").filter(Boolean).join(" > "),
-            ]),
-          );
-        });
-      }
-    });
-    const csv = [headers, ...rows].map((r) => r.map(csvEscape).join(",")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `${study.title.replace(/\W+/g, "-").toLowerCase()}-results.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   const canExport = !!study && responses.length > 0;
 
+  // Export reads the saved study each time, so the file always matches current data.
   const { setExportCsv } = useStudyToolbar();
   useEffect(() => {
     if (!canExport) {
       setExportCsv(null);
       return;
     }
-    setExportCsv(() => exportCsv);
+    setExportCsv(() => () => void exportStudyCsv(studyId));
     return () => setExportCsv(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [canExport, study?.id, responses.length, cards.length, blocks.length]);
+  }, [canExport, studyId, setExportCsv]);
 
   if (loading || !study) {
     return (
@@ -250,12 +155,4 @@ export default function StudyResultsView({ studyId }: Props) {
   return (
     <BlockResults studyId={study.id} blocks={blocks} responses={responses} cardsFor={ownCards} nodesFor={ownNodes} />
   );
-}
-
-// (local Stat removed — now imported from @/components/study/primitives)
-
-function csvEscape(v: string) {
-  if (v == null) return "";
-  if (/[",\n]/.test(v)) return `"${v.replace(/"/g, '""')}"`;
-  return v;
 }

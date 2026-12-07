@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, ArrowUp, ArrowUpDown, Link as LinkIcon, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpDown, Download, Link as LinkIcon, Trash2 } from "lucide-react";
 import { IconButton } from "@/components/ui/icon-button";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +10,7 @@ import { WEEKNIGHT_STUDY } from "@/lib/exampleStudies";
 import { LayoutContainer } from "@/components/LayoutContainer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { exportStudyCsv } from "@/lib/exportCsv";
 import { DuplicateExampleButton } from "@/components/DuplicateExampleButton";
 
 type StudyRow = { id: string; title: string; slug: string | null; responseCount: number };
@@ -77,7 +78,7 @@ export default function Studies() {
     <section aria-label="Studies list">
       <div className="mb-2 flex items-center justify-between px-1 sm:px-3">
         {sortHeader("title", "Study")}
-        <span className="hidden sm:flex sm:pr-[72px]">{sortHeader("responses", "Responses")}</span>
+        <span className="hidden sm:flex sm:pr-[104px]">{sortHeader("responses", "Responses")}</span>
       </div>
       <ul className="divide-y divide-border border-y border-foreground">
         <li className={rowStyle}>
@@ -88,15 +89,16 @@ export default function Studies() {
             <span className="text-base text-muted-foreground">Example</span>
           </div>
           <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{exampleCount}</span>
-          <div className="relative z-10 flex w-[72px] shrink-0 justify-end"><DuplicateExampleButton /></div>
+          <div className="relative z-10 flex w-[104px] shrink-0 justify-end"><DuplicateExampleButton /></div>
         </li>
         {sorted.map(study => <li key={study.id} className={rowStyle}>
           <Link to={`/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {study.title}
           </Link>
           <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{study.responseCount}</span>
-          <div className="relative z-10 flex w-[72px] shrink-0 justify-end gap-1">
+          <div className="relative z-10 flex w-[104px] shrink-0 justify-end gap-1">
             <IconButton label={`Copy link to ${study.title}`} onClick={() => void copyLink(study)}><LinkIcon /></IconButton>
+            <IconButton label={study.responseCount ? `Export CSV for ${study.title}` : "No responses to export yet"} disabled={!study.responseCount} onClick={() => void exportStudyCsv(study.id)}><Download /></IconButton>
             <IconButton label={`Delete ${study.title}`} onClick={() => setToDelete(study)}><Trash2 /></IconButton>
           </div>
         </li>)}
