@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { WEEKNIGHT_STUDY } from "@/lib/exampleStudies";
-import { PageContainer } from "@/components/study/primitives";
+import { LayoutContainer } from "@/components/LayoutContainer";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { DuplicateExampleButton } from "@/components/DuplicateExampleButton";
@@ -71,11 +71,11 @@ export default function Studies() {
     </Button>;
   };
 
-  const rowStyle = "study-list-row relative flex min-h-24 items-center gap-4 px-3 py-5 sm:px-5";
+  const rowStyle = "study-list-row relative flex items-center gap-4 px-3 py-4 sm:px-5";
   const exampleCount = new Set(WEEKNIGHT_STUDY.seedResponses.map(r => r.session_id)).size;
-  return <PageContainer space="lg">
-    <header className="flex items-baseline justify-between pb-8 sm:pb-12">
-      <h1 className="text-4xl font-medium">Studies</h1>
+  return <LayoutContainer as="main" className="space-y-6 py-8">
+    <header className="flex items-baseline justify-between">
+      <h1 className="text-xl font-medium">Studies</h1>
     </header>
     <section aria-label="Studies list">
       <div className="mb-2 flex items-center justify-between px-1 sm:px-3">
@@ -85,19 +85,19 @@ export default function Studies() {
       <ul className="divide-y divide-border border-y border-foreground">
         <li className={rowStyle}>
           <div className="min-w-0 flex-1 space-y-1">
-            <Link to="/examples/weeknight" className="block text-xl font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+            <Link to="/examples/weeknight" className="block text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
               {WEEKNIGHT_STUDY.title}
             </Link>
             <span className="text-base text-muted-foreground">Example</span>
           </div>
-          <span className="hidden w-20 shrink-0 text-right text-xl tabular-nums sm:block">{exampleCount}</span>
+          <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{exampleCount}</span>
           <div className="relative z-10 flex w-[72px] shrink-0 justify-end"><DuplicateExampleButton /></div>
         </li>
         {sorted.map(study => <li key={study.id} className={rowStyle}>
-          <Link to={`/studies/${study.id}`} className="min-w-0 flex-1 break-words text-xl font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link to={`/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {study.title}
           </Link>
-          <span className="hidden w-20 shrink-0 text-right text-xl tabular-nums sm:block">{study.responseCount}</span>
+          <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{study.responseCount}</span>
           <div className="relative z-10 flex w-[72px] shrink-0 justify-end gap-1">
             <IconButton label={`Copy link to ${study.title}`} onClick={() => void copyLink(study)}><LinkIcon /></IconButton>
             <IconButton label={`Delete ${study.title}`} onClick={() => setToDelete(study)}><Trash2 /></IconButton>
@@ -119,5 +119,5 @@ export default function Studies() {
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
-  </PageContainer>;
+  </LayoutContainer>;
 }
