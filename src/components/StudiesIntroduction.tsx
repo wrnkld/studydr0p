@@ -6,26 +6,31 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
-/** Hand-drawn vector artwork; colors inherit the application's existing tokens. */
-function StudySheets() {
-  return <svg viewBox="0 0 224 152" aria-hidden="true" className="h-auto w-24 shrink-0 text-foreground sm:w-40 md:w-48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-    <g transform="rotate(-12 80 75)">
-      <path d="M34 20h92v112H34z" className="fill-background" />
-      <path d="M46 34h38m-38 7h25M46 56h65M46 67h65M46 78h65" />
-      <circle cx="50" cy="95" r="4" className="fill-primary" /><path d="m48 95 2 2 4-5m7 3h36M46 114h38" />
+/** Abstract method diagrams, using the application's existing color tokens. */
+function ResearchMethods() {
+  return <svg viewBox="0 0 248 168" aria-hidden="true" className="h-auto w-56 shrink-0 text-foreground lg:w-64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="miter">
+    <g transform="translate(8 8)">
+      <circle cx="8" cy="8" r="7" />
+      <circle cx="8" cy="8" r="3" className="fill-primary stroke-primary" />
+      <circle cx="8" cy="30" r="7" />
+      <circle cx="8" cy="52" r="7" />
+      <path d="M28 8h58M28 30h42M28 52h50" />
     </g>
-    <g transform="rotate(7 136 77)">
-      <path d="M91 23h91l13 13v100H91z" className="fill-background" />
-      <path d="M182 23v13h13M103 39h39m-39 7h25" />
-      <path d="M104 58v37h70" />
-      <path d="M114 95V80h11v15" />
-      <path d="M135 95V70h11v25z" className="fill-primary" />
-      <path d="M157 95V60h11v35" className="fill-primary" />
-      <path d="M104 110h27m-27 7h17m31-7h24m-24 7h17" />
+    <g transform="translate(142 8)">
+      <path d="M0 0h38v24H0zM48 0h38v24H48zM48 34h38v24H48z" />
+      <path d="M0 34h38v24H0z" className="fill-primary" />
+      <path d="M9 12h20M57 12h20M9 46h20M57 46h20" />
     </g>
-    <path d="M20 131h13m-6-6v12M199 58l9-9m-9 0h9v9" />
-    <circle cx="203" cy="111" r="4" className="fill-primary" />
-    <path d="m49 143 12-3m5-1 12-3" />
+    <g transform="translate(8 102)">
+      <path d="M35 0h22v16H35zM46 16v16M10 46V32h72v14M46 32v14M0 46h20v16H0zM36 46h20v16H36z" />
+      <path d="M72 46h20v16H72z" className="fill-primary" />
+    </g>
+    <g transform="translate(142 98)">
+      <path d="M0 0h86v64H0zM0 12h86" />
+      <circle cx="44" cy="38" r="14" />
+      <circle cx="44" cy="38" r="5" className="fill-primary stroke-primary" />
+      <path d="m53 44 7 22 4-9 10-3z" className="fill-secondary" />
+    </g>
   </svg>;
 }
 
@@ -62,13 +67,13 @@ export function StudiesIntroduction() {
 
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
-  return <section aria-label="About StudyDrop" className="relative mb-6 flex items-center gap-3 py-3 pr-8 sm:gap-6">
-    <div className="min-w-0 flex-[0_1_auto] space-y-1.5">
-      <h1 className="text-4xl font-medium">Less guessing. More asking.</h1>
-      <p className="text-base">Create a study, share a link, and see what people do.</p>
+  return <section aria-label="About StudyDrop" className="relative mb-8 flex flex-col items-start gap-8 bg-secondary p-6 sm:flex-row sm:items-center sm:p-8 lg:gap-12 lg:p-10">
+    <div className="min-w-0 flex-1 space-y-3">
+      <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
+      <p className="text-base">Create surveys, card sorts, tree tests, and first-click tests. Combine them in a single study and share it with a link.</p>
     </div>
-    <StudySheets />
-    <div className="absolute right-0 top-0">
+    <ResearchMethods />
+    <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
         onClick={() => user ? dismiss.mutate(user.id) : setVisitorDismissed(true)}><X /></IconButton>
     </div>
