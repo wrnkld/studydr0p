@@ -24,6 +24,7 @@
 - Shared Button owns tactile primary states using semantic shadow tokens; secondary and destructive controls stay flat so individual screens cannot drift.
 - All interface and chart typography uses the locally hosted variable font through the root font tokens; its license ships beside it, avoiding external font dependencies.
 - Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
+- StudyPageHeader owns centered action spacing with a uniform 16px gap and shared square IconButtons; save-status content has no outer margin, preventing tab-specific spacing drift.
 - Builder save status sits in the study toolbar before Share; insert-between-blocks is a hover/focus-revealed plus, with one permanent Add a block at the end.
 - LayoutContainer owns every page and navigation width and gutter; ParticipantShell only renders participant content, preventing Preview and public-link layout drift.
 - BlockRunner determines final submission from the shared branching evaluator and current question answers; method screens use Continue until that path ends.

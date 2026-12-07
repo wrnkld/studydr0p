@@ -353,7 +353,7 @@ export default function StudyBuilder() {
           const saved = await loadBlocks();
           return studyIssues(saved, await loadBlockContent(saved));
         }}
-        actions={<span aria-live="polite" className="mr-2 flex items-center gap-1 text-base text-muted-foreground">
+        actions={<span aria-live="polite" className="flex items-center gap-4 text-base text-muted-foreground">
           {saveStatus === "error"
             ? <>Couldn't save<Button variant="ghost" onClick={() => void flush()}>Retry</Button></>
             : saveStatus === "saved" ? "Saved" : "Saving…"}

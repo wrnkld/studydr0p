@@ -95,7 +95,7 @@ export function StudyPageHeader<T extends string>({
         </div>
 
         {/* Actions — right */}
-        <div className="flex shrink-0 items-center gap-1 py-2">
+        <div className="flex shrink-0 items-center gap-4 py-2">
           {actions}
           {shareUrl && (
             <Button disabled={preparingShare} onClick={async () => {
