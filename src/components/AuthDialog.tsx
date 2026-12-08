@@ -20,12 +20,12 @@ type Mode = "signin" | "signup";
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  /** Optional override of the dialog headline (e.g. on the paywall). */
+  /** Optional override of the dialog headline. */
   title?: string;
   description?: string;
   /**
    * Called after a successful sign-in/sign-up. When provided, the dialog
-   * skips its own navigation so the caller can continue a flow (e.g. checkout).
+   * skips its own navigation so the caller can continue its action.
    */
   onAuthed?: (user: { id: string; email?: string | null }) => void;
 }

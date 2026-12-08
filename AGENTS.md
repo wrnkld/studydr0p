@@ -17,7 +17,7 @@
 - StudyToolbarContext holds only the active CSV export callback; local study headers own their actions without legacy global toolbar state.
 - QuestionFields is the shared question editor; there is no retired single-study survey builder or drag wrapper for an individual block.
 - The example's first-click image uses a stable public path so copied studies remain readable across preview and production deployments.
-- Payment code stays dormant and results/export never depend on payment status, preserving Stripe for future use without charging users.
+- The app has no payment integration or paid-access checks; historical schema metadata stays untouched to preserve existing data and migration history.
 - IconButton centralizes named secondary actions and hover/focus tooltips; delete-only overflow menus and the duplicate-action wrapper are not separate UI implementations.
 
 - Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
