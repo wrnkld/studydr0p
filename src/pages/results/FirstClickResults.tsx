@@ -140,14 +140,13 @@ export default function FirstClickResults({
   return (
     <div className="space-y-6">
       <StatGrid cols={zone ? 3 : 2}>
-        <Stat label="Responses" value={points.length} tone="indigo" />
+        <Stat label="Responses" value={points.length} />
         {zone && (
-          <Stat label="Success rate" value={`${successRate}%`} tone="green" />
+          <Stat label="Success rate" value={`${successRate}%`} />
         )}
         <Stat
           label="Average time"
           value={avgTime !== null ? `${avgTime}s` : "—"}
-          tone="amber"
         />
       </StatGrid>
 

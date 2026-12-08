@@ -177,10 +177,10 @@ export default function TreeTestResults({ studyId, config, responses, initialNod
           />
 
           <StatGrid cols={4}>
-            <Stat label="Responses" value={ta.total} tone="indigo" />
-            <Stat label="Success rate" value={`${ta.successRate}%`} tone="green" />
-            <Stat label="Avg clicks" value={ta.avgClicks} tone="amber" />
-            <Stat label="Directness" value={`${ta.directness}%`} tone="neutral" />
+            <Stat label="Responses" value={ta.total} />
+            <Stat label="Success rate" value={`${ta.successRate}%`} />
+            <Stat label="Avg clicks" value={ta.avgClicks} />
+            <Stat label="Directness" value={`${ta.directness}%`} />
           </StatGrid>
 
           {/* Success / Fail donut */}

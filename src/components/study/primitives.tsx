@@ -143,52 +143,19 @@ export function Kicker({
   return <ResultLabel className={className}>{children}</ResultLabel>;
 }
 
-// ---------- Frame ----------
-
-/**
- * Bordered container. Used for drop zones, card-like groupings, stat cards.
- */
-export const Frame = React.forwardRef<
-  HTMLDivElement,
-  {
-    children: React.ReactNode;
-    className?: string;
-    /** Highlight the frame (e.g., drop-zone hover state). */
-    active?: boolean;
-  }
->(({ children, className, active }, ref) => {
-  return (
-    <div
-      ref={ref}
-      className={cn(
-        "rounded-lg border border-border bg-card p-4",
-        active && "bg-muted/70 border-border",
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
-});
-Frame.displayName = "Frame";
-
 // ---------- Stat ----------
 
 /**
  * Numeric stat card. Use inside a grid (e.g., 3-up summary at the top of
  * a results page).
  */
-export type StatTone = "indigo" | "green" | "amber" | "neutral";
-
 export function Stat({
   label,
   value,
-  tone = "neutral",
   className,
 }: {
   label: React.ReactNode;
   value: React.ReactNode;
-  tone?: StatTone;
   className?: string;
 }) {
   return (

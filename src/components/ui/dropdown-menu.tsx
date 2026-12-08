@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 
 export const DropdownMenu = Menu.Root;
 export const DropdownMenuTrigger = Menu.Trigger;
-export const DropdownMenuSeparator = () => <Menu.Separator className="my-1 h-px bg-border" />;
 export const DropdownMenuContent = React.forwardRef<React.ElementRef<typeof Menu.Content>, React.ComponentPropsWithoutRef<typeof Menu.Content>>(({ className, sideOffset = 6, ...props }, ref) => (
   <Menu.Portal>
     <Menu.Content ref={ref} sideOffset={sideOffset} className={cn("z-[60] min-w-48 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-popover p-1 text-popover-foreground", className)} {...props} />

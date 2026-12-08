@@ -1,12 +1,6 @@
 // Shared survey question visualization used by SurveyResults
 // (which renders both real studies and canned examples).
 //
-// Chart rules:
-//  - kind="binary"        → donut (exactly 2 options)
-//  - kind="choice"        → horizontal bar
-//  - kind="scale"         → vertical bar + average stat
-//  - kind="text"          → quoted list
-
 import {
   Bar,
   BarChart,
@@ -36,7 +30,7 @@ const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
 
 // Shared ordered chart palette — every chart across all results pages should
 // pull colors from this list in this order so visualizations feel related.
-export const CHART_PALETTE = [
+const CHART_PALETTE = [
   "hsl(var(--chart-1))",
   "hsl(var(--chart-2))",
   "hsl(var(--chart-3))",
@@ -242,7 +236,6 @@ export function ScaleChart({
               </span>
             </>
           }
-          tone="neutral"
           className="py-0"
         />
       </div>
@@ -301,55 +294,5 @@ export function TextResponses({ responses }: { responses: string[] }) {
         </li>
       ))}
     </ul>
-  );
-}
-
-// ---------- top-level chooser ----------
-
-export type SurveyChartProps =
-  | {
-      kind: "choice";
-      options: string[];
-      counts: CountMap;
-      total: number;
-    }
-  | {
-      kind: "scale";
-      min: number;
-      max: number;
-      counts: CountMap;
-    }
-  | {
-      kind: "text";
-      responses: string[];
-    };
-
-/**
- * Render the right chart for a question. Binary detection (donut vs bar)
- * happens automatically when kind="choice" and options.length === 2.
- */
-export function SurveyChart(props: SurveyChartProps) {
-  if (props.kind === "text") {
-    return <TextResponses responses={props.responses} />;
-  }
-  if (props.kind === "scale") {
-    return <ScaleChart min={props.min} max={props.max} counts={props.counts} />;
-  }
-  // choice: donut for exactly 2 options, bar otherwise.
-  if (props.options.length === 2) {
-    return (
-      <BinaryDonut
-        options={props.options}
-        counts={props.counts}
-        total={props.total}
-      />
-    );
-  }
-  return (
-    <ChoiceChart
-      options={props.options}
-      counts={props.counts}
-      total={props.total}
-    />
   );
 }
