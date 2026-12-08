@@ -6,15 +6,24 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
+const PIXEL_ROWS = [
+  "..................",
+  "............##....",
+  "............##....",
+  "..........####....",
+  "..........####....",
+  "...........##.....",
+  "........######....",
+  "........######....",
+  "......########....",
+];
+
 function PixelBackground() {
   return <svg viewBox="0 0 288 144" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-36 w-72 fill-primary" shapeRendering="crispEdges">
     {Array.from({ length: 162 }, (_, index) => {
       const column = index % 18;
       const row = Math.floor(index / 18);
-      const density = ((column + 1) / 18) ** 1.1 * ((row + 1) / 9) ** 0.7;
-      // Stable, irregular thresholds fade by omission rather than transparency.
-      const noise = Math.sin((column + 1) * 127.1 + (row + 1) * 311.7) * 43758.5453;
-      if (noise - Math.floor(noise) >= density) return null;
+      if (PIXEL_ROWS[row][column] !== "#") return null;
       return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" />;
     })}
   </svg>;
