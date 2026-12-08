@@ -7,12 +7,12 @@ import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
 function PixelBackground() {
-  return <svg viewBox="0 0 240 128" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-14 w-28 fill-primary sm:h-24 sm:w-48" shapeRendering="crispEdges">
-    {Array.from({ length: 120 }, (_, index) => {
-      const column = index % 15;
-      const row = Math.floor(index / 15);
-      const strength = ((column + 1) / 15) ** 2 * ((row + 1) / 8) ** 1.5;
-      if (strength < 0.055 || (column * 3 + row * 5) % 7 === 0) return null;
+  return <svg viewBox="0 0 192 96" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-14 w-28 fill-primary sm:h-24 sm:w-48" shapeRendering="crispEdges">
+    {Array.from({ length: 72 }, (_, index) => {
+      const column = index % 12;
+      const row = Math.floor(index / 12);
+      const strength = ((column + 1) / 12) ** 2 * ((row + 1) / 6) ** 1.5;
+      if (strength < 0.015) return null;
       return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" opacity={Math.min(1, strength * 1.1)} />;
     })}
   </svg>;
