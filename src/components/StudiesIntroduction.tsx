@@ -6,31 +6,25 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
-/** Abstract method diagrams, using the application's existing color tokens. */
-function ResearchMethods() {
+/** One aligned sequence communicates the builder's modular structure. */
+function StudyBuilderDiagram() {
   return <svg viewBox="0 0 248 168" aria-hidden="true" className="h-auto w-56 shrink-0 text-foreground lg:w-64" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="miter">
-    <g transform="translate(8 8)">
-      <circle cx="8" cy="8" r="7" />
-      <circle cx="8" cy="8" r="3" className="fill-primary stroke-primary" />
-      <circle cx="8" cy="30" r="7" />
-      <circle cx="8" cy="52" r="7" />
-      <path d="M28 8h58M28 30h42M28 52h50" />
+    <path d="M124 40v16m0 32v16m0 32v16" />
+    <g>
+      <path d="M60 8h128v32H60zM84 8v32" />
+      <path d="M68 20h8v8h-8z" className="fill-primary" />
+      <path d="M96 20h64m-64 8h40" />
     </g>
-    <g transform="translate(142 8)">
-      <path d="M0 0h38v24H0zM48 0h38v24H48zM48 34h38v24H48z" />
-      <path d="M0 34h38v24H0z" className="fill-primary" />
-      <path d="M9 12h20M57 12h20M9 46h20M57 46h20" />
+    <g>
+      <path d="M60 56h128v32H60zM84 56v32" />
+      <path d="M68 68h8v8h-8zM96 68h24v8H96zM128 68h24v8h-24z" />
+      <path d="M160 68h16v8h-16z" className="fill-primary" />
     </g>
-    <g transform="translate(8 102)">
-      <path d="M35 0h22v16H35zM46 16v16M10 46V32h72v14M46 32v14M0 46h20v16H0zM36 46h20v16H36z" />
-      <path d="M72 46h20v16H72z" className="fill-primary" />
+    <g>
+      <path d="M60 104h128v32H60zM84 104v32" />
+      <path d="M68 116h8v8h-8zM96 116h64m-64 8h48" />
     </g>
-    <g transform="translate(142 98)">
-      <path d="M0 0h86v64H0zM0 12h86" />
-      <circle cx="44" cy="38" r="14" />
-      <circle cx="44" cy="38" r="5" className="fill-primary stroke-primary" />
-      <path d="m53 44 7 22 4-9 10-3z" className="fill-secondary" />
-    </g>
+    <path d="M120 152h8v8h-8z" className="fill-primary" />
   </svg>;
 }
 
@@ -72,7 +66,7 @@ export function StudiesIntroduction() {
       <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
       <p className="text-base">Create surveys, card sorts, tree tests, and first-click tests. Combine them in a single study and share it with a link.</p>
     </div>
-    <ResearchMethods />
+    <StudyBuilderDiagram />
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
         onClick={() => user ? dismiss.mutate(user.id) : setVisitorDismissed(true)}><X /></IconButton>
