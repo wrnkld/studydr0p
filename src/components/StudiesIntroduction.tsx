@@ -6,26 +6,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
-const PIXEL_ROWS = [
-  "..................",
-  "............##....",
-  "............##....",
-  "..........####....",
-  "..........####....",
-  "...........##.....",
-  "........######....",
-  "........######....",
-  "......########....",
-];
-
-function PixelBackground() {
+function BlockComposition() {
   return <svg viewBox="0 0 288 144" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-36 w-72 fill-primary" shapeRendering="crispEdges">
-    {Array.from({ length: 162 }, (_, index) => {
-      const column = index % 18;
-      const row = Math.floor(index / 18);
-      if (PIXEL_ROWS[row][column] !== "#") return null;
-      return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" />;
-    })}
+    <rect x="224" y="32" width="32" height="32" />
+    <rect x="160" y="72" width="96" height="32" />
+    <rect x="96" y="112" width="120" height="32" />
+    <rect x="224" y="112" width="32" height="32" />
   </svg>;
 }
 
@@ -63,7 +49,7 @@ export function StudiesIntroduction() {
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
   return <section aria-label="About StudyDrop" className="relative mb-8 flex flex-col items-start gap-8 bg-secondary p-6 sm:flex-row sm:items-center sm:p-8 lg:gap-12 lg:p-10">
-    <PixelBackground />
+    <BlockComposition />
     <div className="relative min-w-0 flex-1 self-stretch space-y-3">
       <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
       <p className="text-base">Build studies with surveys, card sorts, tree tests, and first-click tests. Share a link and collect responses.</p>
