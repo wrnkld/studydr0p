@@ -6,13 +6,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
-function BlockComposition() {
-  return <svg viewBox="0 0 288 144" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-36 w-72 fill-foreground opacity-[0.05]" shapeRendering="crispEdges">
-    <rect x="208" y="40" width="48" height="104" />
-    <rect x="96" y="96" width="112" height="48" />
-  </svg>;
-}
-
 export function StudiesIntroduction() {
   const { user, loading } = useAuth();
   const queryClient = useQueryClient();
@@ -46,11 +39,11 @@ export function StudiesIntroduction() {
 
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
-  return <section aria-label="About StudyDrop" className="relative mb-8 flex flex-col items-start gap-8 bg-secondary p-6 sm:flex-row sm:items-center sm:p-8 lg:gap-12 lg:p-10">
-    <BlockComposition />
-    <div className="relative min-w-0 flex-1 self-stretch space-y-3">
+  return <section aria-label="About StudyDrop" className="relative mb-8 border-l-4 border-primary bg-secondary p-6 sm:p-8 lg:p-10">
+    <div className="min-w-0 space-y-3">
       <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
-      <p className="text-base">Build studies with surveys, card sorts, tree tests, and first-click tests. Share a link and collect responses.</p>
+      <p className="text-base">Create surveys, card sorts, tree tests and first-click tests. Share a link and collect responses.</p>
+      <p className="text-base">Explore the example study below, or sign in to create your own.</p>
     </div>
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
