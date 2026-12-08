@@ -6,18 +6,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
-/** Solid geometry and deliberate negative space form abstract brand artwork. */
-function GeometricArtwork() {
-  return <svg viewBox="0 0 248 168" aria-hidden="true" className="h-auto w-56 shrink-0 fill-foreground lg:w-64">
-    <circle cx="50" cy="48" r="38" className="fill-primary" />
-    <rect x="104" y="10" width="24" height="76" />
-    <path d="M152 10a38 38 0 0 1 0 76Z" />
-    <path d="M12 104h88a44 44 0 0 1-88 0Z" />
-    <rect x="116" y="104" width="64" height="52" className="fill-primary" />
-    <circle cx="216" cy="130" r="22" />
-  </svg>;
-}
-
 export function StudiesIntroduction() {
   const { user, loading } = useAuth();
   const queryClient = useQueryClient();
@@ -56,7 +44,6 @@ export function StudiesIntroduction() {
       <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
       <p className="text-base">Create surveys, card sorts, tree tests, and first-click tests. Combine them in a single study and share it with a link.</p>
     </div>
-    <GeometricArtwork />
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
         onClick={() => user ? dismiss.mutate(user.id) : setVisitorDismissed(true)}><X /></IconButton>
