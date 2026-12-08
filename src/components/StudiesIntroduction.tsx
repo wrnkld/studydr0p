@@ -7,11 +7,9 @@ import { IconButton } from "@/components/ui/icon-button";
 import { toast } from "sonner";
 
 function BlockComposition() {
-  return <svg viewBox="0 0 288 144" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-36 w-72 fill-primary" shapeRendering="crispEdges">
-    <rect x="224" y="32" width="32" height="32" />
-    <rect x="160" y="72" width="96" height="32" />
-    <rect x="96" y="112" width="120" height="32" />
-    <rect x="224" y="112" width="32" height="32" />
+  return <svg viewBox="0 0 288 144" aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-36 w-72 fill-foreground opacity-[0.05]" shapeRendering="crispEdges">
+    <rect x="208" y="40" width="48" height="104" />
+    <rect x="96" y="96" width="112" height="48" />
   </svg>;
 }
 
