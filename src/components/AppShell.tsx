@@ -34,7 +34,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen w-full bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
-        <LayoutContainer className="flex h-full items-center gap-3">
+        <LayoutContainer className="flex h-full items-center gap-4">
           <Link to="/studies" aria-label="StudyDrop" className="mr-auto font-sans text-[18px] lowercase" style={{ fontWeight: 800, fontVariationSettings: "'ROND' 100" }}>StudyDrop</Link>
           <Button className="px-3" onClick={() => {
             const destination = "/studies/new";

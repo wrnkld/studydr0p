@@ -6,7 +6,6 @@ function ResultsRedirect() {
   return <Navigate to={`/studies/${id}?tab=results`} replace />;
 }
 import { Toaster as Sonner } from "@/components/ui/sonner";
-import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -34,7 +33,6 @@ function AppEntry() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
       <Sonner position="bottom-center" />
       <BrowserRouter>
         <AuthProvider>

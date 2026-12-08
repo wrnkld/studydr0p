@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { MemoryRouter } from "react-router-dom";
 
 const mocks = vi.hoisted(() => ({
   user: { id: "researcher-a" },
@@ -31,7 +32,7 @@ import { StudiesIntroduction } from "./StudiesIntroduction";
 
 function mount() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  return { ...render(<QueryClientProvider client={client}><TooltipProvider><StudiesIntroduction /></TooltipProvider></QueryClientProvider>), client };
+  return { ...render(<MemoryRouter><QueryClientProvider client={client}><TooltipProvider><StudiesIntroduction /></TooltipProvider></QueryClientProvider></MemoryRouter>), client };
 }
 
 describe("Studies introduction dismissal", () => {
