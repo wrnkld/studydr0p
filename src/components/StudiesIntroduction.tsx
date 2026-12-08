@@ -46,7 +46,7 @@ export function StudiesIntroduction() {
     <div className="min-w-0 space-y-3">
       <h1 className="text-4xl font-medium">A simpler way to do UX research.</h1>
       <p className="text-base">Build surveys, card sorts, tree tests and first-click tests. Share a link and collect responses. Completely free.</p>
-      <p className="text-base"><Link to="/examples/weeknight" className="hover:underline focus-visible:underline">Explore the example study</Link> or <button type="button" className="hover:underline focus-visible:underline" onClick={() => setAuthOpen(true)}>sign in</button> to create your own.</p>
+      <p className="text-base"><Link to="/examples/weeknight" className="text-primary hover:underline focus-visible:underline">Explore the example study</Link> or <button type="button" className="text-primary hover:underline focus-visible:underline" onClick={() => setAuthOpen(true)}>sign in</button> to create your own.</p>
     </div>
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
