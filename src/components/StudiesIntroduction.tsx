@@ -5,12 +5,14 @@ import { X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
+import AuthDialog from "@/components/AuthDialog";
 import { toast } from "sonner";
 
 export function StudiesIntroduction() {
   const { user, loading } = useAuth();
   const queryClient = useQueryClient();
   const [visitorDismissed, setVisitorDismissed] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
   const key = ["studies-introduction", user?.id];
   const preference = useQuery({
     queryKey: key,
@@ -42,13 +44,14 @@ export function StudiesIntroduction() {
 
   return <section aria-label="About StudyDrop" className="relative mb-8 bg-secondary p-6 sm:p-8 lg:p-10">
     <div className="min-w-0 space-y-3">
-      <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
-      <p className="text-base">A free tool for creating surveys, card sorts, tree tests and first-click tests. Share a link and collect responses.</p>
-      <p className="text-base"><Link to="/examples/weeknight" className="underline">Explore the example study</Link> below, or sign in to create your own.</p>
+      <h1 className="text-4xl font-medium">A simpler way to do UX research.</h1>
+      <p className="text-base">Build surveys, card sorts, tree tests and first-click tests. Share a link and collect responses. Completely free.</p>
+      <p className="text-base"><Link to="/examples/weeknight" className="underline">Explore the example study</Link> or <button type="button" className="underline" onClick={() => setAuthOpen(true)}>sign in</button> to create your own.</p>
     </div>
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
         onClick={() => user ? dismiss.mutate(user.id) : setVisitorDismissed(true)}><X /></IconButton>
     </div>
+    <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
   </section>;
 }
