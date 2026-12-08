@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { X } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -39,11 +40,11 @@ export function StudiesIntroduction() {
 
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
-  return <section aria-label="About StudyDrop" className="relative mb-8 border-l-4 border-primary bg-secondary p-6 sm:p-8 lg:p-10">
+  return <section aria-label="About StudyDrop" className="relative mb-8 bg-secondary p-6 sm:p-8 lg:p-10">
     <div className="min-w-0 space-y-3">
       <h1 className="text-4xl font-medium">UX research without the complexity.</h1>
-      <p className="text-base">Create surveys, card sorts, tree tests and first-click tests. Share a link and collect responses.</p>
-      <p className="text-base">Explore the example study below, or sign in to create your own.</p>
+      <p className="text-base">A free tool for creating surveys, card sorts, tree tests and first-click tests. Share a link and collect responses.</p>
+      <p className="text-base"><Link to="/examples/weeknight" className="underline">Explore the example study</Link> below, or sign in to create your own.</p>
     </div>
     <div className="absolute right-2 top-2">
       <IconButton label="Dismiss introduction" disabled={dismiss.isPending || (!!user && preference.isError)}
