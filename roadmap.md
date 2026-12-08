@@ -1,7 +1,7 @@
 # Tasks
 - [x] Match top navigation action spacing to the study toolbar and verify desktop/mobile.
 - [x] Remove confirmed unused code and run regression checks.
-- [ ] Apply the chosen banner-link treatment once answered.
+- [x] Apply interaction-only banner-link underlines and verify hover, keyboard focus and both destinations.
 - [x] Add the compact Studies introduction, custom SVG, and account-persisted dismissal; verify desktop/mobile layout and preference behavior without changing the owner's saved setting.
 - [x] Unify page and navigation containers, remove nested reading-width limits, and verify Preview/live layout parity on desktop and mobile.
 - [x] Simplify shared tabs so padded tab width equally controls the active underline and compact hover; verify all groups without layout changes.
