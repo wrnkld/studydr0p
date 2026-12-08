@@ -11,9 +11,11 @@ function PixelBackground() {
     {Array.from({ length: 162 }, (_, index) => {
       const column = index % 18;
       const row = Math.floor(index / 18);
-      const strength = ((column + 1) / 18) ** 2 * ((row + 1) / 9) ** 1.5;
-      if (strength < 0.015 || (column + row) % 4 === 0) return null;
-      return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" opacity={Math.min(1, strength * 1.1)} />;
+      const density = ((column + 1) / 18) ** 1.1 * ((row + 1) / 9) ** 0.7;
+      // Stable, irregular thresholds fade by omission rather than transparency.
+      const noise = Math.sin((column + 1) * 127.1 + (row + 1) * 311.7) * 43758.5453;
+      if (noise - Math.floor(noise) >= density) return null;
+      return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" />;
     })}
   </svg>;
 }
