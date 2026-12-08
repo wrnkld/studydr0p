@@ -12,7 +12,7 @@ function PixelBackground() {
       const column = index % 18;
       const row = Math.floor(index / 18);
       const strength = ((column + 1) / 18) ** 2 * ((row + 1) / 9) ** 1.5;
-      if (strength < 0.015) return null;
+      if (strength < 0.015 || (column + row) % 4 === 0) return null;
       return <rect key={index} x={column * 16} y={row * 16} width="12" height="12" opacity={Math.min(1, strength * 1.1)} />;
     })}
   </svg>;
