@@ -44,7 +44,7 @@ export function StudiesIntroduction() {
 
   return <section aria-label="About StudyDrop" className="relative mb-8 bg-secondary p-6 sm:p-8 lg:p-10">
     <div className="min-w-0 space-y-3">
-      <h1 className="text-4xl font-medium">A simpler way to do UX research.</h1>
+      <h1 className="text-[28px] font-medium">A simpler way to do UX research.</h1>
       <p className="text-base">Build surveys, card sorts, tree tests and first-click tests. Share a link and collect responses. Completely free.</p>
       <p className="text-base"><Link to="/examples/weeknight" className="text-primary hover:underline focus-visible:underline">Explore the example study</Link> or <button type="button" className="text-primary hover:underline focus-visible:underline" onClick={() => setAuthOpen(true)}>sign in</button> to create your own.</p>
     </div>
