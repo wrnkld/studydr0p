@@ -3,7 +3,8 @@ import type { CardRow, CategoryRow } from "@/lib/types";
 import type { TreeNodeRow } from "@/pages/participant/TreeTestParticipant";
 import type { StudyBlock } from "@/lib/blocks";
 import type { BlockResponseRow } from "@/components/study/BlockResults";
-const dinnerScreen = "/examples/weeknight-order-screen.png";
+import clickImage from "@/assets/weeknight-click.png.asset.json";
+const dinnerScreen = clickImage.url;
 
 export interface ExampleStudyData {
   id: string;
