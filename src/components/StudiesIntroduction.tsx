@@ -7,7 +7,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { IconButton } from "@/components/ui/icon-button";
 import AuthDialog from "@/components/AuthDialog";
 import { toast } from "sonner";
-import cornerGrid from "@/assets/corner-grid.svg.asset.json";
 
 export function StudiesIntroduction() {
   const { user, loading } = useAuth();
@@ -44,11 +43,6 @@ export function StudiesIntroduction() {
   if (loading || (user ? preference.isPending || preference.data === true : visitorDismissed)) return null;
 
   return <section aria-label="About StudyDrop" className="relative mb-8 bg-secondary p-6 sm:p-8 lg:p-10">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute -bottom-12 right-0 h-64 w-64 bg-foreground opacity-[0.04]"
-        style={{ maskImage: `url(${cornerGrid.url})`, maskSize: "contain", maskRepeat: "no-repeat",
-          WebkitMaskImage: `url(${cornerGrid.url})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat" }} />
-    </div>
     <div className="relative min-w-0 space-y-3">
       <h1 className="text-[28px] font-medium">A simpler way to do UX research.</h1>
       <p className="text-base">Build surveys, card sorts, tree tests and first-click tests. Share a link and collect responses. Completely free.</p>
