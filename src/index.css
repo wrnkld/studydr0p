@@ -93,7 +93,7 @@
   .page-title { @apply font-sans text-title font-medium; }
   .page-spacing { @apply py-10 sm:py-14; }
 
-  .participant-answer { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-none border border-primary-foreground bg-background p-4 text-body text-foreground; }
+  .participant-answer { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-none border border-primary-foreground bg-background p-4 text-body text-foreground shadow-small; }
   .participant-answer:hover { @apply bg-muted; }
   .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-large; }
   .participant-answer:focus-visible, .participant-answer:has(:focus-visible) { @apply outline outline-2 outline-offset-4 outline-foreground; }
