@@ -104,6 +104,11 @@
   .page-title { @apply font-sans text-4xl font-medium; }
   .page-spacing { @apply py-10 sm:py-14; }
 
+  .participant-answer { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-none border border-primary-foreground bg-background p-4 text-base text-foreground; }
+  .participant-answer:hover { @apply bg-muted; }
+  .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-primary-rest; }
+  .participant-answer:focus-visible, .participant-answer:has(:focus-visible) { @apply outline outline-2 outline-offset-4 outline-foreground; }
+
   /* Editable text reads as document text; a hairline underline marks it as editable on hover and focus. */
   .document-text, .document-input { letter-spacing: 0; box-shadow: inset 0 -1px 0 transparent; }
   .document-text:hover, .document-input:hover { box-shadow: inset 0 -1px 0 hsl(var(--input)); }

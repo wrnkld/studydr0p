@@ -161,17 +161,18 @@ function QuestionInput({
     return (
       <div className="space-y-3">
       <div className="inline-flex flex-col">
-          <div className="flex gap-2">
+          <div className="flex gap-3">
             {[1, 2, 3, 4, 5].map((n) => (
-              <Button
+              <button
                 key={n}
                 type="button"
-                variant="outline"
+                aria-pressed={value === String(n)}
+                data-selected={value === String(n)}
                 onClick={() => onChange(String(n))}
-                className={`w-10 text-base ${value === String(n) ? "bg-foreground text-background hover:bg-foreground hover:text-background" : ""}`}
+                className="participant-answer w-12 justify-center"
               >
                 {n}
-              </Button>
+              </button>
             ))}
           </div>
           {(left || right) && (
@@ -191,13 +192,14 @@ function QuestionInput({
       else onChange([...selected, opt]);
     };
     return (
-      <div className="space-y-0 border-t border-border">
+      <div className="space-y-3">
         {(q.options ?? []).map((opt, i) => {
           const checked = selected.includes(opt);
           return (
             <label
               key={i}
-              className="flex cursor-pointer items-center gap-3 border-b border-border px-2 py-3 hover:bg-muted has-[[data-state=checked]]:bg-muted"
+              className="participant-answer"
+              data-selected={checked}
             >
               <Checkbox
                 checked={checked}
@@ -212,11 +214,12 @@ function QuestionInput({
     );
   }
   return (
-    <RadioGroup className="gap-0 border-t border-border" value={(value as string) ?? ""} onValueChange={onChange}>
+    <RadioGroup className="gap-3" value={(value as string) ?? ""} onValueChange={onChange}>
       {(q.options ?? []).map((opt, i) => (
         <label
           key={i}
-          className="flex cursor-pointer items-center gap-3 border-b border-border px-2 py-3 hover:bg-muted has-[[data-state=checked]]:bg-muted"
+          className="participant-answer"
+          data-selected={value === opt}
         >
           <RadioGroupItem value={opt} id={`${q.id}-${i}`} />
           <span>{opt}</span>
