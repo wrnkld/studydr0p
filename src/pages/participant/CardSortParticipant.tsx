@@ -316,15 +316,15 @@ function DraggableCard({ id, label }: { id: string; label: string }) {
     useDraggable({ id });
   const style: React.CSSProperties = {
     transform: transform
-      ? `translate3d(${transform.x}px, ${transform.y}px, 0)`
+      ? `translate3d(${transform.x}px, ${transform.y}px, 0)${isDragging ? " rotate(-3deg)" : ""}`
       : undefined,
-    opacity: isDragging ? 0.6 : 1,
     touchAction: "none",
   };
   return (
     <Chip
       ref={setNodeRef}
       style={style}
+      className={cn("relative border-primary-foreground", isDragging ? "z-50 shadow-dialog" : "shadow-primary-rest")}
       draggable
       {...listeners}
       {...attributes}
