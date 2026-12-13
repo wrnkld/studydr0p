@@ -38,6 +38,7 @@ export function StudyPageHeader<T extends string>({
   activeTab,
   onTabChange,
   shareUrl,
+  blockCount = 0,
   onExport,
   onDelete,
   onBeforeShare,
@@ -50,6 +51,7 @@ export function StudyPageHeader<T extends string>({
   activeTab: T;
   onTabChange: (next: T) => void;
   shareUrl?: string | null;
+  blockCount?: number;
   onExport?: (() => void) | null;
   onDelete?: (() => void) | null;
   /** Saves pending edits and returns anything that must be fixed before the link can be shared. */
@@ -98,7 +100,7 @@ export function StudyPageHeader<T extends string>({
         <div className="flex shrink-0 items-center gap-actions py-2">
           {actions}
           {shareUrl && (
-            <Button disabled={preparingShare} onClick={async () => {
+            <Button disabled={blockCount === 0 || preparingShare} onClick={async () => {
               setPreparingShare(true);
               try { setIssues((await onBeforeShare?.()) || []); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }

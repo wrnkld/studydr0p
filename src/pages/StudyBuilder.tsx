@@ -349,6 +349,7 @@ export default function StudyBuilder() {
         activeTab={activeTab}
         onTabChange={(v) => setTab(v as TabKey)}
         shareUrl={shareUrl}
+        blockCount={blocks.length}
         onBeforeShare={async () => {
           await flush();
           if (dirtyStudy.current || dirtyBlocks.current.size > 0) throw new Error("Unsaved changes");
