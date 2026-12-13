@@ -72,6 +72,7 @@ export default {
       boxShadow: {
         "primary-rest": "var(--shadow-primary-rest)",
         "primary-hover": "var(--shadow-primary-hover)",
+        dialog: "var(--shadow-dialog)",
       },
     },
   },
