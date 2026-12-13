@@ -232,7 +232,6 @@ export default function TreeTestParticipant({
           const kids = childrenByParent.get(n.id) ?? [];
           const hasKids = kids.length > 0;
           const isOpen = expanded.has(n.id);
-          const isSelected = selectedNode?.id === n.id;
           return (
             <li key={n.id}>
               <div
@@ -241,11 +240,7 @@ export default function TreeTestParticipant({
                 <Button variant="ghost"
                   type="button"
                   onClick={() => handleNodeClick(n)}
-                  className={`flex flex-1 justify-start items-center gap-2 px-3 text-left text-body ${
-                    isSelected
-                      ? "bg-muted"
-                      : "hover:bg-accent"
-                  }`}
+                  className="flex flex-1 justify-start items-center gap-2 px-3 text-left text-body hover:bg-accent focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-inset focus-visible:ring-offset-0"
                 >
                   {hasKids ? (
                     isOpen ? (

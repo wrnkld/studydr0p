@@ -169,7 +169,7 @@ function QuestionInput({
                 aria-pressed={value === String(n)}
                 data-selected={value === String(n)}
                 onClick={() => onChange(String(n))}
-                className="participant-answer w-12 justify-center"
+                className="participant-answer participant-rating w-12 justify-center"
               >
                 {n}
               </button>
