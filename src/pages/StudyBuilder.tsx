@@ -427,7 +427,7 @@ export default function StudyBuilder() {
           </div>
 
           {activeTab === "preview" && (
-            <ParticipantShell branded title={shownTitle} description={description.trim() || undefined}>
+            <ParticipantShell title={shownTitle} description={description.trim() || undefined}>
               <InlinePreview
                 study={{ id: study.id, title: shownTitle, description: description.trim() || null }}
                 blocks={blocks}

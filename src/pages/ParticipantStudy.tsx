@@ -151,7 +151,7 @@ export default function ParticipantStudy() {
 
   return (
     <PageContainer space="md" className="pt-6 sm:pt-8">
-      <ParticipantShell title={study.title} description={study.description}>
+      <ParticipantShell branded title={study.title} description={study.description}>
         {body}
       </ParticipantShell>
     </PageContainer>
