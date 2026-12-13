@@ -261,37 +261,6 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
 
   return (
     <div className="space-y-8">
-      {/* ---------- Stacked bar chart ---------- */}
-      <section className="space-y-3">
-        <Kicker>By card</Kicker>
-
-        {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-foreground">
-          {categories.map((c) => (
-            <span key={c} className="inline-flex items-center gap-1.5">
-              <span
-                aria-hidden
-                className="inline-block h-2 w-2 rounded-full"
-                style={{ backgroundColor: colorFor(c) }}
-              />
-              {c}
-            </span>
-          ))}
-        </div>
-
-        <ul className="w-full space-y-3">
-          {chartData.map((entry) => (
-            <BarRow
-              key={entry.name as string}
-              entry={entry}
-              categories={categories}
-              colorFor={colorFor}
-              maxCardTotal={maxCardTotal}
-            />
-          ))}
-        </ul>
-      </section>
-
       {/* ---------- Matrix table ---------- */}
       <section className="space-y-3">
         <Kicker>Matrix</Kicker>
@@ -344,6 +313,37 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
             </tbody>
           </table>
         </div>
+      </section>
+
+      {/* ---------- Stacked bar chart ---------- */}
+      <section className="space-y-3">
+        <Kicker>By card</Kicker>
+
+        {/* Legend */}
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-foreground">
+          {categories.map((c) => (
+            <span key={c} className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden
+                className="inline-block h-2 w-2 rounded-full"
+                style={{ backgroundColor: colorFor(c) }}
+              />
+              {c}
+            </span>
+          ))}
+        </div>
+
+        <ul className="w-full space-y-3">
+          {chartData.map((entry) => (
+            <BarRow
+              key={entry.name as string}
+              entry={entry}
+              categories={categories}
+              colorFor={colorFor}
+              maxCardTotal={maxCardTotal}
+            />
+          ))}
+        </ul>
       </section>
     </div>
   );
