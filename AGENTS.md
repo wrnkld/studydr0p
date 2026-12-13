@@ -1,6 +1,6 @@
 # Architecture rules
 - Example studies render the existing participant and results components with seeded data, so examples and real studies cannot diverge.
-- Researcher and example pages share AppShell; New study is outlined on study detail/example routes to prioritize Share. Public participant links bypass it.
+- AppShell outlines New study on detail/example routes to prioritize Share; participant links bypass it.
 - Entry and legacy Home routes open Studies; the single example is an ordinary row in its list and sorts with the rest, and legal pages remain public so the app needs no separate dashboard.
 - Typography uses the root Tailwind scale; preserve local size exceptions. Shared headings and page rhythm live in src/index.css; action groups use gap-actions to prevent restyling drift.
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.
@@ -31,4 +31,5 @@
 - All view switches use the shared Radix Tabs primitives, keeping tab spacing, typography, underline and keyboard focus identical; Studies remains a separate link.
 - CSV export lives in `src/lib/exportCsv.ts` and loads the saved study on each call, so the Studies list and the study header share one export that cannot go stale.
 - Responses headings come from `blockPrompts` and counts/percentages from `src/lib/format.ts` (`plural`, `percentShares`), so every method words prompts and rounds shares the same way.
-- Sonner is the sole notification system, avoiding an unused parallel store and provider.
+- Sonner is the sole notification system.
+- BuildOutline reads mounted block prompts and tracks scrolling locally; editors stay mounted to preserve autosave.

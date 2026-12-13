@@ -1,3 +1,3 @@
 # Tasks
-- [x] Consolidate shared heading and action-spacing styles; remove redundant control overrides.
-- [x] Verify unchanged desktop/mobile appearance and run regression tests.
+- [x] Add a Build-only sticky block outline with live titles and scroll tracking.
+- [x] Verify navigation, active highlighting and unchanged Preview/Responses; run regression tests.

@@ -15,6 +15,7 @@ import FirstClickBuilder from "./builders/FirstClickBuilder";
 import StudyResultsView from "@/components/StudyResultsView";
 import BlockRunner from "@/components/study/BlockRunner";
 import { BlockSaveProvider } from "@/components/study/BlockSaveContext";
+import { BuildOutline } from "@/components/study/BuildOutline";
 import { PageContainer } from "@/components/study/primitives";
 import { loadBlockContent, studyIssues, type BlockContent } from "@/lib/studyReadiness";
 import { ParticipantShell } from "@/components/study/ParticipantShell";
@@ -60,6 +61,7 @@ export default function StudyBuilder() {
   const [deleting, setDeleting] = useState(false);
   const [blockToDelete, setBlockToDelete] = useState<StudyBlock | null>(null);
   const registry = useRef(new Map<string, () => Promise<boolean>>()).current;
+  const buildContainer = useRef<HTMLDivElement>(null);
   const { exportCsv } = useStudyToolbar();
 
   // ---- Autosave: edits mark the study or a block dirty; a short pause saves them. ----
@@ -363,7 +365,9 @@ export default function StudyBuilder() {
       />
       <PageContainer space="md" className="pt-6 sm:pt-8">
         <div className="w-full">
-          <div className={activeTab === "build" ? "" : "hidden"}>
+          <div ref={buildContainer} className={activeTab === "build" ? "grid items-start gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8" : "hidden"}>
+            <BuildOutline blocks={blocks} container={buildContainer} visible={activeTab === "build"} />
+            <div className={blocks.length ? "min-w-0" : "min-w-0 md:col-span-2"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>
               <div className="space-y-2 pb-6">
                 <DocumentText title label="Title" value={title} placeholder="Untitled"
@@ -376,7 +380,7 @@ export default function StudyBuilder() {
                 {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article className="study-document-section border-t border-border pb-6 pt-3" aria-label={`Block ${i + 1}`}>
+                    <article id={`block-${b.id}`} data-block-id={b.id} className="study-document-section border-t border-border pb-6 pt-3" aria-label={`Block ${i + 1}`}>
                       <div className="mb-3 flex items-center gap-1">
                         <p className="mr-auto text-xs font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
@@ -397,6 +401,7 @@ export default function StudyBuilder() {
                 <div className="border-t border-border pt-4"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
               </div>
             </BlockSaveProvider>
+            </div>
           </div>
 
           {activeTab === "preview" && (
