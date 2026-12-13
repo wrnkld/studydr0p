@@ -128,7 +128,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
   return (
     <div className="space-y-4">
       {blocks.length > 1 && (
-        <p className="text-xs text-foreground">Step {step}</p>
+        <p className="text-xs text-foreground">Step {step} of {blocks.length}</p>
       )}
       <div key={block.id}>{body}</div>
     </div>
