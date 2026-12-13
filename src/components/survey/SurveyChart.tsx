@@ -106,7 +106,7 @@ export function ScaleChart({
 
   return (
     <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-      <div className="shrink-0 sm:w-32">
+      <div className="shrink-0 sm:w-44">
         <Stat
           label="Average"
           value={
@@ -117,7 +117,6 @@ export function ScaleChart({
               </span>
             </>
           }
-          className="py-0"
         />
       </div>
       <ChartContainer

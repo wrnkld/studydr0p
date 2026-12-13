@@ -159,10 +159,10 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("relative border-l border-border pl-5 py-2", className)}>
+    <div className={cn("relative min-w-0 border border-primary-foreground bg-background p-4 shadow-primary-rest", className)}>
       <ResultLabel>{label}</ResultLabel>
       <div
-        className="mt-1 text-4xl font-normal tabular-nums text-foreground"
+        className="mt-1 break-words text-[40px] leading-tight font-[700] tabular-nums text-foreground sm:text-[48px]"
       >
         {value}
       </div>
