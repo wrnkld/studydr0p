@@ -1,6 +1,6 @@
 # Architecture rules
 - Example studies render the existing participant and results components with seeded data, so examples and real studies cannot diverge.
-- Researcher and example pages share the AppShell top navigation (no sidebar); public participant links bypass it to preserve the standalone participant experience.
+- Researcher and example pages share AppShell; New study is outlined on study detail/example routes to prioritize Share. Public participant links bypass it.
 - Entry and legacy Home routes open Studies; the single example is an ordinary row in its list and sorts with the rest, and legal pages remain public so the app needs no separate dashboard.
 - Typography uses the root Tailwind scale; preserve local size exceptions. Shared headings and page rhythm live in src/index.css; action groups use gap-actions to prevent restyling drift.
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.

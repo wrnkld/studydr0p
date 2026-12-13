@@ -36,7 +36,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
         <LayoutContainer className="flex h-full items-center gap-actions">
           <Link to="/studies" aria-label="StudyDrop" className="mr-auto font-sans text-[18px] lowercase" style={{ fontWeight: 800, fontVariationSettings: "'ROND' 100" }}>StudyDrop</Link>
-          <Button className="px-3" onClick={() => {
+          <Button variant={/^\/studies\/(?!new(?:\/|$))[^/]+(?:\/|$)/.test(location.pathname) || location.pathname === "/examples/weeknight" ? "outline" : "default"} className="px-3" onClick={() => {
             const destination = "/studies/new";
             user ? navigate(destination) : requestAuth(destination);
           }}>New study</Button>
