@@ -1,4 +1,4 @@
 # Tasks
-- [x] Adjust card-sort rest and drag shadows, selected rating shadow and tree-row focus.
-- [x] Anchor toasts bottom-right without changing other colors or layouts.
-- [x] Verify all four treatments on desktop and mobile; all 45 regression tests pass.
+- [x] Remove the header mark while preserving the wordmark.
+- [x] Replace favicon and all existing icon sizes with black Archivo 900 “s” on sharp orange square.
+- [x] Verify header and favicon on desktop and mobile; all 45 regression tests pass.

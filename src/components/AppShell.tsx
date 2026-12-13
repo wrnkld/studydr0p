@@ -36,9 +36,6 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
         <LayoutContainer className="flex h-full items-center gap-actions">
           <Link to="/studies" aria-label="StudyDrop" className="mr-auto inline-flex items-center gap-2 font-sans text-body tracking-normal lowercase" style={{ fontWeight: 900 }}>
-            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-4 w-4 shrink-0 overflow-visible text-primary" style={{ filter: "drop-shadow(var(--shadow-small))" }}>
-              <path d="M3.5.5H12.5A3 3 0 0 1 15.5 3.5V9.5A3 3 0 0 1 12.5 12.5H5.5L.5 15.5V3.5A3 3 0 0 1 3.5.5Z" fill="currentColor" className="stroke-primary-foreground" strokeWidth={1} strokeLinejoin="round" />
-            </svg>
             StudyDrop
           </Link>
           <Button variant={/^\/studies\/(?!new(?:\/|$))[^/]+(?:\/|$)/.test(location.pathname) || location.pathname === "/examples/weeknight" ? "outline" : "default"} className="px-3" onClick={() => {
