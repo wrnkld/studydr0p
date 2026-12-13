@@ -169,7 +169,7 @@ export function TextResponses({ responses }: { responses: string[] }) {
   return (
     <ul className="w-full space-y-3">
       {responses.map((r, i) => (
-        <li key={i} className="border-l-2 pl-4 text-body leading-relaxed">
+        <li key={i} className="border-l pl-4 text-body leading-relaxed">
           {r}
         </li>
       ))}

@@ -324,7 +324,7 @@ function DraggableCard({ id, label }: { id: string; label: string }) {
     <Chip
       ref={setNodeRef}
       style={style}
-      className={cn("relative border-primary-foreground", isDragging ? "z-50 shadow-dialog" : "shadow-primary-rest")}
+      className={cn("relative border-primary-foreground shadow-large", isDragging && "z-50")}
       draggable
       {...listeners}
       {...attributes}

@@ -160,7 +160,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
               />
               {previewZone && previewZone.w > 0 && previewZone.h > 0 && (
                 <div
-                  className="pointer-events-none absolute border-2 border-foreground bg-foreground/15"
+                  className="pointer-events-none absolute border border-foreground bg-foreground/15"
                   style={{
                     left: `${previewZone.x}%`,
                     top: `${previewZone.y}%`,

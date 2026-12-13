@@ -126,7 +126,7 @@ export default function ParticipantStudy() {
           description="Your response has been recorded."
           className="text-center [&_header]:border-0 [&_header]:pb-0 [&_h1]:text-display [&_h1]:font-[700]"
         >
-          <div aria-hidden="true" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-[3px] border-primary-foreground bg-background shadow-primary-rest">
+          <div aria-hidden="true" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-primary-foreground bg-background shadow-large">
             <svg viewBox="0 0 48 48" className="h-12 w-12 text-primary" fill="none">
               <path d="m10 24 9 9 19-19" stroke="currentColor" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" />
             </svg>

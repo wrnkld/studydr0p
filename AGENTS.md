@@ -21,7 +21,7 @@
 - IconButton centralizes named secondary actions and hover/focus tooltips; delete-only overflow menus and the duplicate-action wrapper are not separate UI implementations.
 
 - Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
-- Shared Button shares tactile states for primary, outline and destructive using shadow tokens; other variants stay flat to prevent drift.
+- Raised surfaces use only small/large shadow tokens (buttons/inputs vs cards/modals) and 1px borders; pressed buttons lose their shadow, keeping two sizes.
 - All interface and chart typography uses the locally hosted variable font through the root font tokens; its license ships beside it, avoiding external font dependencies.
 - Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
 - StudyPageHeader owns centered action spacing with a uniform 16px gap and shared square IconButtons; save-status content has no outer margin, preventing tab-specific spacing drift.

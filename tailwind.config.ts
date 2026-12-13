@@ -71,9 +71,8 @@ export default {
         sm: "var(--radius)",
       },
       boxShadow: {
-        "primary-rest": "var(--shadow-primary-rest)",
-        "primary-hover": "var(--shadow-primary-hover)",
-        dialog: "var(--shadow-dialog)",
+        small: "var(--shadow-small)",
+        large: "var(--shadow-large)",
       },
     },
   },

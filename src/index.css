@@ -44,9 +44,8 @@
     --chart-axis: 60.0000 4.4025% 31.1765%;
     --chart-grid: 60.0000 12.8205% 84.7059%;
     --overlay: 0.0000 0.0000% 9.8039%;
-    --shadow-primary-rest: 3px 3px 0 hsl(var(--primary-foreground));
-    --shadow-primary-hover: 4px 4px 0 hsl(var(--primary-foreground));
-    --shadow-dialog: 8px 8px 0 hsl(var(--primary-foreground));
+    --shadow-small: 3px 3px 0 hsl(var(--primary-foreground));
+    --shadow-large: 8px 8px 0 hsl(var(--primary-foreground));
     --radius: 0px;
   }
   .dark {
@@ -106,7 +105,7 @@
 
   .participant-answer { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-none border border-primary-foreground bg-background p-4 text-body text-foreground; }
   .participant-answer:hover { @apply bg-muted; }
-  .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-primary-rest; }
+  .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-large; }
   .participant-answer:focus-visible, .participant-answer:has(:focus-visible) { @apply outline outline-2 outline-offset-4 outline-foreground; }
 
   /* Editable text reads as document text; a hairline underline marks it as editable on hover and focus. */

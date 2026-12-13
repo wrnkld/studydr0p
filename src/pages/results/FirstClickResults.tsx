@@ -173,7 +173,7 @@ export default function FirstClickResults({
         {/* Correct zone outline */}
         {zone && (
           <div
-            className="pointer-events-none absolute border-2 border-primary bg-primary/10"
+            className="pointer-events-none absolute border border-primary bg-primary/10"
             style={{
               left: `${zone.x}%`,
               top: `${zone.y}%`,
