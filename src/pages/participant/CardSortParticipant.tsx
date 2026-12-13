@@ -373,16 +373,13 @@ function CategoryZone({
 }) {
   const { setNodeRef, isOver } = useDroppable({ id });
   const isEmpty = cardCount === 0;
-  const showSolid = isOver || !isEmpty;
 
   return (
     <div
       ref={setNodeRef}
       className={cn(
-        "rounded-lg p-3 min-h-[88px] flex",
-        !showSolid && "border border-dashed border-border",
-        showSolid && "border border-foreground bg-card",
-        isOver && "bg-muted",
+        "rounded-lg border border-primary-foreground p-3 min-h-[88px] flex",
+        isOver ? "bg-primary/10" : "bg-card",
       )}
     >
       <div className="flex w-full flex-col gap-2">
