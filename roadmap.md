@@ -1,3 +1,3 @@
 # Tasks
-- [x] Add a Build-only sticky block outline with live titles and scroll tracking.
-- [x] Verify navigation, active highlighting and unchanged Preview/Responses; run regression tests.
+- [x] Remove redundant result tiles and donuts while retaining unique metrics and bar values.
+- [x] Verify all example block results and run regression tests.

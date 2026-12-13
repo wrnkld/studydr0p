@@ -2,8 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { TreeTestConfig, TreeTestTask } from "@/lib/types";
 import { ResultLabel, SectionHeader, Stat, StatGrid } from "@/components/study/primitives";
-import { percentShares } from "@/lib/format";
-import { ChoiceChart, BinaryDonut, type CountMap } from "@/components/survey/SurveyChart";
+import { ChoiceChart, type CountMap } from "@/components/survey/SurveyChart";
 
 interface ResponseRow {
   id: string;
@@ -104,11 +103,6 @@ export default function TreeTestResults({ studyId, config, responses, initialNod
       }
 
       const total = results.length;
-      const correct = results.filter(
-        (r) => r.selected_node_id === task.correct_node_id,
-      ).length;
-      // Same shares as the Correct / Incorrect chart below, so the two always agree.
-      const successRate = percentShares([correct, total - correct])[0];
 
       const avgClicks =
         total > 0
@@ -151,8 +145,6 @@ export default function TreeTestResults({ studyId, config, responses, initialNod
       return {
         task,
         total,
-        correct,
-        successRate,
         avgClicks,
         directness,
         correctLabel,
@@ -176,19 +168,10 @@ export default function TreeTestResults({ studyId, config, responses, initialNod
             title={ta.task.text}
           />
 
-          <StatGrid cols={4}>
-            <Stat label="Responses" value={ta.total} />
-            <Stat label="Success rate" value={`${ta.successRate}%`} />
+          <StatGrid cols={2}>
             <Stat label="Avg clicks" value={ta.avgClicks} />
             <Stat label="Directness" value={`${ta.directness}%`} />
           </StatGrid>
-
-          {/* Success / Fail donut */}
-          <BinaryDonut
-            options={["Correct", "Incorrect"]}
-            counts={{ Correct: ta.correct, Incorrect: ta.total - ta.correct }}
-            total={ta.total}
-          />
 
           {/* Destination distribution as horizontal bar chart */}
           <div className="space-y-2">

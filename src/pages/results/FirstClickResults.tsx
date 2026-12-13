@@ -139,8 +139,7 @@ export default function FirstClickResults({
 
   return (
     <div className="space-y-6">
-      <StatGrid cols={zone ? 3 : 2}>
-        <Stat label="Responses" value={points.length} />
+      <StatGrid cols={2} className={zone ? undefined : "grid-cols-1"}>
         {zone && (
           <Stat label="Success rate" value={`${successRate}%`} />
         )}

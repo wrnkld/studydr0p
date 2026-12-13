@@ -5,9 +5,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
-  Pie,
-  PieChart,
   XAxis,
   YAxis,
 } from "recharts";
@@ -27,22 +24,6 @@ const GRID_COLOR = "hsl(var(--chart-grid))";
 const CHART_HEIGHT = 240;
 // Tight margins so the plotted area uses the full container width.
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
-
-// Shared ordered chart palette — every chart across all results pages should
-// pull colors from this list in this order so visualizations feel related.
-const CHART_PALETTE = [
-  "hsl(var(--chart-1))",
-  "hsl(var(--chart-2))",
-  "hsl(var(--chart-3))",
-  "hsl(var(--chart-4))",
-  "hsl(var(--chart-5))",
-  "hsl(var(--chart-6))",
-  "hsl(var(--chart-7))",
-  "hsl(var(--chart-8))",
-];
-
-// Donut palette for binary: first two slots of the shared palette.
-const BINARY_COLORS = [CHART_PALETTE[0], CHART_PALETTE[1]];
 
 const barConfig = {
   value: { label: "Responses", color: "hsl(var(--chart-1))" },
@@ -99,106 +80,6 @@ export function ChoiceChart({
         );
       })}
     </ul>
-  );
-}
-
-export function BinaryDonut({
-  options,
-  counts,
-  total,
-}: {
-  options: string[];
-  counts: CountMap;
-  total: number;
-}) {
-  const data = options.map((label) => ({ label, value: counts[label] ?? 0 }));
-  const sum = data.reduce((s, d) => s + d.value, 0);
-  if (sum === 0) {
-    return <p className="text-base text-foreground">No answers.</p>;
-  }
-
-  const shares = percentShares(data.map((d) => d.value), total);
-
-  // If options are Yes/No, force Yes=blue No=red. Otherwise color by index.
-  const yesIndex = options.findIndex((o) => /^(yes|true)$/i.test(o));
-  const colorFor = (i: number) => {
-    if (yesIndex === 0) return BINARY_COLORS[i === 0 ? 0 : 1];
-    if (yesIndex === 1) return BINARY_COLORS[i === 1 ? 0 : 1];
-    return BINARY_COLORS[i % BINARY_COLORS.length];
-  };
-
-  // Build a chart config so labels show in tooltip.
-  const config: ChartConfig = {};
-  data.forEach((d, i) => {
-    config[d.label] = { label: d.label, color: colorFor(i) };
-  });
-
-  return (
-    <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-10">
-      <ChartContainer
-        config={config}
-        className="aspect-square w-full max-w-[200px]"
-      >
-        <PieChart>
-          <ChartTooltip
-            content={
-              <ChartTooltipContent
-                formatter={(value, name) => {
-                  const n = Number(value);
-                  const pct = shares[data.findIndex((d) => d.label === String(name))] ?? 0;
-                  return (
-                     <div className="flex w-full justify-between gap-4">
-                       <span>{String(name)}</span>
-                       <span className="font-normal tabular-nums">
-                         {n} · {pct}%
-                       </span>
-                     </div>
-                  );
-                }}
-              />
-            }
-          />
-          <Pie
-            data={data}
-            dataKey="value"
-            nameKey="label"
-            innerRadius="68%"
-            outerRadius="85%"
-            stroke="hsl(var(--background))"
-            strokeWidth={2}
-            isAnimationActive={false}
-          >
-            {data.map((_, i) => (
-              <Cell key={i} fill={colorFor(i)} />
-            ))}
-          </Pie>
-        </PieChart>
-      </ChartContainer>
-      <ul className="w-full min-w-0 space-y-3 text-base">
-        {data.map((d, i) => {
-          const pct = shares[i];
-          return (
-            <li
-              key={d.label}
-              className="grid grid-cols-[12px_minmax(0,1fr)_3rem_3rem] items-center gap-x-3"
-            >
-              <span
-                aria-hidden
-                className="inline-block h-3 w-3 rounded-full"
-                style={{ backgroundColor: colorFor(i) }}
-              />
-              <span>{d.label}</span>
-              <span className="text-right tabular-nums text-foreground">
-                 {d.value}
-               </span>
-               <span className="text-right tabular-nums text-foreground">
-                 {pct}%
-               </span>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
   );
 }
 

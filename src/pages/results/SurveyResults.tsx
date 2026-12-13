@@ -5,7 +5,6 @@ import {
   ChoiceChart,
   ScaleChart,
   TextResponses,
-  BinaryDonut,
   type CountMap,
 } from "@/components/survey/SurveyChart";
 import { SectionHeader } from "@/components/study/primitives";
@@ -93,9 +92,7 @@ export default function SurveyResults({ studyId, config, responses }: Props) {
 // Picks the chart type based on question type and option count.
 //  - open_text         → list
 //  - likert (1..5)     → scale chart with average
-//  - single_choice / multiple_choice
-//      exactly 2 opts  → donut
-//      otherwise       → horizontal bar
+//  - single_choice / multiple_choice → horizontal bars
 function QuestionViz({
   q,
   counts,
@@ -115,8 +112,5 @@ function QuestionViz({
   }
   // single_choice / multiple_choice
   const options = q.options && q.options.length > 0 ? q.options : Object.keys(counts);
-  if (options.length === 2) {
-    return <BinaryDonut options={options} counts={counts} total={total} />;
-  }
   return <ChoiceChart options={options} counts={counts} total={total} />;
 }
