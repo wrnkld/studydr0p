@@ -22,7 +22,7 @@
 
 - Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
 - Shadow tokens: small for pressable controls, large for modals/toasts; everything else is 1px border only. Build text fields have gray bottom borders, black on focus, without shadows; scope this to Build to preserve public forms.
-- UI and charts use Archivo via the root font token; header wordmark uses weight 900 at normal width without a mark. Favicon embeds the font glyph as a path so it needs no external font.
+- UI and charts use Archivo via the root font token; header wordmark uses weight 900 at normal width without a mark. Favicon is a flat selected-radio mark drawn in SVG; PNG sizes are rasterized from it.
 - Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
 - StudyPageHeader owns centered action spacing with a uniform 16px gap and shared square IconButtons; save-status content has no outer margin, preventing tab-specific spacing drift.
 - Builder save status sits in the study toolbar before Share; blocks are added only by the one Add a block button after the last block.
