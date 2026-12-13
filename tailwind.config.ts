@@ -6,11 +6,11 @@ export default {
   prefix: "",
   theme: {
     fontSize: {
-      small: ["14px", { lineHeight: "20px" }],
-      body: ["16px", { lineHeight: "24px" }],
-      large: ["24px", { lineHeight: "32px" }],
-      title: ["32px", { lineHeight: "40px" }],
-      display: ["48px", { lineHeight: "56px" }],
+      small: ["14px", { lineHeight: "20px", letterSpacing: "0.01em" }],
+      body: ["16px", { lineHeight: "24px", letterSpacing: "0.01em" }],
+      large: ["24px", { lineHeight: "32px", letterSpacing: "0" }],
+      title: ["32px", { lineHeight: "40px", letterSpacing: "0" }],
+      display: ["48px", { lineHeight: "56px", letterSpacing: "0" }],
     },
     fontWeight: { normal: "400", medium: "500" },
     extend: {
