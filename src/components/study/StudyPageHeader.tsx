@@ -104,7 +104,7 @@ export function StudyPageHeader<T extends string>({
             <Tooltip disableHoverableContent>
               <TooltipTrigger asChild>
                 <span className="inline-flex shrink-0" tabIndex={blockCount === 0 ? 0 : undefined}>
-            <Button disabled={blockCount === 0 || preparingShare} onClick={async () => {
+            <Button className="disabled:border-input disabled:bg-transparent disabled:text-muted-foreground disabled:shadow-none disabled:opacity-100" disabled={blockCount === 0 || preparingShare} onClick={async () => {
               setPreparingShare(true);
               try { setIssues((await onBeforeShare?.()) || []); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }
