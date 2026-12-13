@@ -366,7 +366,7 @@ export default function StudyBuilder() {
       />
       <PageContainer space="md" className="pt-6 sm:pt-8">
         <div className="w-full">
-          <div ref={buildContainer} className={activeTab === "build" ? "grid items-start gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8" : "hidden"}>
+          <div ref={buildContainer} className={`study-builder-fields ${activeTab === "build" ? "grid items-start gap-6 md:grid-cols-[180px_minmax(0,1fr)] md:gap-8" : "hidden"}`}>
             <BuildOutline blocks={blocks} container={buildContainer} visible={activeTab === "build"} />
             <div className={blocks.length ? "min-w-0" : "min-w-0 md:col-span-2"}>
             <BlockSaveProvider registry={registry} onDirty={markDirty}>

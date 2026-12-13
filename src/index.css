@@ -126,6 +126,20 @@
     --tw-ring-offset-shadow: 0 0 #0000;
     box-shadow: var(--shadow-small);
   }
+
+  /* Build text stays flat; scope this exception away from participant and account fields. */
+  .study-builder-fields :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]), textarea) {
+    border: 0;
+    border-bottom: 1px solid hsl(var(--input));
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .study-builder-fields :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="color"]), textarea):focus {
+    border-bottom-color: hsl(var(--primary-foreground));
+    outline: none;
+    box-shadow: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
