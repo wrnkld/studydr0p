@@ -88,8 +88,8 @@ export default function Studies() {
         {sorted.map(study => <li key={study.id} className={rowStyle}>
           <Link to={study.example ? "/examples/weeknight" : `/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {study.title}
+            {study.example && <span className="ml-2 hidden bg-muted px-1.5 py-0.5 align-middle text-xs font-normal text-muted-foreground sm:inline-flex">Example</span>}
           </Link>
-          <span className="hidden flex-1 text-base text-muted-foreground sm:block">{study.example ? "Example" : ""}</span>
           <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{study.responseCount}</span>
           <div className="relative z-10 flex w-[104px] shrink-0 justify-end gap-1">
             {study.example ? <DuplicateExampleButton /> : <>
