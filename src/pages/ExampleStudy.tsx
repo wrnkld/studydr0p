@@ -11,7 +11,7 @@ import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 
 export default function ExampleStudy() {
   const study = WEEKNIGHT_STUDY;
-  useDocumentTitle(`${study.title} · StudyDrop`);
+  useDocumentTitle(`${study.title} · studydrop`);
   const [tab, setTab] = useState<"preview" | "results">("results");
   const [mine, setMine] = useState<BlockResponseRow[]>([]);
   const [run, setRun] = useState(0);

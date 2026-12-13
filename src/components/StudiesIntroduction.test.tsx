@@ -20,32 +20,32 @@ describe("Studies introduction visibility", () => {
 
   it("shows the introduction to signed-out visitors", () => {
     mount();
-    expect(screen.getByRole("region", { name: "About StudyDrop" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "About studydrop" })).toBeVisible();
   });
 
   it("hides the introduction for signed-in users", () => {
     auth.user = { id: "researcher-a" };
     mount();
-    expect(screen.queryByRole("region", { name: "About StudyDrop" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "About studydrop" })).not.toBeInTheDocument();
   });
 
   it("hides the introduction while authentication loads", () => {
     auth.loading = true;
     mount();
-    expect(screen.queryByRole("region", { name: "About StudyDrop" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "About studydrop" })).not.toBeInTheDocument();
   });
 
   it("lets visitors dismiss the introduction", () => {
     mount();
     fireEvent.click(screen.getByRole("button", { name: "Dismiss introduction" }));
-    expect(screen.queryByRole("region", { name: "About StudyDrop" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "About studydrop" })).not.toBeInTheDocument();
   });
 
   it("removes the visible introduction when the visitor signs in", () => {
     const view = mount();
-    expect(screen.getByRole("region", { name: "About StudyDrop" })).toBeVisible();
+    expect(screen.getByRole("region", { name: "About studydrop" })).toBeVisible();
     auth.user = { id: "researcher-a" };
     view.rerender(<MemoryRouter><TooltipProvider><StudiesIntroduction /></TooltipProvider></MemoryRouter>);
-    expect(screen.queryByRole("region", { name: "About StudyDrop" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "About studydrop" })).not.toBeInTheDocument();
   });
 });

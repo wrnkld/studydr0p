@@ -33,7 +33,7 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "StudyDrop"
+const SITE_NAME = "studydrop"
 const SENDER_DOMAIN = "notify.studydrop.app"
 const ROOT_DOMAIN = "studydrop.app"
 const FROM_DOMAIN = "studydrop.app" // Domain shown in From address (Resend-verified sending domain)

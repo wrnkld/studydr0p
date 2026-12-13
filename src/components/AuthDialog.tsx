@@ -104,7 +104,7 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
             },
           })
           .catch(() => {});
-        toast.success("Welcome to StudyDrop");
+        toast.success("Welcome to studydrop");
         onOpenChange(false);
         reset();
         if (onAuthed && data.user) onAuthed(data.user);

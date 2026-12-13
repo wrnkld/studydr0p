@@ -1,4 +1,4 @@
 # Tasks
-- [x] Remove the header mark while preserving the wordmark.
-- [x] Replace favicon and all existing icon sizes with black Archivo 900 “s” on sharp orange square.
-- [x] Verify header and favicon on desktop and mobile; all 45 regression tests pass.
+- [x] Lowercase studydrop in app copy, page titles and email templates.
+- [x] Use the shared outline button for Delete account without changing confirmation.
+- [x] Deploy updated email functions; verify five email previews and desktop/mobile account styling. All 45 tests pass.

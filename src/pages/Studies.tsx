@@ -18,7 +18,7 @@ type StudyRow = { id: string; title: string; slug: string | null; responseCount:
 type SortKey = "title" | "responses";
 
 export default function Studies() {
-  useDocumentTitle("Studies · StudyDrop");
+  useDocumentTitle("Studies · studydrop");
   const { user, loading: authLoading } = useAuth();
   const [studies, setStudies] = useState<StudyRow[]>([]);
   const [loading, setLoading] = useState(true);

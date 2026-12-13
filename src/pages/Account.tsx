@@ -11,7 +11,7 @@ import { LegalContent } from "@/components/legal/LegalContent";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 
 export default function Account() {
-  useDocumentTitle("Account · StudyDrop");
+  useDocumentTitle("Account · studydrop");
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -45,7 +45,7 @@ export default function Account() {
       </section>
       <section aria-labelledby="delete-heading" className="grid grid-cols-[100px_1fr] items-center gap-4 py-5">
         <h2 id="delete-heading" className="text-body font-normal">Uh-oh</h2>
-        <div><Button variant="link" className="h-auto p-0 text-destructive hover:text-destructive" onClick={() => setConfirming(true)}>Delete account</Button></div>
+        <div><Button variant="outline" onClick={() => setConfirming(true)}>Delete account</Button></div>
       </section>
     </div>
     <AlertDialog open={confirming} onOpenChange={next => { if (!deleting) setConfirming(next); }}>

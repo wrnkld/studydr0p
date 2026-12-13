@@ -1,6 +1,6 @@
 {
-  "name": "StudyDrop",
-  "short_name": "StudyDrop",
+  "name": "studydrop",
+  "short_name": "studydrop",
   "description": "Run and share unmoderated UX studies with a single link.",
   "start_url": "/",
   "scope": "/",

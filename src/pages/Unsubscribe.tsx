@@ -64,8 +64,8 @@ export default function Unsubscribe() {
           <>
             <p className="text-muted-foreground">
               {state.email
-                ? `Unsubscribe ${state.email} from StudyDrop emails?`
-                : "Unsubscribe from StudyDrop emails?"}
+                ? `Unsubscribe ${state.email} from studydrop emails?`
+                : "Unsubscribe from studydrop emails?"}
             </p>
             <Button onClick={confirm}>Confirm unsubscribe</Button>
           </>
