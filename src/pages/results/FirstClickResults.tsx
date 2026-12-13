@@ -98,7 +98,7 @@ export default function FirstClickResults({
 
     const radius = Math.max(24, Math.round(w * 0.08));
     ctx.globalCompositeOperation = "source-over";
-    // The heatmap has its own warm ramp so it stays readable apart from the accent colour.
+    // Light-to-dark orange shares the product hue without red or yellow stops.
     const css = getComputedStyle(document.documentElement);
     const hot = css.getPropertyValue("--heat-hot").trim();
     const warm = css.getPropertyValue("--heat-warm").trim();
