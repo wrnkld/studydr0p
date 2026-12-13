@@ -23,18 +23,18 @@ export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selec
             className="-ml-2 opacity-0 disabled:opacity-0 group-hover/insert:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100">
             <Plus className="h-4 w-4" />
           </Button>
-        : <Button variant="outline" disabled={disabled} className="px-3 text-base"><Plus className="h-4 w-4" />Add a block</Button>}
+        : <Button variant="outline" disabled={disabled} className="px-3 text-body"><Plus className="h-4 w-4" />Add a block</Button>}
     </DialogTrigger>
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
       <DialogHeader><DialogTitle>Add a block</DialogTitle></DialogHeader>
       <section className="space-y-2">
-        <h3 className="text-xs font-medium text-muted-foreground">Questions</h3>
+        <h3 className="text-small font-medium text-muted-foreground">Questions</h3>
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
-          {questions.map(({ label, type, icon: Icon }) => <Button key={type} variant="ghost" className="justify-start gap-3 px-2 text-left text-base" onClick={() => select({ kind: "question", questionType: type })}><Icon className="h-4 w-4" />{label}</Button>)}
+          {questions.map(({ label, type, icon: Icon }) => <Button key={type} variant="ghost" className="justify-start gap-3 px-2 text-left text-body" onClick={() => select({ kind: "question", questionType: type })}><Icon className="h-4 w-4" />{label}</Button>)}
         </div>
       </section>
       <section className="space-y-2 pt-2">
-        <h3 className="text-xs font-medium text-muted-foreground">Research tasks</h3>
+        <h3 className="text-small font-medium text-muted-foreground">Research tasks</h3>
         <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
           <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "card_sort", sortType: "open" })}><FolderPlus className="h-4 w-4" />Open card sort</Button>
           <Button variant="ghost" className="justify-start gap-3 px-2 text-left" onClick={() => select({ kind: "card_sort", sortType: "closed" })}><Folders className="h-4 w-4" />Closed card sort</Button>

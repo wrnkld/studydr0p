@@ -11,6 +11,6 @@ export const DropdownMenuContent = React.forwardRef<React.ElementRef<typeof Menu
 ));
 DropdownMenuContent.displayName = "DropdownMenuContent";
 export const DropdownMenuItem = React.forwardRef<React.ElementRef<typeof Menu.Item>, React.ComponentPropsWithoutRef<typeof Menu.Item>>(({ className, ...props }, ref) => (
-  <Menu.Item ref={ref} className={cn("flex cursor-pointer items-center gap-2 rounded-lg h-8 px-3 text-base outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0", className)} {...props} />
+  <Menu.Item ref={ref} className={cn("flex cursor-pointer items-center gap-2 rounded-lg h-8 px-3 text-body outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0", className)} {...props} />
 ));
 DropdownMenuItem.displayName = "DropdownMenuItem";

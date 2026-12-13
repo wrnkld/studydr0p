@@ -38,7 +38,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
   const finishing = useRef(false);
 
   if (blocks.length === 0) {
-    return <p className="py-6 text-base text-muted-foreground">This study has no blocks yet.</p>;
+    return <p className="py-6 text-body text-muted-foreground">This study has no blocks yet.</p>;
   }
 
   const block = blocks[Math.min(index, blocks.length - 1)];
@@ -73,7 +73,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
   const s = block.settings as Record<string, unknown> | null;
   const notReady = (
     <div className="space-y-4 py-6">
-      <p className="text-base text-muted-foreground">This block isn't set up yet.</p>
+      <p className="text-body text-muted-foreground">This block isn't set up yet.</p>
       <Button variant="outline" onClick={next}>Continue</Button>
     </div>
   );
@@ -128,7 +128,7 @@ export default function BlockRunner({ study, blocks, sessionId, startedAt, previ
   return (
     <div className="space-y-4">
       {blocks.length > 1 && (
-        <p className="text-xs text-foreground">Step {step} of {blocks.length}</p>
+        <p className="text-small text-foreground">Step {step} of {blocks.length}</p>
       )}
       <div key={block.id}>{body}</div>
     </div>

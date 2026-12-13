@@ -170,7 +170,7 @@ export default function FirstClickBuilder({ studyId, blockId, initial }: Props) 
                 />
               )}
             </div>
-            <p className="text-base text-foreground">
+            <p className="text-body text-foreground">
               Click and drag on the image to mark the correct click zone.
               {zone ? " Drag again to redraw." : ""}
             </p>

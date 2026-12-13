@@ -253,7 +253,7 @@ export default function CardSortParticipant({
   };
 
   if (loading) {
-    return <p className="text-base text-foreground">Loading…</p>;
+    return <p className="text-body text-foreground">Loading…</p>;
   }
 
   const cardById = (id: string) => cards.find((c) => c.id === id);
@@ -402,7 +402,7 @@ function CategoryZone({
         )}
         {isEmpty ? (
           <div className="flex flex-1 items-center justify-center py-3">
-            <span className="text-base text-foreground font-normal">
+            <span className="text-body text-foreground font-normal">
               Drop cards here
             </span>
           </div>

@@ -70,7 +70,7 @@ export default function Studies() {
   });
   const sortHeader = (key: SortKey, label: string) => {
     const Icon = sortKey !== key ? ArrowUpDown : sortDir === "asc" ? ArrowUp : ArrowDown;
-    return <Button variant="ghost" className="px-2 text-base text-foreground"
+    return <Button variant="ghost" className="px-2 text-body text-foreground"
       onClick={() => { setSortKey(key); setSortDir(sortKey === key && sortDir === "asc" ? "desc" : "asc"); }}>
       {label}<Icon className="h-4 w-4" />
     </Button>;
@@ -86,11 +86,11 @@ export default function Studies() {
       </div>
       <ul className="divide-y divide-border border-y border-foreground">
         {sorted.map(study => <li key={study.id} className={rowStyle}>
-          <Link to={study.example ? "/examples/weeknight" : `/studies/${study.id}`} className="min-w-0 flex-1 break-words text-[18px] font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
+          <Link to={study.example ? "/examples/weeknight" : `/studies/${study.id}`} className="min-w-0 flex-1 break-words text-body font-medium after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-ring">
             {study.title}
-            {study.example && <span className="ml-2 hidden bg-muted px-1.5 py-0.5 align-middle text-xs font-normal text-muted-foreground sm:inline-flex">Example</span>}
+            {study.example && <span className="ml-2 hidden bg-muted px-1.5 py-0.5 align-middle text-small font-normal text-muted-foreground sm:inline-flex">Example</span>}
           </Link>
-          <span className="hidden w-20 shrink-0 text-right text-[18px] tabular-nums sm:block">{study.responseCount}</span>
+          <span className="hidden w-20 shrink-0 text-right text-body tabular-nums sm:block">{study.responseCount}</span>
           <div className="relative z-10 flex w-[104px] shrink-0 justify-end gap-1">
             {study.example ? <DuplicateExampleButton /> : <>
               <IconButton label={`Copy link to ${study.title}`} onClick={() => void copyLink(study)}><LinkIcon /></IconButton>
@@ -100,8 +100,8 @@ export default function Studies() {
           </div>
         </li>)}
       </ul>
-      {(authLoading || loading) && <p className="px-3 py-6 text-base">Loading…</p>}
-      {!authLoading && !loading && !user && <p className="px-3 py-6 text-base">Sign in to see your studies.</p>}
+      {(authLoading || loading) && <p className="px-3 py-6 text-body">Loading…</p>}
+      {!authLoading && !loading && !user && <p className="px-3 py-6 text-body">Sign in to see your studies.</p>}
     </section>
     <AlertDialog open={!!toDelete} onOpenChange={open => !open && setToDelete(null)}>
       <AlertDialogContent>

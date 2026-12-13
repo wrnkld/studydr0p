@@ -47,7 +47,7 @@ function BarTooltip({
   colorFor: (cat: string) => string;
 }) {
   return (
-    <div className="rounded-lg border bg-popover px-3 py-2 text-base text-popover-foreground">
+    <div className="rounded-lg border bg-popover px-3 py-2 text-body text-popover-foreground">
       {categories.map((cat) => {
         const count = values[cat] ?? 0;
         if (count === 0) return null;
@@ -87,7 +87,7 @@ function BarRow({
 
   return (
     <li className="space-y-1">
-      <div className="flex items-baseline justify-between gap-3 text-base">
+      <div className="flex items-baseline justify-between gap-3 text-body">
         <span className="truncate font-normal">{entry.name}</span>
         <span className="shrink-0 tabular-nums text-foreground">
           {plural(cardTotal, "response")}
@@ -249,12 +249,12 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
   }, [rows, cards]);
 
 
-  if (loading) return <div className="text-base text-foreground">Loading…</div>;
+  if (loading) return <div className="text-body text-foreground">Loading…</div>;
   if (!rows || rows.length === 0) {
-    return <div className="text-base text-foreground">No responses yet.</div>;
+    return <div className="text-body text-foreground">No responses yet.</div>;
   }
   if (categories.length === 0) {
-    return <div className="text-base text-foreground">No sorted cards yet.</div>;
+    return <div className="text-body text-foreground">No sorted cards yet.</div>;
   }
 
   const colorFor = (cat: string) => colorByCategory[cat] ?? CHART_PALETTE[0];
@@ -265,7 +265,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
       <section className="space-y-3">
         <Kicker>Matrix</Kicker>
         <div className="overflow-x-auto rounded-lg border">
-          <table className="w-full border-collapse text-base">
+          <table className="w-full border-collapse text-body">
             <thead>
               <tr className="border-b">
                 <th className="px-3 py-2 text-left font-normal" />
@@ -320,7 +320,7 @@ export default function CardSortResults({ studyId, cards, responses }: Props) {
         <Kicker>By card</Kicker>
 
         {/* Legend */}
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-base text-foreground">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-body text-foreground">
           {categories.map((c) => (
             <span key={c} className="inline-flex items-center gap-1.5">
               <span

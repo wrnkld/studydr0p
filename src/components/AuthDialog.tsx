@@ -235,7 +235,7 @@ export default function AuthDialog({ open, onOpenChange, title, description, onA
             <button
               type="button"
               onClick={handleForgot}
-              className="text-base text-foreground underline underline-offset-4"
+              className="text-body text-foreground underline underline-offset-4"
             >
               Forgot password?
             </button>

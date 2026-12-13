@@ -329,7 +329,7 @@ export default function StudyBuilder() {
       <>
         <div aria-hidden className="sticky top-16 z-30 h-14 w-full border-b border-border bg-card" />
         <PageContainer>
-          <p className="py-24 text-center text-base text-muted-foreground">Loading…</p>
+          <p className="py-24 text-center text-body text-muted-foreground">Loading…</p>
         </PageContainer>
       </>
     );
@@ -356,7 +356,7 @@ export default function StudyBuilder() {
           const saved = await loadBlocks();
           return studyIssues(saved, await loadBlockContent(saved));
         }}
-        actions={<span aria-live="polite" className="flex items-center gap-actions text-base text-muted-foreground">
+        actions={<span aria-live="polite" className="flex items-center gap-actions text-body text-muted-foreground">
           {saveStatus === "error"
             ? <>Couldn't save<Button variant="ghost" onClick={() => void flush()}>Retry</Button></>
             : saveStatus === "saved" ? "Saved" : "Saving…"}
@@ -374,7 +374,7 @@ export default function StudyBuilder() {
                 <DocumentText title label="Title" value={title} placeholder="Untitled"
                   onChange={(value) => { setTitle(value); markDirty(); }} />
                 <DocumentText label="Description" value={description} placeholder="Add a description for participants"
-                  className="text-base font-normal" onChange={(value) => { setDescription(value); markDirty(); }} />
+                  className="text-body font-normal" onChange={(value) => { setDescription(value); markDirty(); }} />
               </div>
 
               <div>
@@ -383,7 +383,7 @@ export default function StudyBuilder() {
                   <div key={b.id}>
                     <article id={`block-${b.id}`} data-block-id={b.id} className="study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 shadow-primary-rest" aria-label={`Block ${i + 1}`}>
                       <div className="mb-3 flex items-center gap-1">
-                        <p className="mr-auto text-xs font-medium tabular-nums text-muted-foreground">
+                        <p className="mr-auto text-small font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
                         </p>
                         <IconButton label="Move up" disabled={busy || i === 0} onClick={() => moveBlock(i, -1)}><ArrowUp /></IconButton>
@@ -519,11 +519,11 @@ function InlinePreview({ study, blocks }: { study: { id: string; title: string; 
     return () => { cancelled = true; };
   }, [blocks]);
 
-  if (!content) return <p className="py-16 text-base text-muted-foreground">Loading preview…</p>;
+  if (!content) return <p className="py-16 text-body text-muted-foreground">Loading preview…</p>;
   if (done) {
     return (
       <div className="space-y-4 py-6">
-        <p className="text-base text-foreground">Preview complete. Nothing was recorded.</p>
+        <p className="text-body text-foreground">Preview complete. Nothing was recorded.</p>
         <Button variant="outline" onClick={() => { setDone(false); setRun((r) => r + 1); }}>Start again</Button>
       </div>
     );

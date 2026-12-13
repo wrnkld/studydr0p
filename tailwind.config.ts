@@ -6,10 +6,11 @@ export default {
   prefix: "",
   theme: {
     fontSize: {
-      xs: ["14px", { lineHeight: "20px" }],
-      base: ["16px", { lineHeight: "24px" }],
-      xl: ["24px", { lineHeight: "32px" }],
-      "4xl": ["32px", { lineHeight: "40px" }],
+      small: ["14px", { lineHeight: "20px" }],
+      body: ["16px", { lineHeight: "24px" }],
+      large: ["24px", { lineHeight: "32px" }],
+      title: ["32px", { lineHeight: "40px" }],
+      display: ["48px", { lineHeight: "56px" }],
     },
     fontWeight: { normal: "400", medium: "500" },
     extend: {

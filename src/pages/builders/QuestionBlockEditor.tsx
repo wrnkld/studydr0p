@@ -75,9 +75,9 @@ export default function QuestionBlockEditor({ blockId, initial, laterBlocks }: P
             return (
               <div key={option} className="flex flex-wrap items-center gap-3">
                 <GitBranch className="h-4 w-4 shrink-0 text-foreground" />
-                <span className="min-w-0 flex-1 break-words text-base">If “{option}”</span>
+                <span className="min-w-0 flex-1 break-words text-body">If “{option}”</span>
                 <Select value={known ? goto : NEXT} onValueChange={(v) => setGoto(option, v)}>
-                  <SelectTrigger aria-label={`After “${option}”`} className="w-full text-base sm:w-64">
+                  <SelectTrigger aria-label={`After “${option}”`} className="w-full text-body sm:w-64">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

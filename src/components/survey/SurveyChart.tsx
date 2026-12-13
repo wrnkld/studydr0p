@@ -50,7 +50,7 @@ export function ChoiceChart({
   });
 
   if (data.length === 0) {
-    return <p className="text-base text-foreground">No answers.</p>;
+    return <p className="text-body text-foreground">No answers.</p>;
   }
 
   const max = Math.max(...data.map((d) => d.value), 1);
@@ -64,7 +64,7 @@ export function ChoiceChart({
         const pct = shares[i];
         return (
           <li key={d.label} className="space-y-1">
-            <div className="flex items-baseline justify-between gap-3 text-base">
+            <div className="flex items-baseline justify-between gap-3 text-body">
               <span className="truncate font-normal">{d.label}</span>
               <span className="shrink-0 tabular-nums text-foreground">
                 {d.value} · {pct}%
@@ -112,7 +112,7 @@ export function ScaleChart({
           value={
             <>
               {avg.toFixed(1)}
-              <span className="ml-1 text-base font-normal text-foreground">
+              <span className="ml-1 text-body font-normal text-foreground">
                 / {max}
               </span>
             </>
@@ -164,12 +164,12 @@ export function ScaleChart({
 
 export function TextResponses({ responses }: { responses: string[] }) {
   if (responses.length === 0) {
-    return <p className="text-base text-foreground">No answers.</p>;
+    return <p className="text-body text-foreground">No answers.</p>;
   }
   return (
     <ul className="w-full space-y-3">
       {responses.map((r, i) => (
-        <li key={i} className="border-l-2 pl-4 text-base leading-relaxed">
+        <li key={i} className="border-l-2 pl-4 text-body leading-relaxed">
           {r}
         </li>
       ))}

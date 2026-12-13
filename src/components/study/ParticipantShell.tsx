@@ -30,7 +30,7 @@ export function ParticipantShell({
           {title}
         </h1>
         {description ? (
-          <p className="whitespace-pre-wrap text-base text-foreground leading-relaxed">
+          <p className="whitespace-pre-wrap text-body text-foreground leading-relaxed">
             {description}
           </p>
         ) : null}

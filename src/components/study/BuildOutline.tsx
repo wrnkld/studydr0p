@@ -70,7 +70,7 @@ export function BuildOutline({ blocks, container, visible }: {
     style={{ top: offset, maxHeight: `calc(100dvh - ${offset + 24}px)` }}>
     {blocks.map((block, i) => <a key={block.id} href={`#block-${block.id}`}
       aria-current={active === block.id ? "location" : undefined}
-      className={cn("flex shrink-0 items-start gap-2 px-2 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:w-full",
+      className={cn("flex shrink-0 items-start gap-2 px-2 py-2 text-body text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset md:w-full",
         active === block.id && "bg-accent text-foreground font-medium")}
       onClick={event => {
         event.preventDefault();

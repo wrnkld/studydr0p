@@ -27,7 +27,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                 });
               }}
             >
-              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-base text-foreground">
+              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-body text-foreground">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -80,7 +80,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
           {q.type === "likert" && (
             <div className="space-y-3">
               <div className="space-y-2">
-                <Label className="text-base font-normal text-foreground">Scale type</Label>
+                <Label className="text-body font-normal text-foreground">Scale type</Label>
                 <Select
                   value={q.scale_preset ?? "agreement"}
                   onValueChange={(v) => {
@@ -117,7 +117,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                       >
                         <div className="flex flex-col leading-tight py-0.5">
                           <span>{p.label}</span>
-                          <span className="text-base text-foreground">
+                          <span className="text-body text-foreground">
                             {p.left} → {p.right}
                           </span>
                         </div>
@@ -132,7 +132,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
               {q.scale_preset === "custom" && (
                 <div className="grid grid-cols-2 gap-2">
                   <div className="space-y-1">
-                    <Label className="text-base font-normal text-foreground">Left label</Label>
+                    <Label className="text-body font-normal text-foreground">Left label</Label>
                     <Input
                       value={q.scale_left ?? ""}
                       onChange={(e) => updateQuestion(q.id, { scale_left: e.target.value })}
@@ -140,7 +140,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                     />
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-base font-normal text-foreground">Right label</Label>
+                    <Label className="text-body font-normal text-foreground">Right label</Label>
                     <Input
                       value={q.scale_right ?? ""}
                       onChange={(e) => updateQuestion(q.id, { scale_right: e.target.value })}

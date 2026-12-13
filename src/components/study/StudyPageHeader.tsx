@@ -119,8 +119,8 @@ export function StudyPageHeader<T extends string>({
         <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
           <DialogHeader><DialogTitle>{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
           {issues.length ? <>
-            <p className="text-base text-foreground">Participants would hit an unfinished step. Fix these first:</p>
-            <ul className="list-disc space-y-1 pl-5 text-base text-foreground">{issues.map((i) => <li key={i}>{i}</li>)}</ul>
+            <p className="text-body text-foreground">Participants would hit an unfinished step. Fix these first:</p>
+            <ul className="list-disc space-y-1 pl-5 text-body text-foreground">{issues.map((i) => <li key={i}>{i}</li>)}</ul>
             <div><Button variant="outline" onClick={() => setSharing(false)}>Back to editing</Button></div>
           </> : <>
           <Input aria-label="Participant link" readOnly value={shareUrl ?? ""} onFocus={(e) => e.target.select()} />

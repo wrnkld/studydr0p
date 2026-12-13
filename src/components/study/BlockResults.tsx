@@ -43,7 +43,7 @@ export function BlockResults({
         const skip = skipped[b.id] ?? 0;
         return (
           <section key={b.id} className="space-y-6 border-b border-border pb-12 last:border-b-0">
-            <p className="text-xs font-medium text-foreground">
+            <p className="text-small font-medium text-foreground">
               {i + 1} · {BLOCK_META[b.kind].label} · {plural(blockResponses.length, "response")}
               {skip > 0 && ` · ${skip} skipped`}
             </p>
@@ -52,7 +52,7 @@ export function BlockResults({
                 {blockPrompts(b).map((p, pi) => (
                   <SectionHeader key={pi} kicker={p.kicker} title={p.title} />
                 ))}
-                <p className="text-base text-muted-foreground">
+                <p className="text-body text-muted-foreground">
                   {skip > 0 ? "Every participant so far skipped this block." : "No responses yet."}
                 </p>
               </>

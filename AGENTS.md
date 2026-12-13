@@ -2,7 +2,7 @@
 - Example studies render the existing participant and results components with seeded data, so examples and real studies cannot diverge.
 - AppShell outlines New study on detail/example routes to prioritize Share; participant links bypass it.
 - Entry and legacy Home routes open Studies; the single example is an ordinary row in its list and sorts with the rest, and legal pages remain public so the app needs no separate dashboard.
-- Typography uses the root Tailwind scale; preserve local size exceptions. Shared headings and page rhythm live in src/index.css; action groups use gap-actions to prevent restyling drift.
+- Typography uses only Tailwind small/body/large/title/display (14/16/24/32/48px), with no local sizes; shared headings live in src/index.css to prevent drift.
 - New study is one action: NewStudy inserts an empty "Untitled" study once (guarded) and opens it.
 - A study is an ordered list of `study_blocks` (question, card_sort, tree_test, first_click); `studies.type`/`config` are retired but kept, so old rows stay readable.
 - Each block reuses the existing per-method builder, participant and results components, scoped by `block_id`, so one UI per method remains.

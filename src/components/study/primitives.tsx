@@ -66,13 +66,13 @@ export function PageHeader({
     >
       <div className="min-w-0 space-y-2">
         {kicker ? (
-          <div className="text-base text-muted-foreground font-normal">
+          <div className="text-body text-muted-foreground font-normal">
             {kicker}
           </div>
         ) : null}
         <h1 className="page-title leading-tight">{title}</h1>
         {description ? (
-          <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+          <p className="text-body text-muted-foreground leading-relaxed">{description}</p>
         ) : null}
       </div>
       {actions ? (
@@ -120,7 +120,7 @@ export function ResultLabel({
   return (
     <div
       className={cn(
-        "text-base font-normal text-muted-foreground",
+        "text-body font-normal text-muted-foreground",
         className,
       )}
     >
@@ -162,7 +162,7 @@ export function Stat({
     <div className={cn("relative min-w-0 border border-primary-foreground bg-background p-4 shadow-primary-rest", className)}>
       <ResultLabel>{label}</ResultLabel>
       <div
-        className="mt-1 break-words text-[40px] leading-tight font-[700] tabular-nums text-foreground sm:text-[48px]"
+        className="mt-1 break-words text-title leading-tight font-[700] tabular-nums text-foreground sm:text-display"
       >
         {value}
       </div>
@@ -235,7 +235,7 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         type="button"
         className={cn(
           // base
-          "inline-flex items-center justify-center rounded-lg border bg-background text-base font-normal select-none",
+          "inline-flex items-center justify-center rounded-lg border bg-background text-body font-normal select-none",
           "hover:bg-accent hover:text-accent-foreground",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
           "disabled:pointer-events-none disabled:opacity-50",

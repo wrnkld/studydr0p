@@ -31,7 +31,7 @@ export default function NewStudy() {
 
   return (
     <PageContainer>
-      <p className="py-24 text-center text-base text-muted-foreground">Creating study…</p>
+      <p className="py-24 text-center text-body text-muted-foreground">Creating study…</p>
     </PageContainer>
   );
 }

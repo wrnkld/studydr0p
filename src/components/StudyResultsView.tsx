@@ -36,7 +36,7 @@ function EmptyCopyLink({ slug }: { slug: string }) {
     setTimeout(() => setCopied(false), 1500);
   }, [slug]);
   return (
-    <Button variant="outline" className="mt-4 gap-1.5 text-base" onClick={copy}>
+    <Button variant="outline" className="mt-4 gap-1.5 text-body" onClick={copy}>
       {copied ? <Check className="h-3.5 w-3.5" strokeWidth={1.5} /> : <LinkIcon className="h-3.5 w-3.5" strokeWidth={1.5} />}
       {copied ? "Copied" : "Copy link"}
     </Button>
@@ -133,7 +133,7 @@ export default function StudyResultsView({ studyId }: Props) {
   if (loading || !study) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <p className="text-base text-muted-foreground">
+        <p className="text-body text-muted-foreground">
           Loading…
         </p>
       </div>
@@ -143,8 +143,8 @@ export default function StudyResultsView({ studyId }: Props) {
   if (responses.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center py-16 text-center">
-        <p className="text-base font-normal text-foreground">No responses yet</p>
-        <p className="mt-1 text-base text-muted-foreground">
+        <p className="text-body font-normal text-foreground">No responses yet</p>
+        <p className="mt-1 text-body text-muted-foreground">
           Share your study link with participants to start collecting data.
         </p>
         {study.slug && <EmptyCopyLink slug={study.slug} />}

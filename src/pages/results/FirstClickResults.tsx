@@ -118,14 +118,14 @@ export default function FirstClickResults({
 
   if (!config.image_url) {
     return (
-      <div className="text-base text-muted-foreground">
+      <div className="text-body text-muted-foreground">
         No image configured for this study.
       </div>
     );
   }
 
   if (responses.length === 0) {
-    return <div className="text-base text-muted-foreground">No clicks yet.</div>;
+    return <div className="text-body text-muted-foreground">No clicks yet.</div>;
   }
 
   const successCount = points.filter((p) => p.inZone).length;

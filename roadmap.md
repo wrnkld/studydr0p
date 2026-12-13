@@ -1,3 +1,4 @@
 # Tasks
-- [x] Remove redundant result tiles and donuts while retaining unique metrics and bar values.
-- [x] Verify all example block results and run regression tests.
+- [x] Audit and map text sizes to five shared tokens.
+- [x] Verify screens, controls, charts and participant completion on desktop and mobile.
+- [x] Run regression tests and check the final size audit.

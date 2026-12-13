@@ -204,7 +204,7 @@ export default function TreeTestParticipant({
   if (!nodes) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="text-base text-foreground">Loading…</div>
+        <div className="text-body text-foreground">Loading…</div>
       </div>
     );
   }
@@ -212,7 +212,7 @@ export default function TreeTestParticipant({
   if (!currentTask) {
     return (
       <div className="flex items-center justify-center py-16">
-        <div className="text-base text-foreground">No tasks configured.</div>
+        <div className="text-body text-foreground">No tasks configured.</div>
       </div>
     );
   }
@@ -241,7 +241,7 @@ export default function TreeTestParticipant({
                 <Button variant="ghost"
                   type="button"
                   onClick={() => handleNodeClick(n)}
-                  className={`flex flex-1 justify-start items-center gap-2 px-3 text-left text-base ${
+                  className={`flex flex-1 justify-start items-center gap-2 px-3 text-left text-body ${
                     isSelected
                       ? "bg-muted"
                       : "hover:bg-accent"

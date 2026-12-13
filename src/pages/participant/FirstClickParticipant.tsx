@@ -124,7 +124,7 @@ export default function FirstClickParticipant({
 
   if (!cfg.image_url) {
     return (
-      <p className="text-base text-foreground">No image uploaded yet.</p>
+      <p className="text-body text-foreground">No image uploaded yet.</p>
     );
   }
 

@@ -88,7 +88,7 @@ export default function ParticipantStudy() {
     return (
       <PageContainer space="md" className="pt-6 sm:pt-8">
         <ParticipantShell title="Loading…">
-          <p className="text-base text-muted-foreground">One moment.</p>
+          <p className="text-body text-muted-foreground">One moment.</p>
         </ParticipantShell>
       </PageContainer>
     );
@@ -124,7 +124,7 @@ export default function ParticipantStudy() {
         <ParticipantShell
           title="Thank you!"
           description="Your response has been recorded."
-          className="text-center [&_header]:border-0 [&_header]:pb-0 [&_h1]:text-[48px] [&_h1]:font-[700] sm:[&_h1]:text-[64px]"
+          className="text-center [&_header]:border-0 [&_header]:pb-0 [&_h1]:text-display [&_h1]:font-[700]"
         >
           <div aria-hidden="true" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border-[3px] border-primary-foreground bg-background shadow-primary-rest">
             <svg viewBox="0 0 48 48" className="h-12 w-12 text-primary" fill="none">

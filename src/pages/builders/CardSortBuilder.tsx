@@ -202,7 +202,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
   
 
   if (loadingChildren) {
-    return <p className="py-6 text-base text-foreground">Loading…</p>;
+    return <p className="py-6 text-body text-foreground">Loading…</p>;
   }
 
 
@@ -217,18 +217,18 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             onValueChange={(v) => setSortType(v as "open" | "closed")}
             className="flex flex-wrap gap-6"
           >
-            <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
+            <label className="flex cursor-pointer items-start gap-2 text-body font-normal">
               <RadioGroupItem value="open" id={`${blockId}-sort-open`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-normal">Open</span>
-                <span className="text-base text-foreground">Participants name categories</span>
+                <span className="text-body text-foreground">Participants name categories</span>
               </span>
             </label>
-            <label className="flex cursor-pointer items-start gap-2 text-base font-normal">
+            <label className="flex cursor-pointer items-start gap-2 text-body font-normal">
               <RadioGroupItem value="closed" id={`${blockId}-sort-closed`} className="mt-0.5" />
               <span className="flex flex-col">
                 <span className="font-normal">Closed</span>
-                <span className="text-base text-foreground">You define categories</span>
+                <span className="text-body text-foreground">You define categories</span>
               </span>
             </label>
           </RadioGroup>
@@ -241,7 +241,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
           <ul className="divide-y divide-border border-y border-border">
             {cards.map((c, i) => (
               <li key={c.id} className="flex items-center gap-2 py-2">
-                <div className="w-6 text-base text-foreground">{i + 1}.</div>
+                <div className="w-6 text-body text-foreground">{i + 1}.</div>
                 <Input
                   className="document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                   aria-label={`Card ${i + 1}`}
@@ -266,7 +266,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
             <ul className="space-y-3">
               {categories.map((c, i) => (
                 <li key={c.id} className="flex items-center gap-2 py-2">
-                  <div className="w-6 text-base text-foreground">{i + 1}.</div>
+                  <div className="w-6 text-body text-foreground">{i + 1}.</div>
                   <Input
                     className="document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     aria-label={`Category ${i + 1}`}
