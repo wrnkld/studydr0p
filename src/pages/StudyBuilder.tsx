@@ -381,7 +381,7 @@ export default function StudyBuilder() {
                 {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article id={`block-${b.id}`} data-block-id={b.id} className="study-document-section border-t border-border pb-6 pt-3" aria-label={`Block ${i + 1}`}>
+                    <article id={`block-${b.id}`} data-block-id={b.id} className="study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 shadow-primary-rest" aria-label={`Block ${i + 1}`}>
                       <div className="mb-3 flex items-center gap-1">
                         <p className="mr-auto text-xs font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
