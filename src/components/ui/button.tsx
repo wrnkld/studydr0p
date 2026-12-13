@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: `border border-primary-foreground bg-primary text-primary-foreground ${tactileStates}`,
-        destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        destructive: `bg-destructive text-destructive-foreground hover:bg-destructive/90 ${tactileStates}`,
         outline: `border border-primary-foreground bg-background text-primary-foreground ${tactileStates}`,
         secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
         ghost: "hover:bg-accent hover:text-accent-foreground",
