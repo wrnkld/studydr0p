@@ -12,6 +12,7 @@ import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -100,12 +101,19 @@ export function StudyPageHeader<T extends string>({
         <div className="flex shrink-0 items-center gap-actions py-2">
           {actions}
           {shareUrl && (
+            <Tooltip disableHoverableContent>
+              <TooltipTrigger asChild>
+                <span className="inline-flex shrink-0" tabIndex={blockCount === 0 ? 0 : undefined}>
             <Button disabled={blockCount === 0 || preparingShare} onClick={async () => {
               setPreparingShare(true);
               try { setIssues((await onBeforeShare?.()) || []); setSharing(true); }
               catch { toast.error("Couldn't save your latest changes. Try sharing again."); }
               finally { setPreparingShare(false); }
             }}>Share</Button>
+                </span>
+              </TooltipTrigger>
+              {blockCount === 0 && <TooltipContent side="bottom">Add a block to share this study</TooltipContent>}
+            </Tooltip>
           )}
           {onExport && (
             <IconButton label="Export CSV" className={iconBtn} onClick={onExport}><Download /></IconButton>
