@@ -97,7 +97,7 @@ export default function ParticipantStudy() {
   if (error === "not_found") {
     return (
       <PageContainer space="md" className="pt-6 sm:pt-8">
-        <ParticipantShell title="Study not found">
+        <ParticipantShell branded title="Study not found">
           <p className="text-muted-foreground">This link doesn't lead anywhere.</p>
         </ParticipantShell>
       </PageContainer>
@@ -107,7 +107,7 @@ export default function ParticipantStudy() {
   if (error === "closed") {
     return (
       <PageContainer space="md" className="pt-6 sm:pt-8">
-        <ParticipantShell title="This study is closed">
+        <ParticipantShell branded title="This study is closed">
           <p className="text-muted-foreground">
             Thanks for your interest — the researcher is no longer collecting responses.
           </p>
@@ -122,11 +122,12 @@ export default function ParticipantStudy() {
     return (
       <PageContainer space="md" className="pt-16 sm:pt-24">
         <ParticipantShell
+          branded
           title="Thank you!"
           description="Your response has been recorded."
           className="text-center [&_header]:border-0 [&_header]:pb-0 [&_h1]:text-display [&_h1]:font-[700]"
         >
-          <div aria-hidden="true" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-primary-foreground bg-background shadow-large">
+          <div aria-hidden="true" className="mx-auto flex h-24 w-24 items-center justify-center rounded-full border border-primary-foreground bg-background">
             <svg viewBox="0 0 48 48" className="h-12 w-12 text-primary" fill="none">
               <path d="m10 24 9 9 19-19" stroke="currentColor" strokeWidth="5" strokeLinecap="square" strokeLinejoin="miter" />
             </svg>

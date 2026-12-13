@@ -9,7 +9,7 @@
 - Branching lives in `study_blocks.rules` (answer → later block or end) and is evaluated only by `src/lib/branching.ts`, so runner, results and examples agree on paths.
 - Results count a block as skipped by replaying each participant's answers through the rules, so no skip markers are stored.
 - The builder autosaves: editors report a content snapshot via `useRegisterBlockSave` and the page saves dirty blocks after a short pause; there is no manual Save.
-- Builder titles and prompts use auto-growing native textareas with document typography; one shared picker inserts method or question-type blocks at every boundary, preserving existing editors and storage.
+- Builder titles and prompts use auto-growing native textareas with document typography; one shared picker adds method or question-type blocks, preserving existing editors and storage.
 - The sole example runs through `BlockRunner`'s in-memory mode and `BlockResults`; its only route is explicit, so removed example URLs cannot render it.
 - Responses without a block belong to every question block and to the first block of their kind (`responsesForBlock`), so pre-block data still shows.
 - The named profile menu links to the protected Account page and owns sign-out; the page owns account details, legal links and one deletion confirmation dialog.
@@ -21,11 +21,11 @@
 - IconButton centralizes named secondary actions and hover/focus tooltips; delete-only overflow menus and the duplicate-action wrapper are not separate UI implementations.
 
 - Shared Button enforces a 32px command height and IconButton uses its fixed square variant; picker options are compact rows, so screen-specific classes cannot reintroduce oversized commands.
-- Raised surfaces use two shadows and 1px borders. Build text fields have gray bottom borders, black on focus, without shadows; scope this to Build to preserve public forms.
+- Shadows come from two tokens: small for pressable controls, large for floating modals and toasts; all other surfaces and text fields use 1px borders only. Build text fields have gray bottom borders, black on focus, without shadows; scope this to Build to preserve public forms.
 - UI and charts use Archivo via the root font token; header wordmark uses weight 900 at normal width without a mark. Favicon embeds the font glyph as a path so it needs no external font.
 - Privacy and Terms copy lives only in `LegalContent`, shared by the Account page and public legal URLs, so the two cannot drift.
 - StudyPageHeader owns centered action spacing with a uniform 16px gap and shared square IconButtons; save-status content has no outer margin, preventing tab-specific spacing drift.
-- Builder save status sits in the study toolbar before Share; insert-between-blocks is a hover/focus-revealed plus, with one permanent Add a block at the end.
+- Builder save status sits in the study toolbar before Share; blocks are added only by the one Add a block button after the last block.
 - LayoutContainer owns every page and navigation width and gutter; ParticipantShell only renders participant content, preventing Preview and public-link layout drift.
 - BlockRunner determines final submission from the shared branching evaluator and current question answers; method screens use Continue until that path ends.
 - All view switches use the shared Radix Tabs primitives, keeping tab spacing, typography, underline and keyboard focus identical; Studies remains a separate link.

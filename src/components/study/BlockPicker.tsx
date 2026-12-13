@@ -13,17 +13,12 @@ const questions: { label: string; type: SurveyQuestionType; icon: typeof AlignLe
   { label: "Rating scale", type: "likert", icon: SlidersHorizontal },
 ];
 
-export function BlockPicker({ onAdd, disabled, insert = false }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean; insert?: boolean }) {
+export function BlockPicker({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
   const [open, setOpen] = useState(false);
   const select = (selection: BlockSelection) => { setOpen(false); onAdd(selection); };
   return <Dialog open={open} onOpenChange={setOpen}>
     <DialogTrigger asChild>
-      {insert
-        ? <Button variant="ghost" size="icon" disabled={disabled} aria-label="Insert block here" title="Insert block here"
-            className="-ml-2 opacity-0 disabled:opacity-0 group-hover/insert:opacity-100 focus-visible:opacity-100 data-[state=open]:opacity-100">
-            <Plus className="h-4 w-4" />
-          </Button>
-        : <Button variant="outline" disabled={disabled} className="px-3 text-body"><Plus className="h-4 w-4" />Add a block</Button>}
+      <Button variant="outline" disabled={disabled} className="px-3 text-body"><Plus className="h-4 w-4" />Add a block</Button>
     </DialogTrigger>
     <DialogContent aria-describedby={undefined} className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg p-6 sm:p-8">
       <DialogHeader><DialogTitle>Add a block</DialogTitle></DialogHeader>

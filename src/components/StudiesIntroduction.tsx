@@ -13,7 +13,7 @@ export function StudiesIntroduction() {
 
   if (loading || user || visitorDismissed) return null;
 
-  return <section aria-label="About studydrop" className="relative mb-8 border border-primary-foreground bg-background p-6 shadow-large sm:p-8 lg:p-10">
+  return <section aria-label="About studydrop" className="relative mb-8 border border-primary-foreground bg-background p-6 sm:p-8 lg:p-10">
     <div className="relative min-w-0 space-y-3">
       <h1 className="text-large font-medium">A simpler way to do UX research.</h1>
       <p className="text-body">Build surveys, card sorts, tree tests and first-click tests. Share a link and collect responses. Completely free.</p>

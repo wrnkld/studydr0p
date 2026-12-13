@@ -16,11 +16,14 @@ export function ParticipantShell({
   title,
   description,
   className,
+  branded = false,
   children,
 }: {
   title: string;
   description?: string | null;
   className?: string;
+  /** Participant-facing screens end with the "Made with studydrop" link; Responses does not. */
+  branded?: boolean;
   children: React.ReactNode;
 }) {
   return (
@@ -36,6 +39,18 @@ export function ParticipantShell({
         ) : null}
       </header>
       {children}
+      {branded ? (
+        <footer className="pt-8 text-center">
+          <a
+            href="https://studydrop.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-small text-muted-foreground hover:underline"
+          >
+            Made with <span className="font-[900]">studydrop</span>
+          </a>
+        </footer>
+      ) : null}
     </div>
   );
 }

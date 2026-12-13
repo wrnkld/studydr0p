@@ -159,7 +159,7 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div className={cn("relative min-w-0 border border-primary-foreground bg-background p-4 shadow-large", className)}>
+    <div className={cn("relative min-w-0 border border-primary-foreground bg-background p-4", className)}>
       <ResultLabel>{label}</ResultLabel>
       <div
         className="mt-1 break-words text-title leading-tight font-[700] tabular-nums text-foreground sm:text-display"

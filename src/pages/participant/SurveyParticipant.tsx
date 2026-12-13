@@ -160,8 +160,8 @@ function QuestionInput({
     const { left, right } = getLikertLabels(q);
     return (
       <div className="space-y-3">
-      <div className="inline-flex flex-col">
-          <div className="flex gap-3">
+      <div className="flex w-full flex-col">
+          <div className="grid w-full grid-cols-5 gap-2">
             {[1, 2, 3, 4, 5].map((n) => (
               <button
                 key={n}
@@ -169,7 +169,7 @@ function QuestionInput({
                 aria-pressed={value === String(n)}
                 data-selected={value === String(n)}
                 onClick={() => onChange(String(n))}
-                className="participant-answer participant-rating w-12 justify-center"
+                className="participant-answer participant-rating w-full justify-center"
               >
                 {n}
               </button>
@@ -177,8 +177,8 @@ function QuestionInput({
           </div>
           {(left || right) && (
             <div className="flex justify-between gap-4 text-body text-foreground mt-1.5">
-              <span>{left}</span>
-              <span>{right}</span>
+              <span className="text-left">{left}</span>
+              <span className="text-right">{right}</span>
             </div>
           )}
         </div>

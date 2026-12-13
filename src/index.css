@@ -36,8 +36,8 @@
     --chart-axis: 60.0000 4.4025% 31.1765%;
     --chart-grid: 60.0000 12.8205% 84.7059%;
     --overlay: 0.0000 0.0000% 9.8039%;
-    --shadow-small: 3px 3px 0 hsl(var(--primary-foreground));
-    --shadow-large: 8px 8px 0 hsl(var(--primary-foreground));
+    --shadow-small: 2px 2px 0 hsl(var(--primary-foreground));
+    --shadow-large: 6px 6px 0 hsl(var(--primary-foreground));
     --radius: 0px;
   }
   .dark {
@@ -95,7 +95,7 @@
 
   .participant-answer { @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-none border border-primary-foreground bg-background p-4 text-body text-foreground shadow-small; }
   .participant-answer:hover { @apply bg-muted; }
-  .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-large; }
+  .participant-answer[data-selected="true"] { @apply bg-primary text-primary-foreground shadow-small; }
   .participant-answer:focus-visible, .participant-answer:has(:focus-visible) { @apply outline outline-2 outline-offset-4 outline-foreground; }
   .participant-rating[data-selected="true"] { @apply shadow-small outline-none; }
 
@@ -118,7 +118,7 @@
     border: 1px solid hsl(var(--primary-foreground));
     --tw-ring-shadow: 0 0 #0000;
     --tw-ring-offset-shadow: 0 0 #0000;
-    box-shadow: var(--shadow-small);
+    box-shadow: none;
   }
 
   /* Build text stays flat; scope this exception away from participant and account fields. */

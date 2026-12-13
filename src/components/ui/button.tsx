@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-const tactileStates = "shadow-small transition-[transform,box-shadow] duration-100 ease-out hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[3px] active:shadow-none motion-reduce:transition-none";
+const tactileStates = "shadow-small transition-[transform,box-shadow] duration-100 ease-out hover:-translate-x-px hover:-translate-y-px active:translate-x-[2px] active:translate-y-[2px] active:shadow-none motion-reduce:transition-none";
 
 const buttonVariants = cva(
   "inline-flex h-8 min-h-8 max-h-8 items-center justify-center gap-2 whitespace-nowrap rounded-none text-body font-medium ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",

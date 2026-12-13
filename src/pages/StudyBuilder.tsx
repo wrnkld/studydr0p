@@ -401,10 +401,9 @@ export default function StudyBuilder() {
               </div>
 
               <div>
-                {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
-                  <div key={b.id}>
-                    <article id={`block-${b.id}`} data-block-id={b.id} tabIndex={-1} className={`study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 shadow-large ${highlightedBlock === b.id ? "outline outline-2 outline-offset-4 outline-primary" : "outline-none"}`} aria-label={`Block ${i + 1}`}>
+                  <div key={b.id} className={i === 0 ? "py-8" : "pb-8"}>
+                    <article id={`block-${b.id}`} data-block-id={b.id} tabIndex={-1} className={`study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 ${highlightedBlock === b.id ? "outline outline-2 outline-offset-4 outline-primary" : "outline-none"}`} aria-label={`Block ${i + 1}`}>
                       <div className="mb-3 flex items-center gap-1">
                         <p className="mr-auto text-small font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
@@ -419,7 +418,6 @@ export default function StudyBuilder() {
                         laterBlocks={blocks.slice(i + 1).map((later, j) => ({ id: later.id, label: blockLabel(later, i + j + 1) }))}
                       />
                     </article>
-                    {i < blocks.length - 1 && <InsertBlock onAdd={(k) => addBlock(k, i + 1)} disabled={busy} />}
                   </div>
                 ))}
                 <div className="border-t border-border pt-4"><BlockPicker onAdd={(k) => addBlock(k, blocks.length)} disabled={busy} /></div>
@@ -429,7 +427,7 @@ export default function StudyBuilder() {
           </div>
 
           {activeTab === "preview" && (
-            <ParticipantShell title={shownTitle} description={description.trim() || undefined}>
+            <ParticipantShell branded title={shownTitle} description={description.trim() || undefined}>
               <InlinePreview
                 study={{ id: study.id, title: shownTitle, description: description.trim() || null }}
                 blocks={blocks}
@@ -515,13 +513,6 @@ function BlockEditor({ block, laterBlocks }: { block: StudyBlock; laterBlocks: {
       initial={{ config: (s as FirstClickConfig) ?? { task: "", image_url: "", correct_zone: null } }}
     />
   );
-}
-
-/** Every boundary, including before the first block, uses the same picker; it stays quiet until hovered or focused. */
-function InsertBlock({ onAdd, disabled }: { onAdd: (selection: BlockSelection) => void; disabled?: boolean }) {
-  return <div className="group/insert flex h-8 items-center">
-    <BlockPicker insert onAdd={onAdd} disabled={disabled} />
-  </div>;
 }
 
 /**
