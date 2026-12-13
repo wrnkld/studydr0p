@@ -35,7 +35,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen w-full bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
         <LayoutContainer className="flex h-full items-center gap-actions">
-          <Link to="/studies" aria-label="StudyDrop" className="mr-auto inline-flex items-center gap-2 font-sans text-body lowercase" style={{ fontWeight: 800, fontVariationSettings: "'ROND' 100" }}>
+          <Link to="/studies" aria-label="StudyDrop" className="mr-auto inline-flex items-center gap-2 font-sans text-body lowercase" style={{ fontWeight: 900, fontStretch: "112%" }}>
             <svg aria-hidden="true" viewBox="0 0 512 512" className="h-4 w-4 shrink-0 text-primary">
               <path d="M256 0A256 256 0 0 1 512 256A256 256 0 0 1 256 512H0V256A256 256 0 0 1 256 0Z" fill="currentColor" />
             </svg>

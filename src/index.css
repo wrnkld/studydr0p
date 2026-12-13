@@ -2,14 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Allo';
-  src: url('/fonts/allo-variable.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 @layer base {
   :root {
     --background: 60 23.8% 95.9%;
@@ -88,7 +80,6 @@
     letter-spacing: 0;
     font-optical-sizing: auto;
     font-variant-numeric: tabular-nums;
-    font-variation-settings: 'ROND' 15;
     -webkit-font-smoothing: antialiased;
   }
   ::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
