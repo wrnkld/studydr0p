@@ -236,7 +236,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
       </section>
 
       <section className="space-y-3">
-        <div><h3 className="text-xl font-medium">Cards</h3></div>
+        <div><h3 className="section-title">Cards</h3></div>
         {cards.length > 0 && (
           <ul className="divide-y divide-border border-y border-border">
             {cards.map((c, i) => (
@@ -261,7 +261,7 @@ export default function CardSortBuilder({ studyId, blockId, initial }: Props) {
 
       {sortType === "closed" && (
         <section className="space-y-3">
-          <div><h3 className="text-xl font-medium">Categories</h3></div>
+          <div><h3 className="section-title">Categories</h3></div>
           {categories.length > 0 && (
             <ul className="space-y-3">
               {categories.map((c, i) => (

@@ -98,6 +98,11 @@
 }
 
 @layer components {
+  /* Shared heading roles; line-height stays local where intentionally different. */
+  .section-title { @apply text-xl font-medium; }
+  .page-title { @apply font-sans text-4xl font-medium; }
+  .page-spacing { @apply py-10 sm:py-14; }
+
   /* Editable text reads as document text; a hairline underline marks it as editable on hover and focus. */
   .document-text, .document-input { letter-spacing: 0; box-shadow: inset 0 -1px 0 transparent; }
   .document-text:hover, .document-input:hover { box-shadow: inset 0 -1px 0 hsl(var(--input)); }

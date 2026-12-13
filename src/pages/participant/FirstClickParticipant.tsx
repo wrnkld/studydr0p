@@ -132,7 +132,7 @@ export default function FirstClickParticipant({
     <div className="space-y-6">
       {cfg.task && (
         <div className="space-y-2">
-          <h3 className="text-xl font-medium">{cfg.task}</h3>
+          <h3 className="section-title">{cfg.task}</h3>
         </div>
       )}
 

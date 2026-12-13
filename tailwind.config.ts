@@ -13,6 +13,7 @@ export default {
     },
     fontWeight: { normal: "400", medium: "500" },
     extend: {
+      spacing: { actions: "1rem" },
       fontFamily: {
         sans: ["'Allo'", "ui-sans-serif", "system-ui", "sans-serif"],
       },

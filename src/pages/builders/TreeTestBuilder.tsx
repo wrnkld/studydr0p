@@ -148,7 +148,7 @@ function SortableNode({
         placeholder="Node label"
         value={node.label}
         onChange={(e) => onUpdate(e.target.value)}
-        className="h-8 document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+        className="document-input rounded-none border-0 bg-transparent px-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
       />
 
       <Tooltip>
@@ -431,7 +431,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
     <div className="space-y-6">
       {/* Tree structure */}
       <section className="space-y-4">
-        <h2 className="text-xl font-medium">Tree structure</h2>
+        <h2 className="section-title">Tree structure</h2>
 
         {nodes.length > 0 && (
           <DndContext
@@ -452,7 +452,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
 
       {/* Tasks */}
       <section className="space-y-4">
-        <h2 className="text-xl font-medium">Tasks</h2>
+        <h2 className="section-title">Tasks</h2>
 
         <ul className="space-y-3">
           {tasks.map((t, i) => (
@@ -471,7 +471,7 @@ export default function TreeTestBuilder({ studyId, blockId, initial }: Props) {
                       value={t.correct_node_id || ""}
                       onValueChange={(v) => updateTask(t.id, { correct_node_id: v })}
                     >
-                      <SelectTrigger className="h-8 max-w-xs">
+                      <SelectTrigger className="max-w-xs">
                         <SelectValue placeholder="Select a node…" />
                       </SelectTrigger>
                       <SelectContent>

@@ -28,7 +28,7 @@ export function PageContainer({
   return (
     <LayoutContainer as="main"
       className={cn(
-        "py-10 sm:py-14",
+        "page-spacing",
         space === "sm" && "space-y-2",
         space === "md" && "space-y-4",
         space === "lg" && "space-y-6",
@@ -70,7 +70,7 @@ export function PageHeader({
             {kicker}
           </div>
         ) : null}
-        <h1 className="text-4xl font-medium leading-tight font-sans">{title}</h1>
+        <h1 className="page-title leading-tight">{title}</h1>
         {description ? (
           <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
         ) : null}
@@ -100,7 +100,7 @@ export function SectionHeader({
   return (
     <div className={cn("pb-2", className)}>
       {kicker ? <ResultLabel>{kicker}</ResultLabel> : null}
-      <h3 className="mt-1.5 text-xl font-medium leading-tight">{title}</h3>
+      <h3 className="mt-1.5 section-title leading-tight">{title}</h3>
     </div>
   );
 }

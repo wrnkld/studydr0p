@@ -392,7 +392,6 @@ function CategoryZone({
               value={label}
               onChange={(e) => onRename(e.target.value)}
               placeholder="Category name"
-              className="h-8 text-base"
             />
             <IconButton label="Remove category" onClick={onRemove}>
               <X className="h-4 w-4" strokeWidth={1.5} />

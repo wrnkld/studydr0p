@@ -26,7 +26,7 @@ export function ParticipantShell({
   return (
     <div className={cn("w-full space-y-8", className)}>
       <header className="space-y-3 border-b border-foreground pb-8">
-        <h1 className="text-4xl font-medium leading-tight font-sans text-foreground">
+        <h1 className="page-title leading-tight text-foreground">
           {title}
         </h1>
         {description ? (

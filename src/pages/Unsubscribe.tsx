@@ -56,7 +56,7 @@ export default function Unsubscribe() {
   return (
     <LayoutContainer as="main" className="min-h-screen flex items-center justify-center">
       <div className="w-full text-center space-y-4">
-        <h1 className="font-sans text-4xl font-medium">Unsubscribe</h1>
+        <h1 className="page-title">Unsubscribe</h1>
         {state.kind === "loading" && (
           <p className="text-muted-foreground">Checking your link…</p>
         )}
