@@ -1,4 +1,4 @@
 # Tasks
-- [x] Lowercase studydrop in app copy, page titles and email templates.
-- [x] Use the shared outline button for Delete account without changing confirmation.
-- [x] Deploy updated email functions; verify five email previews and desktop/mobile account styling. All 45 tests pass.
+- [x] Update welcome email copy, first-name greeting, wordmark, background and study links.
+- [x] Verify desktop/mobile previews, loaded Archivo 900, 560px maximum width and exact button styling. No email sent.
+- [x] Deploy updated welcome email functions; sender remains lowercase studydrop.
