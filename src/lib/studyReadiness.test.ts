@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { studyIssues, type BlockContent } from "./studyReadiness";
+import { firstUnfinishedBlockId, studyIssues, type BlockContent } from "./studyReadiness";
 import type { StudyBlock } from "./blocks";
 
 const empty: BlockContent = { cards: {}, categories: {}, nodes: {} };
@@ -8,6 +8,14 @@ const question = (label: string, options = ["Yes", "No"]) =>
   block("q", "question", { questions: [{ id: "q1", type: "single_choice", label, options }] });
 
 describe("studyIssues", () => {
+  it("targets the first unfinished block in study order and none when complete", () => {
+    const complete = question("Do you cook?");
+    const unfinished = block("sort", "card_sort", { sort_type: "closed" });
+    const later = block("click", "first_click", { task: "", image_url: "" });
+    expect(firstUnfinishedBlockId([complete, unfinished, later], empty)).toBe("sort");
+    expect(firstUnfinishedBlockId([later, unfinished, complete], empty)).toBe("click");
+    expect(firstUnfinishedBlockId([complete], empty)).toBeUndefined();
+  });
   it("blocks sharing a study with no blocks", () => {
     expect(studyIssues([], empty)).toEqual(["Add at least one block."]);
   });

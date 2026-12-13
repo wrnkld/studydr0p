@@ -61,3 +61,8 @@ export function studyIssues(blocks: StudyBlock[], content: BlockContent): string
   });
   return issues;
 }
+
+/** Use the same saved-content checks as Share, in the current block order. */
+export function firstUnfinishedBlockId(blocks: StudyBlock[], content: BlockContent): string | undefined {
+  return blocks.find(block => studyIssues([block], content).length > 0)?.id;
+}

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -43,6 +43,7 @@ export function StudyPageHeader<T extends string>({
   onExport,
   onDelete,
   onBeforeShare,
+  onBackToEditing,
   actions,
   className,
 }: {
@@ -57,6 +58,7 @@ export function StudyPageHeader<T extends string>({
   onDelete?: (() => void) | null;
   /** Saves pending edits and returns anything that must be fixed before the link can be shared. */
   onBeforeShare?: () => Promise<string[] | void>;
+  onBackToEditing?: () => void;
   actions?: ReactNode;
   className?: string;
 }) {
@@ -64,6 +66,7 @@ export function StudyPageHeader<T extends string>({
   const [sharing, setSharing] = useState(false);
   const [preparingShare, setPreparingShare] = useState(false);
   const [issues, setIssues] = useState<string[]>([]);
+  const returnToEditing = useRef(false);
   const copy = async () => {
     if (!shareUrl) return;
     try { await navigator.clipboard.writeText(shareUrl); }
@@ -124,12 +127,17 @@ export function StudyPageHeader<T extends string>({
         </div>
       </LayoutContainer>
       <Dialog open={sharing} onOpenChange={setSharing}>
-        <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg">
+        <DialogContent aria-describedby={undefined} className="w-[calc(100%-2rem)] rounded-lg" onCloseAutoFocus={event => {
+          if (returnToEditing.current) {
+            returnToEditing.current = false;
+            if (onBackToEditing) { event.preventDefault(); onBackToEditing(); }
+          }
+        }}>
           <DialogHeader><DialogTitle>{issues.length ? "Not ready to share" : "Share"}</DialogTitle></DialogHeader>
           {issues.length ? <>
             <p className="text-body text-foreground">Participants would hit an unfinished step. Fix these first:</p>
             <ul className="list-disc space-y-1 pl-5 text-body text-foreground">{issues.map((i) => <li key={i}>{i}</li>)}</ul>
-            <div><Button variant="outline" onClick={() => setSharing(false)}>Back to editing</Button></div>
+            <div><Button variant="outline" onClick={() => { returnToEditing.current = true; setSharing(false); }}>Back to editing</Button></div>
           </> : <>
           <Input aria-label="Participant link" readOnly value={shareUrl ?? ""} onFocus={(e) => e.target.select()} />
           <div className="flex flex-wrap gap-2">

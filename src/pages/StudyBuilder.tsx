@@ -17,7 +17,7 @@ import BlockRunner from "@/components/study/BlockRunner";
 import { BlockSaveProvider } from "@/components/study/BlockSaveContext";
 import { BuildOutline } from "@/components/study/BuildOutline";
 import { PageContainer } from "@/components/study/primitives";
-import { loadBlockContent, studyIssues, type BlockContent } from "@/lib/studyReadiness";
+import { firstUnfinishedBlockId, loadBlockContent, studyIssues, type BlockContent } from "@/lib/studyReadiness";
 import { ParticipantShell } from "@/components/study/ParticipantShell";
 import { StudyPageHeader } from "@/components/study/StudyPageHeader";
 import { useStudyToolbar } from "@/components/StudyToolbarContext";
@@ -62,6 +62,26 @@ export default function StudyBuilder() {
   const [blockToDelete, setBlockToDelete] = useState<StudyBlock | null>(null);
   const registry = useRef(new Map<string, () => Promise<boolean>>()).current;
   const buildContainer = useRef<HTMLDivElement>(null);
+  const unfinishedBlock = useRef<string>();
+  const [editingTarget, setEditingTarget] = useState<string>();
+  const [highlightedBlock, setHighlightedBlock] = useState<string>();
+  useEffect(() => {
+    if (!editingTarget) return;
+    const frame = requestAnimationFrame(() => {
+      const section = document.getElementById(`block-${editingTarget}`);
+      if (!section) { setEditingTarget(undefined); return; }
+      const toolbar = buildContainer.current?.closest("main")?.previousElementSibling;
+      const outline = buildContainer.current?.querySelector<HTMLElement>('nav[aria-label="Study block outline"]');
+      const clearance = (toolbar?.getBoundingClientRect().bottom ?? 120) + 16 +
+        (window.innerWidth < 768 ? (outline?.offsetHeight ?? 0) + 16 : 0);
+      section.focus({ preventScroll: true });
+      window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().top - clearance,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+      setHighlightedBlock(editingTarget);
+    });
+    const timer = window.setTimeout(() => { setHighlightedBlock(undefined); setEditingTarget(undefined); }, 2000);
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timer); };
+  }, [editingTarget]);
   const { exportCsv } = useStudyToolbar();
 
   // ---- Autosave: edits mark the study or a block dirty; a short pause saves them. ----
@@ -354,8 +374,11 @@ export default function StudyBuilder() {
           await flush();
           if (dirtyStudy.current || dirtyBlocks.current.size > 0) throw new Error("Unsaved changes");
           const saved = await loadBlocks();
-          return studyIssues(saved, await loadBlockContent(saved));
+          const content = await loadBlockContent(saved);
+          unfinishedBlock.current = firstUnfinishedBlockId(saved, content);
+          return studyIssues(saved, content);
         }}
+        onBackToEditing={() => { setTab("build"); setEditingTarget(unfinishedBlock.current); }}
         actions={<span aria-live="polite" className="flex items-center gap-actions text-body text-muted-foreground">
           {saveStatus === "error"
             ? <>Couldn't save<Button variant="ghost" onClick={() => void flush()}>Retry</Button></>
@@ -381,7 +404,7 @@ export default function StudyBuilder() {
                 {blocks.length > 0 && <InsertBlock onAdd={(k) => addBlock(k, 0)} disabled={busy} />}
                 {blocks.map((b, i) => (
                   <div key={b.id}>
-                    <article id={`block-${b.id}`} data-block-id={b.id} className="study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 shadow-large" aria-label={`Block ${i + 1}`}>
+                    <article id={`block-${b.id}`} data-block-id={b.id} tabIndex={-1} className={`study-document-section border border-primary-foreground bg-background px-4 pb-6 pt-3 shadow-large ${highlightedBlock === b.id ? "outline outline-2 outline-offset-4 outline-primary" : "outline-none"}`} aria-label={`Block ${i + 1}`}>
                       <div className="mb-3 flex items-center gap-1">
                         <p className="mr-auto text-small font-medium tabular-nums text-muted-foreground">
                           {i + 1} · {BLOCK_META[b.kind].label}
