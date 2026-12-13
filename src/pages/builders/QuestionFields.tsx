@@ -27,7 +27,7 @@ export function QuestionFields({ question: q, updateQuestion }: {
                 });
               }}
             >
-              <SelectTrigger aria-label="Question type" className="w-auto min-w-40 border-0 bg-transparent px-0 shadow-none text-body text-foreground">
+              <SelectTrigger aria-label="Question type" className="max-w-xs">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
