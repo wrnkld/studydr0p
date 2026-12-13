@@ -33,11 +33,11 @@ function AppEntry() {
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Sonner position="bottom-center" />
+      <Sonner />
       <BrowserRouter>
         <AuthProvider>
           <StudyToolbarProvider>
-            <div className="flex min-h-screen flex-col">
+            <div className="flex min-h-screen flex-col pb-[calc(96px+env(safe-area-inset-bottom))]">
               <AppShell>
                 <Routes>
                   <Route path="/" element={<AppEntry />} />
