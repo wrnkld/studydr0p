@@ -87,7 +87,7 @@ export function StudyPageHeader<T extends string>({
     >
       <LayoutContainer className="flex min-h-14 flex-wrap items-center justify-between gap-x-3">
         <div className="flex min-w-fit flex-1 items-center gap-1">
-          <Button asChild variant="ghost" className="-ml-3 mr-2 px-3 text-foreground">
+          <Button asChild variant="ghost" className="mr-2 px-3 text-foreground">
             <Link to={backTo}><ArrowLeft className="h-4 w-4" strokeWidth={1.5} />{backLabel}</Link>
           </Button>
           <Tabs className="min-w-fit flex-1 self-stretch" value={activeTab} onValueChange={value => {
