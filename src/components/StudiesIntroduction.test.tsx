@@ -5,7 +5,6 @@ import { MemoryRouter } from "react-router-dom";
 
 const auth = vi.hoisted(() => ({ user: null as { id: string } | null, loading: false }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => auth }));
-vi.mock("@/components/AuthDialog", () => ({ default: () => null }));
 import { StudiesIntroduction } from "./StudiesIntroduction";
 
 function mount() {
