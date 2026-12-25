@@ -32,7 +32,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const requestAuth = (destination: string) => { setAuthDestination(destination); setAuthOpen(true); };
 
   return (
-    <div className="min-h-screen w-full bg-background">
+    <div className="w-full flex-1 bg-background">
       <header className="sticky top-0 z-40 h-16 border-b border-border bg-background">
         <LayoutContainer className="flex h-full items-center gap-actions">
           <Link to="/studies" aria-label="studydrop" className="mr-auto inline-flex items-center gap-2 font-sans text-body tracking-normal lowercase" style={{ fontWeight: 900 }}>
